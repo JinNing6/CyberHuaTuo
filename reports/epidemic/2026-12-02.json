@@ -1,0 +1,801 @@
+{
+  "report_date": "2026-12-02",
+  "generated_at": "2026-12-02T18:57:53.735514+00:00",
+  "framework_count": 10,
+  "total_open_issues": 2982,
+  "total_new_issues_7d": 264,
+  "total_closed_issues_7d": 195,
+  "avg_health_score": 57.4,
+  "healthiest_frameworks": [
+    "haystack",
+    "autogen",
+    "pydantic-ai"
+  ],
+  "most_active_frameworks": [
+    "crewai",
+    "haystack",
+    "openai-sdk"
+  ],
+  "needs_attention": [
+    "langchain",
+    "llamaindex",
+    "dspy"
+  ],
+  "global_anomalies": [
+    "[langchain] 🔴 存在 5 个高影响 Bug Issues",
+    "[langchain] 🐛 Bug 类 Issue 占比达 68%",
+    "[crewai] ⚠️ 本周新增 118 个 Issues，高于常规水平",
+    "[crewai] 🔴 存在 5 个高影响 Bug Issues",
+    "[llamaindex] ⚠️ 关闭率偏低：本周新增 26，仅关闭 1",
+    "[llamaindex] 🔴 存在 5 个高影响 Bug Issues",
+    "[openai-sdk] 🔴 存在 5 个高影响 Bug Issues",
+    "[openai-sdk] 🐛 Bug 类 Issue 占比达 41%",
+    "[dspy] 🔴 存在 5 个高影响 Bug Issues",
+    "[mcp] ⚠️ 关闭率偏低：本周新增 19，仅关闭 4",
+    "[langgraph] 🔴 存在 5 个高影响 Bug Issues"
+  ],
+  "frameworks": [
+    {
+      "framework": "langchain",
+      "display_name": "langchain-ai/langchain",
+      "owner": "langchain-ai",
+      "repo": "langchain",
+      "repo_url": "https://github.com/langchain-ai/langchain",
+      "open_issues_count": 649,
+      "closed_issues_count": 0,
+      "new_issues_7d": 40,
+      "new_issues_30d": 152,
+      "closed_issues_7d": 17,
+      "closed_issues_30d": 82,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [
+        {
+          "number": 29637,
+          "title": "`trim_messages` and `ChatAnthropic` token counter with tools",
+          "url": "https://github.com/langchain-ai/langchain/issues/29637",
+          "labels": [
+            "bug",
+            "investigate",
+            "integration",
+            "anthropic",
+            "internal"
+          ],
+          "reactions": 8,
+          "created_at": "2025-02-06T17:50:59Z"
+        },
+        {
+          "number": 36603,
+          "title": "Doesn't honour pydantic model field datatype and randomly throws `langchain_core.exceptions.OutputParserException`",
+          "url": "https://github.com/langchain-ai/langchain/issues/36603",
+          "labels": [
+            "bug",
+            "core",
+            "langchain",
+            "external"
+          ],
+          "reactions": 10,
+          "created_at": "2026-04-08T04:42:12Z"
+        },
+        {
+          "number": 36862,
+          "title": "AzureChatOpenAI Reasoning Summary not extracted properly",
+          "url": "https://github.com/langchain-ai/langchain/issues/36862",
+          "labels": [
+            "bug",
+            "openai",
+            "external"
+          ],
+          "reactions": 2,
+          "created_at": "2026-04-18T07:03:32Z"
+        },
+        {
+          "number": 29884,
+          "title": "`TokenTextSplitter` start indices are sometimes -1",
+          "url": "https://github.com/langchain-ai/langchain/issues/29884",
+          "labels": [
+            "bug",
+            "text-splitters",
+            "external"
+          ],
+          "reactions": 2,
+          "created_at": "2025-02-19T15:53:57Z"
+        },
+        {
+          "number": 32195,
+          "title": "QdrantVectorStore cannot be used in a truly async form, no alternative is provided",
+          "url": "https://github.com/langchain-ai/langchain/issues/32195",
+          "labels": [
+            "bug",
+            "qdrant",
+            "external"
+          ],
+          "reactions": 2,
+          "created_at": "2025-07-22T21:21:47Z"
+        }
+      ],
+      "bug_count": 444,
+      "top_issues": [
+        {
+          "number": 28508,
+          "title": "The batch method from ChatModels and all the Runnables does not really support the OpenAI batch API.",
+          "url": "https://github.com/langchain-ai/langchain/issues/28508",
+          "reactions": 37,
+          "comments": 17
+        },
+        {
+          "number": 40490,
+          "title": "Prompts and Resources auto-discovery",
+          "url": "https://github.com/langchain-ai/langchain/issues/40490",
+          "reactions": 16,
+          "comments": 7
+        },
+        {
+          "number": 33808,
+          "title": "Support dynamic tool addition/removal after agent creation and in middleware",
+          "url": "https://github.com/langchain-ai/langchain/issues/33808",
+          "reactions": 16,
+          "comments": 19
+        },
+        {
+          "number": 34130,
+          "title": "[Feature Request] Native Support for MCP Code Execution (Programmatic Tool Calling) & Lazy Result Loading",
+          "url": "https://github.com/langchain-ai/langchain/issues/34130",
+          "reactions": 31,
+          "comments": 13
+        },
+        {
+          "number": 36310,
+          "title": "Expose Deep Agent Harness as Composable LangGraph Primitives",
+          "url": "https://github.com/langchain-ai/langchain/issues/36310",
+          "reactions": 13,
+          "comments": 12
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 41.4,
+      "trend": "→ stable",
+      "anomalies": [
+        "🔴 存在 5 个高影响 Bug Issues",
+        "🐛 Bug 类 Issue 占比达 68%"
+      ],
+      "scanned_at": "2026-12-02T18:57:53.735570+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "crewai",
+      "display_name": "crewAIInc/crewAI",
+      "owner": "crewAIInc",
+      "repo": "crewAI",
+      "repo_url": "https://github.com/crewAIInc/crewAI",
+      "open_issues_count": 469,
+      "closed_issues_count": 0,
+      "new_issues_7d": 118,
+      "new_issues_30d": 402,
+      "closed_issues_7d": 100,
+      "closed_issues_30d": 340,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [
+        {
+          "number": 8624,
+          "title": "[BUG] After an agent with a tool runs in a flow, every automatic checkpoint fails, so a resume runs the agent again",
+          "url": "https://github.com/crewAIInc/crewAI/issues/8624",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2026-10-26T15:13:46Z"
+        },
+        {
+          "number": 8002,
+          "title": "[docs] Fix custom LLM stop-word example to stop at the earliest match",
+          "url": "https://github.com/crewAIInc/crewAI/issues/8002",
+          "labels": [
+            "bug",
+            "documentation",
+            "good first issue",
+            "llm-generated",
+            "difficulty:easy"
+          ],
+          "reactions": 0,
+          "created_at": "2026-10-09T22:25:02Z"
+        },
+        {
+          "number": 8680,
+          "title": "[BUG] Async MCP tool_filter is never awaited, so every tool passes the filter",
+          "url": "https://github.com/crewAIInc/crewAI/issues/8680",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2026-10-27T19:45:28Z"
+        },
+        {
+          "number": 8441,
+          "title": "[BUG] A flow resumed with from_pending forgets the methods completed before the pause, so a later checkpoint restore runs them again",
+          "url": "https://github.com/crewAIInc/crewAI/issues/8441",
+          "labels": [
+            "bug",
+            "no-issue-activity"
+          ],
+          "reactions": 0,
+          "created_at": "2026-10-23T08:12:23Z"
+        },
+        {
+          "number": 8440,
+          "title": "[BUG] An automatic checkpoint taken while an async listener writes the flow state fails the flow with PanicException",
+          "url": "https://github.com/crewAIInc/crewAI/issues/8440",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2026-10-23T08:02:34Z"
+        }
+      ],
+      "bug_count": 52,
+      "top_issues": [],
+      "label_distribution": {},
+      "health_score": 62.2,
+      "trend": "→ stable",
+      "anomalies": [
+        "⚠️ 本周新增 118 个 Issues，高于常规水平",
+        "🔴 存在 5 个高影响 Bug Issues"
+      ],
+      "scanned_at": "2026-12-02T18:58:20.481943+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "autogen",
+      "display_name": "microsoft/autogen",
+      "owner": "microsoft",
+      "repo": "autogen",
+      "repo_url": "https://github.com/microsoft/autogen",
+      "open_issues_count": 569,
+      "closed_issues_count": 0,
+      "new_issues_7d": 0,
+      "new_issues_30d": 17,
+      "closed_issues_7d": 0,
+      "closed_issues_30d": 2,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [],
+      "bug_count": 0,
+      "top_issues": [
+        {
+          "number": 1700,
+          "title": "[Feature Request]: Golang/Rust implementation",
+          "url": "https://github.com/microsoft/autogen/issues/1700",
+          "reactions": 34,
+          "comments": 4
+        },
+        {
+          "number": 4079,
+          "title": "autogen-magentic-one ModuleNotFoundError: No module named 'autogen_core'",
+          "url": "https://github.com/microsoft/autogen/issues/4079",
+          "reactions": 6,
+          "comments": 27
+        },
+        {
+          "number": 6995,
+          "title": "MCP tool JSON serialization lacks ensure_ascii=False, degrades LLM performance for Japanese text",
+          "url": "https://github.com/microsoft/autogen/issues/6995",
+          "reactions": 5,
+          "comments": 0
+        },
+        {
+          "number": 5167,
+          "title": "Add Installation Support For Docker Container Image",
+          "url": "https://github.com/microsoft/autogen/issues/5167",
+          "reactions": 4,
+          "comments": 2
+        },
+        {
+          "number": 4707,
+          "title": "Adding Memory Components (useful for RAG workflows) in AGS",
+          "url": "https://github.com/microsoft/autogen/issues/4707",
+          "reactions": 4,
+          "comments": 5
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 67.0,
+      "trend": "↑ improving",
+      "anomalies": [],
+      "scanned_at": "2026-12-02T18:58:49.284176+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "llamaindex",
+      "display_name": "run-llama/llama_index",
+      "owner": "run-llama",
+      "repo": "llama_index",
+      "repo_url": "https://github.com/run-llama/llama_index",
+      "open_issues_count": 464,
+      "closed_issues_count": 0,
+      "new_issues_7d": 26,
+      "new_issues_30d": 117,
+      "closed_issues_7d": 1,
+      "closed_issues_30d": 7,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [
+        {
+          "number": 19293,
+          "title": "[Bug]: No Input/Output Token count for Gemini 2.5 models",
+          "url": "https://github.com/run-llama/llama_index/issues/19293",
+          "labels": [
+            "bug",
+            "P2"
+          ],
+          "reactions": 2,
+          "created_at": "2025-07-01T15:07:14Z"
+        },
+        {
+          "number": 15681,
+          "title": "[Bug]: Unable to use ChromaDB for vector memory",
+          "url": "https://github.com/run-llama/llama_index/issues/15681",
+          "labels": [
+            "bug",
+            "P0"
+          ],
+          "reactions": 1,
+          "created_at": "2024-08-28T00:13:43Z"
+        },
+        {
+          "number": 22839,
+          "title": "[Bug]: Nltk version v3.10.3 with important vul fixes cannot be used in llama-index-core",
+          "url": "https://github.com/run-llama/llama_index/issues/22839",
+          "labels": [
+            "bug",
+            "triage"
+          ],
+          "reactions": 1,
+          "created_at": "2026-08-26T07:32:41Z"
+        },
+        {
+          "number": 23667,
+          "title": "[Bug]: `infer_torch_device()` is missing for Intel XPU",
+          "url": "https://github.com/run-llama/llama_index/issues/23667",
+          "labels": [
+            "bug",
+            "good first issue",
+            "triage"
+          ],
+          "reactions": 1,
+          "created_at": "2026-10-23T09:29:07Z"
+        },
+        {
+          "number": 22232,
+          "title": "[Security Vulnerability] Sandbox escape and Arbitrary Code Execution (RCE) via PandasQueryEngine safe_eval",
+          "url": "https://github.com/run-llama/llama_index/issues/22232",
+          "labels": [
+            "bug",
+            "triage"
+          ],
+          "reactions": 0,
+          "created_at": "2026-07-02T10:34:07Z"
+        }
+      ],
+      "bug_count": 156,
+      "top_issues": [
+        {
+          "number": 10486,
+          "title": "[Feature Request]: Support Multiple Embeddings per Node",
+          "url": "https://github.com/run-llama/llama_index/issues/10486",
+          "reactions": 4,
+          "comments": 13
+        },
+        {
+          "number": 22467,
+          "title": "[Bug]: Ollama: per-call think=False is silently dropped by the \"or self.thinking\" fallback (request sent without think)",
+          "url": "https://github.com/run-llama/llama_index/issues/22467",
+          "reactions": 3,
+          "comments": 4
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 33.8,
+      "trend": "→ stable",
+      "anomalies": [
+        "⚠️ 关闭率偏低：本周新增 26，仅关闭 1",
+        "🔴 存在 5 个高影响 Bug Issues"
+      ],
+      "scanned_at": "2026-12-02T18:59:17.559900+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "openai-sdk",
+      "display_name": "openai/openai-python",
+      "owner": "openai",
+      "repo": "openai-python",
+      "repo_url": "https://github.com/openai/openai-python",
+      "open_issues_count": 32,
+      "closed_issues_count": 0,
+      "new_issues_7d": 5,
+      "new_issues_30d": 22,
+      "closed_issues_7d": 29,
+      "closed_issues_30d": 30,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [
+        {
+          "number": 2561,
+          "title": "Error \"Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required...\" when using CodeInterpreter",
+          "url": "https://github.com/openai/openai-python/issues/2561",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 5,
+          "created_at": "2025-08-15T14:27:43Z"
+        },
+        {
+          "number": 3561,
+          "title": "Aborting a streaming Responses API request drops the function_call item, breaking the next turn with 400 \"No tool call found for function call output\"",
+          "url": "https://github.com/openai/openai-python/issues/3561",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 2,
+          "created_at": "2026-07-31T15:15:41Z"
+        },
+        {
+          "number": 2323,
+          "title": "Output response types are not usable as parameters",
+          "url": "https://github.com/openai/openai-python/issues/2323",
+          "labels": [
+            "bug",
+            "sdk"
+          ],
+          "reactions": 5,
+          "created_at": "2025-04-23T11:00:48Z"
+        },
+        {
+          "number": 2830,
+          "title": "responses.parse() with background=True returns unparseable Response from retrieve() - missing ParsedResponse support for background mode",
+          "url": "https://github.com/openai/openai-python/issues/2830",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 1,
+          "created_at": "2026-01-23T14:14:26Z"
+        },
+        {
+          "number": 2892,
+          "title": "Azure OpenAI - `model` parameter in request body causes failures when deployment name differs from model name",
+          "url": "https://github.com/openai/openai-python/issues/2892",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2026-02-25T19:55:55Z"
+        }
+      ],
+      "bug_count": 13,
+      "top_issues": [
+        {
+          "number": 2561,
+          "title": "Error \"Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required...\" when using CodeInterpreter",
+          "url": "https://github.com/openai/openai-python/issues/2561",
+          "reactions": 5,
+          "comments": 7
+        },
+        {
+          "number": 2323,
+          "title": "Output response types are not usable as parameters",
+          "url": "https://github.com/openai/openai-python/issues/2323",
+          "reactions": 5,
+          "comments": 1
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 59.7,
+      "trend": "→ stable",
+      "anomalies": [
+        "🔴 存在 5 个高影响 Bug Issues",
+        "🐛 Bug 类 Issue 占比达 41%"
+      ],
+      "scanned_at": "2026-12-02T18:59:44.007990+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "dspy",
+      "display_name": "stanfordnlp/dspy",
+      "owner": "stanfordnlp",
+      "repo": "dspy",
+      "repo_url": "https://github.com/stanfordnlp/dspy",
+      "open_issues_count": 363,
+      "closed_issues_count": 0,
+      "new_issues_7d": 10,
+      "new_issues_30d": 29,
+      "closed_issues_7d": 2,
+      "closed_issues_30d": 6,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [
+        {
+          "number": 8762,
+          "title": "[Bug] TypeError: SFTConfig.__init__() got an unexpected keyword argument 'max_seq_length'",
+          "url": "https://github.com/stanfordnlp/dspy/issues/8762",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 5,
+          "created_at": "2025-09-03T20:41:48Z"
+        },
+        {
+          "number": 8799,
+          "title": "[Bug] Bus error on import when cache on network drive (occurs rarely on some machines only)",
+          "url": "https://github.com/stanfordnlp/dspy/issues/8799",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 2,
+          "created_at": "2025-09-11T13:57:06Z"
+        },
+        {
+          "number": 8276,
+          "title": "[Bug] dspy.utils.exceptions.AdapterParseError: Adapter ChatAdapter failed to parse the LM response.",
+          "url": "https://github.com/stanfordnlp/dspy/issues/8276",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 1,
+          "created_at": "2025-05-26T09:50:39Z"
+        },
+        {
+          "number": 8257,
+          "title": "[Bug] dspy.Image not actually leading to generated image",
+          "url": "https://github.com/stanfordnlp/dspy/issues/8257",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 1,
+          "created_at": "2025-05-22T13:39:43Z"
+        },
+        {
+          "number": 8906,
+          "title": "[Bug] GEPA cannot save DSPy programs created from base modules like Predict and ChainOfThought",
+          "url": "https://github.com/stanfordnlp/dspy/issues/8906",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 1,
+          "created_at": "2025-10-06T06:52:19Z"
+        }
+      ],
+      "bug_count": 85,
+      "top_issues": [
+        {
+          "number": 556,
+          "title": "How do I optimise for F1 score?",
+          "url": "https://github.com/stanfordnlp/dspy/issues/556",
+          "reactions": 11,
+          "comments": 6
+        },
+        {
+          "number": 1975,
+          "title": "Better async support",
+          "url": "https://github.com/stanfordnlp/dspy/issues/1975",
+          "reactions": 13,
+          "comments": 3
+        },
+        {
+          "number": 9500,
+          "title": "[Notice] LiteLLM Supply Chain Attack",
+          "url": "https://github.com/stanfordnlp/dspy/issues/9500",
+          "reactions": 9,
+          "comments": 1
+        },
+        {
+          "number": 8507,
+          "title": "[Feature] Support for Video",
+          "url": "https://github.com/stanfordnlp/dspy/issues/8507",
+          "reactions": 14,
+          "comments": 10
+        },
+        {
+          "number": 9034,
+          "title": "[Feature] Coding agent CLIs with DSPy - a client that proxies DSPy calls through arbitrary CLI commands",
+          "url": "https://github.com/stanfordnlp/dspy/issues/9034",
+          "reactions": 12,
+          "comments": 17
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 38.3,
+      "trend": "→ stable",
+      "anomalies": [
+        "🔴 存在 5 个高影响 Bug Issues"
+      ],
+      "scanned_at": "2026-12-02T19:00:10.828631+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "haystack",
+      "display_name": "deepset-ai/haystack",
+      "owner": "deepset-ai",
+      "repo": "haystack",
+      "repo_url": "https://github.com/deepset-ai/haystack",
+      "open_issues_count": 99,
+      "closed_issues_count": 0,
+      "new_issues_7d": 20,
+      "new_issues_30d": 107,
+      "closed_issues_7d": 33,
+      "closed_issues_30d": 0,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [],
+      "bug_count": 0,
+      "top_issues": [
+        {
+          "number": 8482,
+          "title": "OpenAI's Batch API Support",
+          "url": "https://github.com/deepset-ai/haystack/issues/8482",
+          "reactions": 3,
+          "comments": 0
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 87.8,
+      "trend": "→ stable",
+      "anomalies": [],
+      "scanned_at": "2026-12-02T19:00:38.006632+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "mcp",
+      "display_name": "modelcontextprotocol/python-sdk",
+      "owner": "modelcontextprotocol",
+      "repo": "python-sdk",
+      "repo_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "open_issues_count": 337,
+      "closed_issues_count": 0,
+      "new_issues_7d": 19,
+      "new_issues_30d": 64,
+      "closed_issues_7d": 4,
+      "closed_issues_30d": 0,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [],
+      "bug_count": 0,
+      "top_issues": [],
+      "label_distribution": {},
+      "health_score": 63.2,
+      "trend": "→ stable",
+      "anomalies": [
+        "⚠️ 关闭率偏低：本周新增 19，仅关闭 4"
+      ],
+      "scanned_at": "2026-12-02T19:01:07.926634+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "pydantic-ai",
+      "display_name": "pydantic/pydantic-ai",
+      "owner": "pydantic",
+      "repo": "pydantic-ai",
+      "repo_url": "https://github.com/pydantic/pydantic-ai",
+      "open_issues_count": 0,
+      "closed_issues_count": 0,
+      "new_issues_7d": 0,
+      "new_issues_30d": 0,
+      "closed_issues_7d": 0,
+      "closed_issues_30d": 0,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [],
+      "bug_count": 0,
+      "top_issues": [],
+      "label_distribution": {},
+      "health_score": 65.0,
+      "trend": "→ stable",
+      "anomalies": [],
+      "scanned_at": "2026-12-02T19:01:36.976590+00:00",
+      "scan_error": ""
+    },
+    {
+      "framework": "langgraph",
+      "display_name": "langchain-ai/langgraph",
+      "owner": "langchain-ai",
+      "repo": "langgraph",
+      "repo_url": "https://github.com/langchain-ai/langgraph",
+      "open_issues_count": 0,
+      "closed_issues_count": 0,
+      "new_issues_7d": 26,
+      "new_issues_30d": 89,
+      "closed_issues_7d": 9,
+      "closed_issues_30d": 27,
+      "avg_close_time_hours": 0.0,
+      "critical_issues": [
+        {
+          "number": 3716,
+          "title": "langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and params failed: SSL error: bad length) encountered across multiple version",
+          "url": "https://github.com/langchain-ai/langgraph/issues/3716",
+          "labels": [
+            "bug",
+            "external"
+          ],
+          "reactions": 12,
+          "created_at": "2025-03-06T12:05:25Z"
+        },
+        {
+          "number": 5672,
+          "title": "Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint",
+          "url": "https://github.com/langchain-ai/langgraph/issues/5672",
+          "labels": [
+            "bug",
+            "pending",
+            "external"
+          ],
+          "reactions": 9,
+          "created_at": "2025-07-25T20:28:38Z"
+        },
+        {
+          "number": 5062,
+          "title": "【Command】：Can't use update and List[Send] at the same time if graph==Command.PARENT",
+          "url": "https://github.com/langchain-ai/langgraph/issues/5062",
+          "labels": [
+            "bug",
+            "pending",
+            "external"
+          ],
+          "reactions": 2,
+          "created_at": "2025-06-11T15:35:08Z"
+        },
+        {
+          "number": 6213,
+          "title": "/join endpoint returns HTTP 200 with error payload instead of proper HTTP error status codes",
+          "url": "https://github.com/langchain-ai/langgraph/issues/6213",
+          "labels": [
+            "bug",
+            "pending",
+            "external"
+          ],
+          "reactions": 2,
+          "created_at": "2025-09-29T05:37:17Z"
+        },
+        {
+          "number": 7404,
+          "title": "`langgraph-prebuilt` v1.0.9 breaks with older versions of `langgraph`. Cannot import name 'ServerInfo' from 'langgraph.runtime'",
+          "url": "https://github.com/langchain-ai/langgraph/issues/7404",
+          "labels": [
+            "bug",
+            "external"
+          ],
+          "reactions": 3,
+          "created_at": "2026-04-03T18:00:58Z"
+        }
+      ],
+      "bug_count": 140,
+      "top_issues": [
+        {
+          "number": 3716,
+          "title": "langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and params failed: SSL error: bad length) encountered across multiple version",
+          "url": "https://github.com/langchain-ai/langgraph/issues/3716",
+          "reactions": 12,
+          "comments": 53
+        },
+        {
+          "number": 5672,
+          "title": "Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint",
+          "url": "https://github.com/langchain-ai/langgraph/issues/5672",
+          "reactions": 9,
+          "comments": 53
+        },
+        {
+          "number": 5253,
+          "title": "Add support for Python 3.14",
+          "url": "https://github.com/langchain-ai/langgraph/issues/5253",
+          "reactions": 8,
+          "comments": 17
+        },
+        {
+          "number": 7404,
+          "title": "`langgraph-prebuilt` v1.0.9 breaks with older versions of `langgraph`. Cannot import name 'ServerInfo' from 'langgraph.runtime'",
+          "url": "https://github.com/langchain-ai/langgraph/issues/7404",
+          "reactions": 3,
+          "comments": 10
+        }
+      ],
+      "label_distribution": {},
+      "health_score": 55.2,
+      "trend": "→ stable",
+      "anomalies": [
+        "🔴 存在 5 个高影响 Bug Issues"
+      ],
+      "scanned_at": "2026-12-02T19:02:01.990760+00:00",
+      "scan_error": ""
+    }
+  ]
+}
