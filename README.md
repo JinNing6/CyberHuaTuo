@@ -7,6 +7,8 @@ If the tool list never appeared, check the handshake. If a fast tool still works
 
 [**Open the timeout guide · 中文义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [Read the case](cases/mcp/tool-calling/tool-timeout-001.md) · [MCP shutdown and AnyIO](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [All clinics](https://jinning6.github.io/CyberHuaTuo/?from=github)
 
+Maintainers can [add two troubleshooting links to a README or the GitHub issue chooser](https://jinning6.github.io/CyberHuaTuo/#projects). Readers can copy an English or Chinese reply that opens the same step.
+
 [![MCP timed out after 30 seconds. Check the last completed step.](docs/clinic/mcp-timeout/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github)
 
 ### Try the offline CLI

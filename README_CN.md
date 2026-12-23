@@ -7,6 +7,8 @@
 
 [**打开第二期义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [查看药方](cases/mcp/tool-calling/tool-timeout-001.md) · [第一期 · MCP 退出时报错](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [全部义诊](https://jinning6.github.io/CyberHuaTuo/?from=github)
 
+维护者可[把排查入口放进 README 或 GitHub 提问页](https://jinning6.github.io/CyberHuaTuo/#projects)。选好场景，就能复制中英文回复，让同事直接看到同一步。
+
 [![赛博华佗 AI 义诊，MCP 等了 30 秒，卡在哪一步？](docs/clinic/mcp-timeout/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github)
 
 ### 在本地查一张药方

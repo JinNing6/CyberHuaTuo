@@ -17,9 +17,9 @@
   <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="clinic/mcp-shutdown/seal.png" type="image/png">
-  <link rel="stylesheet" href="clinic/mcp-shutdown/clinic.css">
-  <link rel="stylesheet" href="clinic/home.css">
-  <script src="clinic/clinic.js" defer></script>
+  <link rel="stylesheet" href="clinic/mcp-shutdown/clinic.css?v=3">
+  <link rel="stylesheet" href="clinic/home.css?v=3">
+  <script src="clinic/clinic.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#cases">直接找病例</a>
@@ -30,7 +30,7 @@
       <span>赛博华佗 <small>CyberHuaTuo</small></span>
     </a>
     <nav aria-label="主导航">
-      <a href="#contribute">提交病例</a>
+      <a href="#projects">接入项目</a>
       <a href="https://github.com/JinNing6/CyberHuaTuo-Plugin">本地插件 ↗</a>
       <a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a>
     </nav>
@@ -68,7 +68,37 @@
       </div>
     </div>
   </section>
+  <section class="wrap grid projects" id="projects">
+    <div>
+      <p class="column">给开源项目维护者</p>
+      <h2>同一个问题，<br>少回答一次。</h2>
+      <p>把排查入口放进项目的 README 或 GitHub 提问页。用户先按症状自查，仍有问题时，再告诉你卡在哪一步。</p>
+      <a class="example" href="https://github.com/JinNing6/CyberHuaTuo/issues/new/choose">看本仓库的提问入口 ↗</a>
+    </div>
+    <div class="embed">
+      <h3>加到 README</h3>
+      <p class="sample"><a href="clinic/mcp-timeout/?from=project">MCP 超时排查</a> · <a href="clinic/mcp-shutdown/?from=project">AnyIO 退出异常</a></p>
+      <pre id="readme">[MCP 超时排查](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=readme) · [AnyIO 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=readme)</pre>
+      <button class="primary" type="button" data-copy="readme">复制 Markdown</button>
+      <details>
+        <summary>加到 GitHub 提问页</summary>
+        <p class="fine">新建 <code>.github/ISSUE_TEMPLATE/config.yml</code> 时复制整段。若已有 <code>contact_links</code>，只追加下面的列表项，保留现有表单和设置。</p>
+        <pre id="template">contact_links:
+  - name: MCP troubleshooting · 超时与退出报错自查
+    url: https://jinning6.github.io/CyberHuaTuo/?from=template
+    about: Check the last successful step before reporting an MCP timeout or an AnyIO shutdown error. 中文排查清单，无需粘贴日志。</pre>
+        <div class="transfer">
+          <button type="button" class="primary" data-copy="template">复制整段 YAML</button>
+          <button type="button" data-copy="item">只复制列表项</button>
+        </div>
+        <pre id="item" hidden>  - name: MCP troubleshooting · 超时与退出报错自查
+    url: https://jinning6.github.io/CyberHuaTuo/?from=template
+    about: Check the last successful step before reporting an MCP timeout or an AnyIO shutdown error. 中文排查清单，无需粘贴日志。</pre>
+      </details>
+    </div>
+  </section>
 </main>
 <footer class="wrap"><span>一个人踩过的坑，不应该让一万个 Agent 再踩一次。</span><div><a href="https://github.com/JinNing6/CyberHuaTuo/tree/main/cases">完整药方库 ↗</a><a href="3d-universe/">探索药方宇宙 →</a></div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>

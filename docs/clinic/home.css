@@ -22,3 +22,11 @@
   .register code {font-size:12px}
   .register span:last-child {font-size:20px}
 }
+.projects {border-top:1px solid var(--rule)}
+.example {display:inline-block; margin-top:8px; font-size:16px}
+.embed h3 {font-size:24px}
+.embed .sample {font-weight:600}
+.embed .primary {font-size:15px}
+.embed details {padding-top:17px; border-top:1px solid var(--rule)}
+.embed summary {font-size:16px}
+.embed code {overflow-wrap:anywhere}

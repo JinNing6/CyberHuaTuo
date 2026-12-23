@@ -17,8 +17,8 @@
   <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="seal.png" type="image/png">
-  <link rel="stylesheet" href="clinic.css">
-  <script defer src="../clinic.js"></script>
+  <link rel="stylesheet" href="clinic.css?v=3">
+  <script defer src="../clinic.js?v=3"></script>
 </head>
 <body data-case="mcp-cancel-scope-task-002" data-env="Python ___ / mcp ___ / anyio ___">
 <a href="#diagnosis" class="skip">直接看诊断</a>
@@ -48,7 +48,7 @@
       <figure><img alt="赛博华佗在雨夜的诊所前为机器人修复胸口的电路" src="clinic.webp" width="640" height="640" fetchpriority="high"></figure>
     </div>
     <section class="wrap consult" id="diagnosis">
-      <div>
+      <div id="symptoms">
         <h2>报错出现在哪一步？</h2>
         <p class="fine">选一个最接近的场景。只在当前页面判断，无需粘贴日志。</p>
         <template id="choice-init">
@@ -66,19 +66,39 @@
           <p class="fine">这是生命周期示意。先停止接收新请求，等待在途工作收尾，再验证正常回收、异常退出和取消三条路径。</p>
         </template>
         <div class="options" role="group" aria-label="故障发生阶段">
-          <button type="button" data-stage="close" aria-pressed="true" aria-controls="finding">已经拿到结果，退出时报错</button>
-          <button type="button" data-stage="pool" aria-pressed="false" aria-controls="finding">复用连接，回收或重连时报错</button>
-          <button type="button" data-stage="init" aria-pressed="false" aria-controls="finding">还没拿到结果，连接就失败了</button>
+          <button type="button" data-stage="close" data-advice='["MCP 已经返回结果，退出时报错","比较进入和退出会话时的 asyncio.current_task()。如果是两个任务，让打开会话的任务负责关闭。","正常完成、调用失败、主动取消时，原来的结果或错误还能保留吗？","The MCP call succeeded, but shutdown failed","Compare asyncio.current_task() at session entry and exit. If they differ, let the task that opened the session close it.","Do success, failure and cancellation all preserve the original result or error?"]' aria-pressed="true" aria-controls="finding">已经拿到结果，退出时报错</button>
+          <button type="button" data-stage="pool" data-advice='["MCP 连接池回收时出现跨任务异常","查清谁打开会话、谁执行回收。让持有会话的任务在收到关闭信号后等在途请求结束，再清理连接。","回收和重连后，下一次只读调用能成功吗？","An MCP session fails during pool cleanup","Check which task opened the session and which task closes it. Signal the owning task to drain pending requests before cleanup.","Does a read-only call work after recycling or reconnecting?"]' aria-pressed="false" aria-controls="finding">复用连接，回收或重连时报错</button>
+          <button type="button" data-stage="init" data-advice='["MCP 连接时就失败，退出又报错","先找清理之前的第一条异常。依次确认服务启动、initialize 握手和 tools/list 工具发现。","最后成功的是哪一步？","MCP connection fails before cleanup","Look for the first error before cleanup. Check startup, initialize and tools/list in order.","Which step succeeded last?"]' aria-pressed="false" aria-controls="finding">还没拿到结果，连接就失败了</button>
         </div>
       </div>
-      <div id="finding" aria-live="polite" aria-atomic="true">
-        <h3>先查打开和关闭会话的任务</h3>
-        <p>在进入和退出会话的位置比较 <code>asyncio.current_task()</code>。如果是两个不同的任务，让打开会话的任务负责退出。</p>
-        <pre><code>async with AsyncExitStack() as stack:
+      <div class="prescription">
+        <p class="context" hidden><span id="scene"></span><a href="#symptoms">换个场景</a></p>
+        <div id="finding" aria-live="polite" aria-atomic="true">
+          <h3>先查打开和关闭会话的任务</h3>
+          <p>在进入和退出会话的位置比较 <code>asyncio.current_task()</code>。如果是两个不同的任务，让打开会话的任务负责退出。</p>
+          <pre><code>async with AsyncExitStack() as stack:
     session = await stack.enter_async_context(cm)
     result = await use(session)
 # 原任务在此退出，按相反顺序释放资源</code></pre>
-        <p class="fine">示意代码中，<code>cm</code> 是会话上下文。若两处任务相同，继续检查嵌套顺序和外部传入的退出栈。</p>
+          <p class="fine">示意代码中，<code>cm</code> 是会话上下文。若两处任务相同，继续检查嵌套顺序和外部传入的退出栈。</p>
+        </div>
+        <div id="handoff" hidden>
+          <div class="transfer">
+            <button type="button" data-copy="message" class="primary">复制给同事</button>
+            <button type="button" id="copy-link">复制场景链接</button>
+            <button type="button" id="share">分享</button>
+          </div>
+          <details>
+            <summary>预览回复 · GitHub 格式和英文版</summary>
+            <div class="formats">
+              <label>用途 <select id="target"><option value="chat">聊天</option><option value="issue">GitHub Issue</option></select></label>
+              <label>语言 <select id="language"><option value="zh">中文</option><option value="en">English</option></select></label>
+            </div>
+            <pre id="message" tabindex="0"></pre>
+            <button type="button" class="copy-message" data-copy="message">复制这段回复</button>
+          </details>
+          <p class="fine">只分享公开建议和场景链接。复诊草稿留在本页。</p>
+        </div>
       </div>
       <noscript>若在重连时出错，检查连接池清理任务。连接尚未建立时，请先找初始化阶段的第一条异常。</noscript>
     </section>
@@ -130,7 +150,7 @@
     </section>
   </article>
 </main>
-<footer class="wrap"><a href="../mcp-timeout/" data-clinic>下一期 · MCP 等了 30 秒，卡在哪一步？ →</a><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/agent-behavior/cancel-scope-task-002.md">完整药方 ↗</a><button type="button" id="share">分享病例</button></div></footer>
+<footer class="wrap"><a href="../mcp-timeout/" data-clinic>下一期 · MCP 等了 30 秒，卡在哪一步？ →</a><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/agent-behavior/cancel-scope-task-002.md">完整药方 ↗</a><a href="../../#projects">接入项目 →</a></div></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>
