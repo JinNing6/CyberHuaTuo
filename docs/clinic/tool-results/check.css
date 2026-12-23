@@ -1,0 +1,96 @@
+[hidden] {display:none !important}
+.opening,.precaution,article {display:grid; grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr); align-items:start; gap:clamp(32px,5vw,82px)}
+.opening {align-items:center; padding-block:clamp(34px,4vw,61px)}
+h1 {font-size:clamp(36px,4.45vw,64px); line-height:1.13; text-wrap:wrap}
+.intro {max-width:25em; margin-top:21px; line-height:1.75}
+.intro-copy>a {color:var(--jade)}
+.diagram {max-width:380px; margin:30px 0 22px; border-block:1px solid var(--rule); padding:15px 0 18px}
+.captions,.pair {display:flex; align-items:center; justify-content:space-between; gap:10px}
+.captions {font-size:14px; color:var(--sub)}
+.captions span:not(:nth-child(2)) {min-width:78px}
+.captions span:last-child {text-align:right}
+.captions span:nth-child(2) {font-size:12px}
+.pair {margin-top:12px; color:var(--jade); font-weight:700}
+.pair code {font:600 16px/1.7 var(--mono); min-width:78px; text-align:center; background:var(--pale); padding:3px 7px; border-radius:5px}
+.pair i {flex:1; border-top:2px solid}
+.pair b {display:grid; place-items:center; font:600 15px/1 var(--mono); border:1px solid; border-radius:50%; width:23px; height:23px}
+.gap {color:var(--rust)}
+.gap code {background:none; border:1px dashed}
+.gap i {border-top-style:dashed}
+.checker {border:1px solid var(--rule); border-top:4px solid var(--jade); border-radius:8px; padding:clamp(20px,2.5vw,36px); background:color-mix(in srgb, var(--paper), var(--pale) 23%)}
+.checker h2 {font-size:clamp(23px,2.4vw,34px); margin:0 0 15px}
+.tabs,.controls {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tabs button,.controls button {font-size:15px; padding:8px 12px; font-weight:600}
+.tabs {gap:6px}
+.tabs button {border:1px solid var(--rule); flex:auto; font:600 14px/1.4 var(--mono); padding:11px 7px}
+.tabs button[aria-pressed="true"] {background:var(--jade); border-color:var(--jade); color:var(--on)}
+.tabs button:hover,.controls button:hover {box-shadow:0 0 0 2px var(--rule)}
+.inputs {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.inputs label {display:flex; flex-direction:column; font-size:15px; font-weight:650; min-width:0}
+.inputs textarea {margin-top:auto}
+label code {display:block; font-size:13px; font-weight:400; color:var(--sub); min-height:2em; margin:3px 0}
+.inputs textarea {box-sizing:border-box; display:block; width:100%; padding:12px; resize:vertical; min-height:88px; background:var(--paper); color:var(--ink); font:16px/1.55 var(--mono); border:1px solid var(--rule); border-radius:5px}
+.inputs textarea::placeholder {color:var(--sub)}
+.privacy,.end {margin:13px 0; font-size:14px; line-height:1.6}
+.end {margin-bottom:0}
+.controls {gap:8px 14px; margin-top:15px}
+.controls button.primary {padding-inline:18px}
+.controls button:not(.primary) {border:1px solid var(--rule); color:var(--jade)}
+.controls a {font-size:14px}
+#output:not(:empty) {background:var(--pale); padding:15px 18px; border-left:3px solid var(--jade); margin:20px 0 12px; font-size:15px; overflow-wrap:anywhere}
+#output[data-state="problem"]:not(:empty) {border-color:var(--rust)}
+#output[data-state="problem"] strong {color:var(--rust)}
+#output p {margin:5px 0 0}
+.hint {font-size:15px; line-height:1.7; margin-top:19px}
+.precaution {padding-block:34px; align-items:center}
+.precaution h2 {font-size:clamp(24px,2.4vw,33px); margin:0}
+.precaution p {margin:4px 0}
+#checks {padding-block:clamp(36px,5vw,72px)}
+#checks>h2 {margin-bottom:5px}
+#checks>p {margin:10px 0 24px}
+article {border-top:1px solid var(--rule); padding-block:38px}
+article:target {border-top:3px solid var(--rust)}
+article h3 {font-size:clamp(24px,2.3vw,32px)}
+article .column {margin-bottom:12px}
+.keys {margin:0; color:var(--jade); font-weight:700}
+.keys code {font-size:15px}
+.example {background:var(--pale); padding:13px 17px; border-radius:5px}
+.back {font-size:15px}
+#checks .final {margin-bottom:0}
+@media(max-width:1000px) {
+  .opening,.precaution,article {gap:30px; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .controls {gap:8px 10px}
+  .controls button,.tabs button {font-size:13px}
+  .intro {font-size:16px}
+  .tabs button {font-family:inherit}
+}
+@media(max-width:810px) {
+  .opening,.precaution,article {grid-template-columns:100%; gap:22px}
+  .intro {margin:13px 0 0; max-width:none}
+  .diagram,.intro-copy>a {display:none}
+  .opening {padding:27px 0 34px}
+  .column {margin-bottom:12px}
+  h1 {font-size:clamp(32px,8.6vw,46px)}
+  .checker {padding:18px}
+  .inputs {gap:10px}
+  .inputs label code {font-size:12px}
+  .precaution {gap:12px}
+  .tabs button {padding:9px 6px}
+  .controls button,.controls button.primary {padding:8px 10px}
+  article {padding-block:30px; gap:14px}
+  .controls a {font-size:14px}
+  .article-tools {margin-top:10px}
+}
+@media(max-width:390px){
+  .tabs {display:grid; grid-template-columns:1fr 1fr}
+  .tabs button:first-child {grid-column:1/-1}
+  .inputs {grid-template-columns:1fr}
+  .inputs textarea {min-height:70px; height:74px}
+  .inputs label code {min-height:0}
+  .controls {gap:7px}
+  .inputs label code {margin-block:1px 4px}
+}
+@media print {
+  .checker,.back,.controls,nav {display:none}
+  .opening,.precaution,article {display:block; padding:14px 0; break-inside:avoid}
+}

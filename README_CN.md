@@ -2,6 +2,9 @@
 
 你的 Agent 生病了？在这里查报错、看证据，验证哪张药方适合你的环境。[English](README.md)
 
+**[第三期义诊 · 工具跑完了，少了哪条结果？](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=github)**<br>
+两次调用、两条结果，为什么还报 400？点「载入示例」，看出哪条重复、哪条漏回。支持 [Chat Completions](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=github#chat)、[Responses](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=github#responses) 和 [Claude Messages](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=github#claude)。只填脱敏 ID，核对过程全在本机完成。
+
 **MCP 等了 30 秒，到底卡在哪一步？**<br>
 工具列表都没出现，先查握手。快工具能用，慢工具超时，沿着请求查下游。写入类操作先确认结果，再决定能否重试。
 
@@ -16,7 +19,7 @@
 下面用已发布版本自带的 LangChain 病例试一次。需要 Python 3.10 或更高版本，查询无需模型密钥。
 
 ```bash
-python -m pip install --upgrade "cyberhuatuo>=0.2.5" "mcp<2"
+python -m pip install --upgrade "cyberhuatuo>=0.2.6" "mcp<2"
 cyberhuatuo cure "ImportError: cannot import name ChatOpenAI from langchain" --framework langchain
 ```
 
