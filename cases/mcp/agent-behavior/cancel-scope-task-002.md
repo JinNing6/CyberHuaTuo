@@ -1,124 +1,69 @@
 ---
 id: "mcp-cancel-scope-task-002"
-title: "MCP Server RuntimeError: Attempted to exit cancel scope in different task"
-title_en: "MCP Server RuntimeError: Attempted to exit cancel scope in different task"
+title: "MCP 退出时出现跨任务 cancel scope 异常"
+title_en: "MCP shutdown raises Attempted to exit cancel scope in a different task"
 framework: "mcp"
-framework_version: ">=1.0.0"
+framework_version: "Python SDK with AnyIO task groups"
 language: "python"
-tags:
-  - "agent-behavior"
-  - "performance"
-severity: "critical"
-complexity: "complex"
+tags: [mcp, anyio, asyncio, shutdown]
+severity: "high"
+complexity: "moderate"
+quality_status: "reviewed"
+disease_category: "agent-and-tooling"
+case_origin: "upstream-documentation"
 environment:
   python_version: ">=3.10"
   os: "any"
 created_at: "2026-03-11"
-updated_at: "2026-03-11"
+updated_at: "2026-12-23"
+reviewed_at: "2026-12-23"
+reviewed_by: "OpenAI Codex (public documentation review)"
+match_signatures:
+  - "Attempted to exit cancel scope in a different task than it was entered in"
 contributors:
   - github: "CyberHuaTuo"
-source_url: "https://github.com/modelcontextprotocol/python-sdk/issues/521"
+source_url: "https://anyio.readthedocs.io/en/stable/cancellation.html#avoiding-cancel-scope-stack-corruption"
+evidence_urls:
+  - "https://github.com/bytedance/deer-flow/issues/3379"
+  - "https://github.com/Kiln-AI/Kiln/issues/2108"
+  - "https://github.com/modelcontextprotocol/python-sdk/issues/4175"
 related_cases: []
 ---
 
-## 🏥 症状描述
-Symptom Description
+## 症状描述 / Symptoms
 
-MCP Server 在处理并发请求时突然崩溃，抛出 `RuntimeError` 关于 cancel scope 的异步任务冲突。该问题在 MCP Python SDK 中是高赞 Issue，影响所有使用 anyio/trio 风格异步的 MCP Server。
+MCP 工具已返回结果，关闭、回收或重连会话时出现异常。若工具还没开始工作，先查连接或握手阶段的第一条错误。
 
-## 🔍 错误信息
-Error Message
+## 错误信息 / Error
 
-```python
-RuntimeError: Attempted to exit cancel scope in a different task 
-than it was entered in
+```text
+RuntimeError: Attempted to exit cancel scope in a different task than it was entered in
 ```
 
-或
+## 根因分析 / Root cause
 
-```
-RuntimeError: This cancel scope is not active
-```
+[AnyIO 文档](https://anyio.readthedocs.io/en/stable/cancellation.html#avoiding-cancel-scope-stack-corruption)要求取消作用域在同一个任务中按后进先出的顺序退出。MCP 的会话和传输上下文可能持有任务组。
+若一个任务打开会话、另一个任务负责清理，工具调用即使成功，退出仍会失败。
 
-完整堆栈通常涉及 anyio 的 cancel scope：
+## 药方 / Exact fix
 
-```
-File "anyio/_backends/_asyncio.py", line XXX, in __aexit__
-    raise RuntimeError("Attempted to exit cancel scope in a different task")
-```
+1. 在进入和退出会话处比较 `asyncio.current_task()` 的对象身份。两个任务可能同名。
+2. 如果任务不同，把建立、使用和关闭会话放进同一个任务中的嵌套 `async with`，先退出会话，再退出传输。
+3. 若使用长连接池，让持有会话的常驻任务接收关闭信号并完成清理。其他任务等待它退出。
+4. 如果任务相同，继续检查 `AsyncExitStack` 的归属与嵌套顺序，并保留更早的原始异常。
 
-## 🔬 根因分析
-Root Cause Analysis
+## 验证 / Verification
 
-1. **anyio CancelScope 在不同 Task 之间被共享**：MCP Python SDK 使用 anyio 进行异步操作，CancelScope 对象不能跨 Task 使用
-2. **并发请求导致 Context 混淆**：多个客户端同时请求时，Server 端的异步上下文管理出现问题
-3. **生命周期管理不当**：Server 的某些资源在异步 Context Manager 之外被访问
+在你的项目中分别检查正常完成、工具失败和主动取消。核对原始返回值或异常是否保留，关闭时有无新异常，连接和子进程是否按预期释放。
 
-## 💊 药方
-Prescriptions
+## 风险与回退 / Safety and rollback
 
-### 药方 1：升级 MCP Python SDK ✅ 推荐
+根据实际框架版本核对生命周期约定。若提前释放仍在使用的连接，撤回此次关闭流程改动，检查在途请求。避免吞掉异常或一律关闭并发。
 
-```bash
-pip install mcp --upgrade
-```
+## 公开线索 / References
 
-多个 cancel scope 相关的 bug 在 v1.2+ 版本中已修复。
+- [DeerFlow #3379](https://github.com/bytedance/deer-flow/issues/3379) 提到会话池清理和工具发现两个入口。
+- [Kiln #2108](https://github.com/Kiln-AI/Kiln/issues/2108) 描述了子任务打开、父任务清理的情形。
+- [MCP Python SDK #4175](https://github.com/modelcontextprotocol/python-sdk/issues/4175) 讨论了调用方传入外部退出栈的情况。
 
-### 药方 2：确保 Tool Handler 是 async 安全的
-
-```python
-from mcp.server import Server
-import mcp.types as types
-
-server = Server("my-server")
-
-@server.call_tool()
-async def handle_tool(name: str, arguments: dict) -> list[types.TextContent]:
-    # ✅ 不要在 tool handler 里创建新的 Task
-    # ✅ 不要使用 threading 混合 asyncio
-    result = await async_operation(arguments)
-    return [types.TextContent(type="text", text=str(result))]
-```
-
-### 药方 3：避免在 handler 中使用 asyncio.create_task
-
-```python
-# ❌ 错误：在 handler 中创建新 Task
-@server.call_tool()
-async def bad_handler(name: str, arguments: dict):
-    task = asyncio.create_task(some_operation())  # 会导致 cancel scope 问题
-    result = await task
-    return [types.TextContent(type="text", text=result)]
-
-# ✅ 正确：直接 await
-@server.call_tool()
-async def good_handler(name: str, arguments: dict):
-    result = await some_operation()  # 在同一个 task 中执行
-    return [types.TextContent(type="text", text=result)]
-```
-
-### 药方 4：使用 anyio.create_task_group 替代
-
-```python
-import anyio
-
-@server.call_tool()
-async def handler(name: str, arguments: dict):
-    results = []
-    async with anyio.create_task_group() as tg:
-        # 在 task group 内安全地运行并发操作
-        tg.start_soon(fetch_data, "source1", results)
-        tg.start_soon(fetch_data, "source2", results)
-    return [types.TextContent(type="text", text=str(results))]
-```
-
-## 🔗 参考资料
-References
-
-- [MCP Python SDK Issue #521](https://github.com/modelcontextprotocol/python-sdk/issues/521) — 7 条评论
-- [anyio Documentation - Cancel Scopes](https://anyio.readthedocs.io/en/stable/cancellation.html)
-
----
-
-> 📝 本药方由 [@CyberHuaTuo](https://github.com/CyberHuaTuo) 贡献 · 来源于 GitHub Issue #521
+本页按公开文档与社区问题整理，使用前请核对你的触发路径。

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 社区讨论
-    url: https://github.com/CyberHuaTuo/CyberHuaTuo/discussions
-    about: 提问、讨论、分享经验
+  - name: Agent Traceback Clinic · 提交脱敏报错
+    url: https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml
+    about: Describe a reproducible failure and its environment. Remove private data first.
+  - name: Clinic results · 反馈药方是否有效
+    url: https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3
+    about: Share the case ID, versions and the outcome without posting private logs.

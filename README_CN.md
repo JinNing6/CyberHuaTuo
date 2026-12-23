@@ -1,19 +1,33 @@
+# 赛博华佗 · CyberHuaTuo
+
+你的 Agent 生病了？在这里查报错、看证据，验证哪张药方适合你的环境。[English](README.md)
+
+**MCP 已经返回 `ok`，退出时怎么又报错了？**<br>
+对照 DeerFlow、Kiln 和 MCP Python SDK 的公开讨论，查清谁打开会话、谁负责收尾。
+
+[**打开第一期义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [查看排查建议](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [提交脱敏报错](https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml)
+
+[![赛博华佗 AI 义诊，MCP 调用成功，退出却报错？](docs/clinic/mcp-shutdown/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github)
+
+### 在本地查一张药方
+
+下面用已发布版本自带的 LangChain 病例试一次。需要 Python 3.10 或更高版本，查询无需模型密钥。
+
+```bash
+python -m pip install --upgrade "cyberhuatuo>=0.2.5" "mcp<2"
+cyberhuatuo cure "ImportError: cannot import name ChatOpenAI from langchain" --framework langchain
+```
+
+命令会列出依赖变更、导入方式和验证方法，由你决定是否应用。
+[安装插件](https://github.com/JinNing6/CyberHuaTuo-Plugin) · [浏览药方库](cases/) · [告诉我们结果](https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3)
+
+<details>
+<summary>展开赛博华佗原画与药方天阵</summary>
+
 <p align="center">
   <a href="#-快速开始">
     <img src="assets/banner_animated.svg" alt="赛博华佗 Banner" width="100%"/>
   </a>
-</p>
-
-<h1 align="center">🩺 赛博华佗 / CyberHuaTuo</h1>
-
-<p align="center">
-  <strong>开源 AI 诊所 — 治病 · 养生 · 强体。</strong><br>
-  <strong>The open-source AI clinic — Diagnose, Nourish, Fortify.</strong>
-</p>
-
-<p align="center">
-  <em>你的 AI 病了？走进来，剩下的交给华佗。</em><br>
-  <em>不只是修 Bug —— 我们让你的 AI 百毒不侵。</em>
 </p>
 
 <p align="center">
@@ -57,6 +71,8 @@
 <p align="center">
   <sub>🎨 <em>所有画作均由 AI 文生图创作 · All artwork AI-generated</em></sub>
 </p>
+
+</details>
 
 <p align="center">
   <a href="https://github.com/JinNing6/CyberHuaTuo/stargazers"><img src="https://img.shields.io/github/stars/JinNing6/CyberHuaTuo?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0E1A&color=00D09C" alt="Stars"/></a>

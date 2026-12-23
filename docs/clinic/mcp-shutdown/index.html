@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 调用成功，退出却报错？AnyIO cancel scope 跨任务异常 | 赛博华佗</title>
+  <meta name="description" content="MCP 工具调用后，退出却出现 Attempted to exit cancel scope in a different task than it was entered in。对照公开问题，排查会话归属、连接回收和初始化异常。">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCP 调用成功，退出却报错？｜赛博华佗 AI 义诊">
+  <meta property="og:description" content="三份公开问题记录，帮助你查清哪个任务应该关闭会话。">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="seal.png" type="image/png">
+  <link rel="stylesheet" href="clinic.css">
+  <script defer src="clinic.js"></script>
+</head>
+<body>
+<a href="#diagnosis" class="skip">直接看诊断</a>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="https://github.com/JinNing6/CyberHuaTuo" aria-label="赛博华佗 GitHub 项目主页">
+      <span class="seal" aria-hidden="true">赛博<br>华佗</span>
+      <span>赛博华佗 <small>CyberHuaTuo</small></span>
+    </a>
+    <nav aria-label="病例导航">
+      <a href="#guide">排查建议</a>
+      <a href="#feedback">反馈疗效</a>
+      <a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <article>
+    <div class="wrap hero">
+      <div class="lead">
+        <p class="column">AI 义诊 <span>/</span> Agent 与工具链科</p>
+        <h1>MCP 调用成功，<br><em>退出却报错？</em></h1>
+        <p class="intro">工具已经返回结果，屏幕上却多了一串红字。先看最后一行，再查是谁关了会话。</p>
+        <pre class="trace"><code><b>RuntimeError</b>: Attempted to exit cancel scope in a different task than it was entered in</code></pre>
+        <div class="actions"><a href="#diagnosis" class="primary">对照我的情况 <span aria-hidden="true">↓</span></a><a href="#guide">看排查步骤</a></div>
+      </div>
+      <figure><img alt="赛博华佗在雨夜的诊所前为机器人修复胸口的电路" src="clinic.webp" width="640" height="640" fetchpriority="high"></figure>
+    </div>
+    <section class="wrap consult" id="diagnosis">
+      <div>
+        <h2>报错出现在哪一步？</h2>
+        <p class="fine">选一个最接近的场景。只在当前页面判断，无需粘贴日志。</p>
+        <div class="options" role="group" aria-label="故障发生阶段">
+          <button type="button" data-stage="close" aria-pressed="true" aria-controls="finding">已经拿到结果，退出时报错</button>
+          <button type="button" data-stage="pool" aria-pressed="false" aria-controls="finding">复用连接，回收或重连时报错</button>
+          <button type="button" data-stage="init" aria-pressed="false" aria-controls="finding">还没拿到结果，连接就失败了</button>
+        </div>
+      </div>
+      <div id="finding" aria-live="polite" aria-atomic="true">
+        <h3>先查打开和关闭会话的任务</h3>
+        <p>在进入和退出会话的位置比较 <code>asyncio.current_task()</code>。如果是两个不同的任务，让打开会话的任务负责退出。</p>
+        <pre><code>async with AsyncExitStack() as stack:
+    session = await stack.enter_async_context(cm)
+    result = await use(session)
+# 原任务在此退出，按相反顺序释放资源</code></pre>
+        <p class="fine">示意代码中，<code>cm</code> 是会话上下文。若两处任务相同，继续检查嵌套顺序和外部传入的退出栈。</p>
+      </div>
+      <noscript>若在重连时出错，检查连接池清理任务。连接尚未建立时，请先找初始化阶段的第一条异常。</noscript>
+    </section>
+    <section class="lab" id="guide">
+      <div class="wrap grid">
+        <div>
+          <h2>谁打开，谁收尾</h2>
+          <p>AnyIO 要求同一个任务按后进先出的顺序退出自己进入的取消作用域。MCP 的连接和会话可能各自持有一个任务组。</p>
+          <p>如果连接在子任务里打开，父任务却接管了清理，就可能在最后一步报错。</p>
+          <a href="https://anyio.readthedocs.io/en/stable/cancellation.html#avoiding-cancel-scope-stack-corruption" class="download">查阅 AnyIO 文档 ↗</a>
+        </div>
+        <div class="results">
+          <div><b>进入时</b><code>Task A</code><strong>打开会话</strong></div>
+          <div><b>退出时</b><code>Task A</code><strong>关闭会话</strong></div>
+          <p>在项目里，按下面的顺序检查会话归属。</p>
+          <div class="terminal"><pre id="commands">谁进入了会话上下文？
+谁触发关闭，谁实际执行关闭？
+先关闭会话，还是先关闭传输？
+正常完成、失败、取消都能收尾吗？</pre><button type="button" data-copy="commands">复制排查清单</button></div>
+          <p class="fine">如果改动导致连接过早释放，请回退，再检查是否还有请求占用连接。</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap grid evidence">
+      <div><h2>同一句报错，<br>不同的触发路径</h2><p class="fine">以下记录出自各项目的公开讨论。先对照触发条件，再决定是否调整会话的关闭方式。</p></div>
+      <div class="refs">
+        <a href="https://github.com/bytedance/deer-flow/issues/3379"><b>DeerFlow #3379 ↗</b><span>会话池清理与工具发现</span></a>
+        <a href="https://github.com/Kiln-AI/Kiln/issues/2108"><b>Kiln #2108 ↗</b><span>子任务打开，父任务清理</span></a>
+        <a href="https://github.com/modelcontextprotocol/python-sdk/issues/4175"><b>MCP Python SDK #4175 ↗</b><span>调用方传入退出栈</span></a>
+        <a href="https://anyio.readthedocs.io/en/stable/cancellation.html#avoiding-cancel-scope-stack-corruption"><b>AnyIO 文档 ↗</b><span>取消作用域的退出顺序</span></a>
+      </div>
+    </section>
+    <section class="wrap report" id="feedback">
+      <h2>这张药方对你有用吗？</h2>
+      <p>试过后，给下一位遇到同样问题的人留个结果。</p>
+      <div role="group" aria-label="药方效果" class="choices">
+        <button type="button" data-result="yes" aria-pressed="false">有效</button>
+        <button type="button" data-result="partial" aria-pressed="false">部分有效</button>
+        <button type="button" data-result="no" aria-pressed="false">无效</button>
+      </div>
+      <div id="reply" hidden>
+        <p class="fine">这是本地生成的草稿。复制后到公开急诊帖粘贴，补齐版本与复测结果，确认脱敏后再发布。</p>
+        <pre id="draft" tabindex="0"></pre>
+        <div class="actions"><button class="primary" data-copy="draft" type="button">复制反馈草稿</button><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3" target="_blank" rel="noopener noreferrer">打开 GitHub 急诊帖 ↗</a></div>
+      </div>
+      <noscript><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3">前往公开急诊帖反馈</a></noscript>
+      <p class="fine">页面不会自动提交反馈。遇到另一种错误？<a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml">提交脱敏病例 ↗</a></p>
+    </section>
+  </article>
+</main>
+<footer class="wrap"><span>赛博华佗 · AI 义诊</span><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/agent-behavior/cancel-scope-task-002.md">完整药方 ↗</a><button type="button" id="share">分享病例</button></div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

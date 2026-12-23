@@ -1,19 +1,33 @@
+# CyberHuaTuo · 赛博华佗
+
+Find a fix for an AI agent traceback, check the evidence and test it in your own environment. [中文说明](README_CN.md)
+
+**MCP returned `ok`. Why did shutdown fail?**<br>
+An AnyIO cancel scope must be exited by the task that entered it. Follow the public reports from DeerFlow, Kiln and the MCP Python SDK to check which task owns the session.
+
+[**Open the interactive case · 中文义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [Read the troubleshooting guide](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [Share a redacted traceback](https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml)
+
+[![MCP shutdown clinic. Same tool, two ways to close the session.](docs/clinic/mcp-shutdown/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github)
+
+### Try the offline CLI
+
+Python 3.10+. This example uses a case bundled with the published package. No model key is required.
+
+```bash
+python -m pip install --upgrade "cyberhuatuo>=0.2.5" "mcp<2"
+cyberhuatuo cure "ImportError: cannot import name ChatOpenAI from langchain" --framework langchain
+```
+
+The command explains the package change and how to test it. You choose whether to apply it.
+[CLI and MCP plugin](https://github.com/JinNing6/CyberHuaTuo-Plugin) · [Browse cases](cases/) · [Report how the fix worked](https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3)
+
+<details>
+<summary>Explore the clinic artwork, soul rings and 3D prescription map</summary>
+
 <p align="center">
   <a href="#-quick-start">
     <img src="assets/banner_animated.svg" alt="CyberHuaTuo Banner" width="100%"/>
   </a>
-</p>
-
-<h1 align="center">🩺 CyberHuaTuo / 赛博华佗</h1>
-
-<p align="center">
-  <strong>The world's first open-source AI clinic — where 2,000 years of healing wisdom meets cyber alchemy.</strong><br>
-  <strong>全球首个开源 AI 诊所 — 两千年望闻问切，遇见赛博炼丹术。</strong>
-</p>
-
-<p align="center">
-  <em>Your AI is sick? Walk in. We heal what others can't even diagnose.</em><br>
-  <em>你的 AI 生病了？推门而入。别人诊断不了的，我们药到病除。</em>
 </p>
 
 <p align="center">
@@ -140,6 +154,8 @@
 <p align="center">
   <a href="https://jinning6.github.io/CyberHuaTuo/3d-universe/"><strong>🔮 Enter the Qimen Dunjia Formation → 进入奇门遁甲 · 药方天阵</strong></a>
 </p>
+
+</details>
 
 <p align="center">
   <a href="https://github.com/JinNing6/CyberHuaTuo/stargazers"><img src="https://img.shields.io/github/stars/JinNing6/CyberHuaTuo?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0E1A&color=00D09C" alt="Stars"/></a>
