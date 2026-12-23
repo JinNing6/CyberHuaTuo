@@ -1,6 +1,6 @@
 # 🏥 疫情通报 Epidemic Report
 
-> 🕐 最后更新: 2026-12-23 04:37 · 自动生成 by `tools/stats.py`
+> 🕐 最后更新: 2026-12-23 09:50 · 自动生成 by `tools/stats.py`
 
 ---
 
@@ -27,16 +27,16 @@
 
 ## ⚠️ 严重程度分布
 
-- 🔴 **critical**: 11 ███████████
-- 🟠 **high**: 18 ██████████████████
+- 🔴 **critical**: 10 ██████████
+- 🟠 **high**: 19 ███████████████████
 - 🟡 **medium**: 7 ███████
 - 🟢 **low**: 0 
 
 ## 🧩 复杂度分布
 
 - **simple**: 8 ▓▓▓▓▓▓▓▓
-- **moderate**: 18 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-- **complex**: 10 ▓▓▓▓▓▓▓▓▓▓
+- **moderate**: 19 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+- **complex**: 9 ▓▓▓▓▓▓▓▓▓
 - **extreme**: 0 
 
 ## 🏷️ 热门标签 Top 10
@@ -45,12 +45,12 @@
 - `sandbox` (7)
 - `tool-calling` (7)
 - `breaking-change` (7)
-- `agent-behavior` (6)
+- `agent-behavior` (5)
 - `security` (4)
 - `authentication` (4)
 - `retrieval` (4)
 - `migration` (4)
-- `performance` (4)
+- `mcp` (3)
 
 ## 🏆 贡献者 Hall of Fame
 
