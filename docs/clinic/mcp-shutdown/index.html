@@ -18,18 +18,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="seal.png" type="image/png">
   <link rel="stylesheet" href="clinic.css">
-  <script defer src="clinic.js"></script>
+  <script defer src="../clinic.js"></script>
 </head>
-<body>
+<body data-case="mcp-cancel-scope-task-002" data-env="Python ___ / mcp ___ / anyio ___">
 <a href="#diagnosis" class="skip">直接看诊断</a>
 <header>
   <div class="wrap bar">
-    <a class="name" href="https://github.com/JinNing6/CyberHuaTuo" aria-label="赛博华佗 GitHub 项目主页">
+    <a class="name" data-clinic href="../../" aria-label="全部义诊">
       <span class="seal" aria-hidden="true">赛博<br>华佗</span>
       <span>赛博华佗 <small>CyberHuaTuo</small></span>
     </a>
     <nav aria-label="病例导航">
-      <a href="#guide">排查建议</a>
+      <a data-clinic href="../../">全部义诊</a>
       <a href="#feedback">反馈疗效</a>
       <a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a>
     </nav>
@@ -39,7 +39,7 @@
   <article>
     <div class="wrap hero">
       <div class="lead">
-        <p class="column">AI 义诊 <span>/</span> Agent 与工具链科</p>
+        <p class="column">AI 义诊 01 <span>/</span> Agent 与工具链科</p>
         <h1>MCP 调用成功，<br><em>退出却报错？</em></h1>
         <p class="intro">工具已经返回结果，屏幕上却多了一串红字。先看最后一行，再查是谁关了会话。</p>
         <pre class="trace"><code><b>RuntimeError</b>: Attempted to exit cancel scope in a different task than it was entered in</code></pre>
@@ -51,6 +51,20 @@
       <div>
         <h2>报错出现在哪一步？</h2>
         <p class="fine">选一个最接近的场景。只在当前页面判断，无需粘贴日志。</p>
+        <template id="choice-init">
+          <h3>先找初始化阶段的第一条异常</h3>
+          <p>如果没有拿到工具结果，关闭时的报错可能是次生异常。查看最早失败的一步，确认服务是否启动、握手是否成功、工具是否注册。</p>
+          <pre><code>启动服务 → initialize → list_tools → call_tool</code></pre>
+          <p class="fine">记录失败步骤和 SDK 版本。若只有超时或找不到工具，本页的关闭方式无法解释它。可<a href="../mcp-timeout/" data-clinic>按超时阶段排查</a>。</p>
+        </template>
+        <template id="choice-pool">
+          <h3>看连接池把清理交给了谁</h3>
+          <p>从首次借出连接的位置开始，追到回收、重连或淘汰的入口。若子任务创建了会话，父任务却统一关闭它，先把生命周期收回到一个常驻任务中。</p>
+          <pre><code>async with session_context() as session:
+    await serve_until_stopped(session, stop)
+# 其他任务发出停止信号，等待拥有者退出</code></pre>
+          <p class="fine">这是生命周期示意。先停止接收新请求，等待在途工作收尾，再验证正常回收、异常退出和取消三条路径。</p>
+        </template>
         <div class="options" role="group" aria-label="故障发生阶段">
           <button type="button" data-stage="close" aria-pressed="true" aria-controls="finding">已经拿到结果，退出时报错</button>
           <button type="button" data-stage="pool" aria-pressed="false" aria-controls="finding">复用连接，回收或重连时报错</button>
@@ -106,16 +120,17 @@
         <button type="button" data-result="no" aria-pressed="false">无效</button>
       </div>
       <div id="reply" hidden>
-        <p class="fine">这是本地生成的草稿。复制后到公开急诊帖粘贴，补齐版本与复测结果，确认脱敏后再发布。</p>
+        <p class="fine">草稿只在本页生成。前往 GitHub 后补上相关版本和一句复测结果，删除隐私信息，再自行决定是否公开提交。</p>
         <pre id="draft" tabindex="0"></pre>
-        <div class="actions"><button class="primary" data-copy="draft" type="button">复制反馈草稿</button><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3" target="_blank" rel="noopener noreferrer">打开 GitHub 急诊帖 ↗</a></div>
+        <div class="actions"><a class="primary" id="form" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml" target="_blank" rel="noopener noreferrer">去 GitHub 填写反馈 ↗</a><button data-copy="draft" type="button">复制草稿</button></div>
+        <p class="fine">也可以复制草稿，粘贴到<a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3" target="_blank" rel="noopener noreferrer">已开设的急诊帖 ↗</a>。</p>
       </div>
       <noscript><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3">前往公开急诊帖反馈</a></noscript>
       <p class="fine">页面不会自动提交反馈。遇到另一种错误？<a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml">提交脱敏病例 ↗</a></p>
     </section>
   </article>
 </main>
-<footer class="wrap"><span>赛博华佗 · AI 义诊</span><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/agent-behavior/cancel-scope-task-002.md">完整药方 ↗</a><button type="button" id="share">分享病例</button></div></footer>
+<footer class="wrap"><a href="../mcp-timeout/" data-clinic>下一期 · MCP 等了 30 秒，卡在哪一步？ →</a><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/agent-behavior/cancel-scope-task-002.md">完整药方 ↗</a><button type="button" id="share">分享病例</button></div></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>

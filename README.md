@@ -2,12 +2,12 @@
 
 Find a fix for an AI agent traceback, check the evidence and test it in your own environment. [中文说明](README_CN.md)
 
-**MCP returned `ok`. Why did shutdown fail?**<br>
-An AnyIO cancel scope must be exited by the task that entered it. Follow the public reports from DeerFlow, Kiln and the MCP Python SDK to check which task owns the session.
+**MCP timed out after 30 seconds. Which step failed?**<br>
+If the tool list never appeared, check the handshake. If a fast tool still works, trace the slow call before changing timeouts. Check whether a write went through before retrying it.
 
-[**Open the interactive case · 中文义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [Read the troubleshooting guide](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [Share a redacted traceback](https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml)
+[**Open the timeout guide · 中文义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [Read the case](cases/mcp/tool-calling/tool-timeout-001.md) · [MCP shutdown and AnyIO](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [All clinics](https://jinning6.github.io/CyberHuaTuo/?from=github)
 
-[![MCP shutdown clinic. Same tool, two ways to close the session.](docs/clinic/mcp-shutdown/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github)
+[![MCP timed out after 30 seconds. Check the last completed step.](docs/clinic/mcp-timeout/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github)
 
 ### Try the offline CLI
 

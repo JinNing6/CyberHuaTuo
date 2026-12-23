@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 等了 30 秒，卡在哪一步？McpError 超时排查 | 赛博华佗</title>
+  <meta name="description" content="Timed out while waiting for response to ClientRequest. 在 MCP 初始化、工具调用、界面等待和写入结果不明四种场景中排查超时，核对取消和重试条件。">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCP 等了 30 秒，卡在哪一步？｜赛博华佗 AI 义诊">
+  <meta property="og:description" content="对照四份公开问题，先找最后成功的一步，再决定要改哪个超时设置。">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../mcp-shutdown/seal.png" type="image/png">
+  <link rel="stylesheet" href="../mcp-shutdown/clinic.css">
+  <script defer src="../clinic.js"></script>
+</head>
+<body data-case="mcp-tool-timeout-001" data-env="客户端 ___ / SDK ___">
+<a href="#diagnosis" class="skip">直接看诊断</a>
+<header>
+  <div class="wrap bar">
+    <a class="name" data-clinic href="../../" aria-label="全部义诊">
+      <span class="seal" aria-hidden="true">赛博<br>华佗</span>
+      <span>赛博华佗 <small>CyberHuaTuo</small></span>
+    </a>
+    <nav aria-label="病例导航">
+      <a data-clinic href="../../">全部义诊</a>
+      <a href="#feedback">反馈疗效</a>
+      <a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <article>
+    <div class="wrap hero">
+      <div class="lead">
+        <p class="column">AI 义诊 02 <span>/</span> Agent 与工具链科</p>
+        <h1>MCP 等了 30 秒，<br><em>卡在哪一步？</em></h1>
+        <p class="intro">工具列表都没出现，和只有慢工具超时，可能报同一句错。先找出最后成功的一步。</p>
+        <pre class="trace"><code><b>McpError</b>: Timed out while waiting for response to ClientRequest. Waited 30.0 seconds.</code></pre>
+        <div class="actions"><a href="#diagnosis" class="primary">对照我的情况 <span aria-hidden="true">↓</span></a><a href="#guide">看排查清单</a></div>
+      </div>
+      <figure><img alt="赛博华佗在诊室检查一只机械猫的心脏，身后有两名机器人助手" src="clinic.webp" width="640" height="640" fetchpriority="high"></figure>
+    </div>
+    <section class="wrap consult" id="diagnosis">
+      <div>
+        <h2>超时之前，你看到了什么？</h2>
+        <p class="fine">选择最接近的一项。涉及写入或付款，先确认结果。</p>
+        <template id="choice-init">
+          <h3>分开查连接、握手和工具发现</h3>
+          <p>先看服务是否启动、传输方式和地址是否匹配。已连接时，确认握手有没有收到响应，再查工具列表。</p>
+          <pre><code>连接 → initialize → tools/list</code></pre>
+          <p class="fine">若配置写了 5 秒却等了 60 秒，检查导入后实际生效的设置。客户端不能向 initialize 发送取消通知。</p>
+        </template>
+        <template id="choice-ui">
+          <h3>让界面结束等待，保留最早的错误</h3>
+          <p>如果日志已记录超时，检查这次调用的失败有没有传回 Agent。核对成功、失败、取消三条路径，界面都应该能退出等待。</p>
+          <pre><code>工具失败 → 宿主收到错误 → 界面可继续操作</code></pre>
+          <p class="fine">若已经拿到结果，退出时才报 cancel scope 异常，<a href="../mcp-shutdown/" data-clinic>转到第一期检查会话清理</a>。</p>
+        </template>
+        <template id="choice-write">
+          <h3>先查业务记录，暂停自动重试</h3>
+          <p>客户端停止等待后，远端仍可能写入成功。用订单号、操作记录或幂等键查最终状态。结果未知时，保留原请求，先核对再决定下一步。</p>
+          <pre><code>已完成 → 取回原结果
+结果不明 → 核对服务端记录
+确认未执行 → 按业务规则决定是否重试</code></pre>
+          <p class="fine">取消也不能保证撤销已完成的操作。用只读工具复查连接，避免重复发信、扣费或写入。</p>
+        </template>
+        <div class="options" role="group" aria-label="超时发生阶段">
+          <button type="button" data-stage="slow" aria-pressed="true" aria-controls="finding">快工具能用，慢工具才超时</button>
+          <button type="button" data-stage="init" aria-pressed="false" aria-controls="finding">连接时就失败，没看到工具列表</button>
+          <button type="button" data-stage="ui" aria-pressed="false" aria-controls="finding">日志已报错，界面还在转圈</button>
+          <button type="button" data-stage="write" aria-pressed="false" aria-controls="finding">操作会写入数据，结果还不确定</button>
+        </div>
+      </div>
+      <div id="finding" aria-live="polite" aria-atomic="true">
+        <h3>沿着一次慢调用查时间</h3>
+        <p>对齐同一个请求的三条记录。服务端何时收到调用？下游何时返回？客户端何时放弃等待？</p>
+        <pre><code>tools/call → 工具依赖 → 响应返回</code></pre>
+        <p class="fine">确认单次等待时间过短后，再调整该工具。Python SDK 1.30.0 中，<code>call_tool</code> 的 <code>read_timeout_seconds</code> 接收 <code>timedelta</code>，优先于会话级设置。</p>
+      </div>
+      <noscript>没看到工具列表时检查连接与初始化。日志超时后界面仍在等待，查错误回传。写入结果不明时先核对业务记录，暂停重试。</noscript>
+    </section>
+    <section class="lab" id="guide">
+      <div class="wrap grid">
+        <div>
+          <h2>30 秒是谁定的？</h2>
+          <p>这行报错只告诉你客户端等了多久。HTTP 传输、MCP 请求、工具依赖和外层 Agent 可能各有时限。</p>
+          <p>为下游返回错误和上层处理结果留出时间。即使收到进度通知，客户端也可能继续按原时限计时。</p>
+          <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle#timeouts" class="download">查阅 MCP 规范 ↗</a>
+        </div>
+        <div class="results">
+          <div><b>工具没出现</b><code>initialize</code><strong>先查握手</strong></div>
+          <div><b>慢工具失败</b><code>tools/call</code><strong>对齐请求时间</strong></div>
+          <p>复查时用只读工具，记下版本和实际等待时间。</p>
+          <div class="terminal"><pre id="commands">最后完成的是连接、握手、发现，还是调用？
+哪一层先超时？配置实际生效了吗？
+报错或取消后，界面能结束等待吗？
+远端有没有执行？再次只读调用能成功吗？</pre><button type="button" data-copy="commands">复制排查清单</button></div>
+          <p class="fine">写入结果未知时不要直接重试。若改动让更多请求卡住，恢复原有时限，再逐项排查。</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap grid evidence">
+      <div><h2>同样是超时，<br>四种现场</h2><p class="fine">下面是公开的问题报告。请核对版本和触发条件。<a href="https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/src/mcp/shared/session.py">查看 SDK 的等待逻辑 ↗</a></p></div>
+      <div class="refs">
+        <a href="https://github.com/MoonshotAI/kimi-cli/issues/2343"><b>Kimi CLI #2343 ↗</b><span>连接失败影响整个会话</span></a>
+        <a href="https://github.com/oracle/wayflow/issues/196"><b>Wayflow #196 ↗</b><span>握手等待与配置导入</span></a>
+        <a href="https://github.com/agentscope-ai/QwenPaw/issues/4033"><b>QwenPaw #4033 ↗</b><span>慢工具在 30 秒处超时</span></a>
+        <a href="https://github.com/OpenHands/OpenHands/issues/9776"><b>OpenHands #9776 ↗</b><span>日志已超时，界面还在等</span></a>
+        <a href="https://github.com/OpenHands/OpenHands/pull/9779"><b>OpenHands 修复 #9779 ↗</b><span>给工具调用补上错误处理</span></a>
+      </div>
+    </section>
+    <section class="wrap report" id="feedback">
+      <h2>这张药方对你有用吗？</h2>
+      <p>试过后，给下一位遇到同样问题的人留个结果。</p>
+      <div role="group" aria-label="药方效果" class="choices">
+        <button type="button" data-result="yes" aria-pressed="false">有效</button>
+        <button type="button" data-result="partial" aria-pressed="false">部分有效</button>
+        <button type="button" data-result="no" aria-pressed="false">无效</button>
+      </div>
+      <div id="reply" hidden>
+        <p class="fine">草稿只在本页生成。前往 GitHub 后补上相关版本和一句复测结果，删除隐私信息，再自行决定是否公开提交。</p>
+        <pre id="draft" tabindex="0"></pre>
+        <div class="actions"><a class="primary" id="form" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml" target="_blank" rel="noopener noreferrer">去 GitHub 填写反馈 ↗</a><button data-copy="draft" type="button">复制草稿</button></div>
+        <p class="fine">也可以复制草稿，粘贴到<a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3" target="_blank" rel="noopener noreferrer">已开设的急诊帖 ↗</a>。</p>
+      </div>
+      <noscript><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3">前往公开急诊帖反馈</a></noscript>
+      <p class="fine">页面不会自动提交反馈。遇到另一种错误？<a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml">提交脱敏病例 ↗</a></p>
+    </section>
+  </article>
+</main>
+<footer class="wrap"><a href="../mcp-shutdown/" data-clinic>← 上一期 · MCP 调用成功，退出却报错？</a><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/tool-calling/tool-timeout-001.md">完整药方 ↗</a><button type="button" id="share">分享病例</button></div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
