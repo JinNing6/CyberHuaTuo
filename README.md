@@ -5,7 +5,7 @@ Find a fix for an AI agent traceback, check the evidence and test it in your own
 **MCP timed out after 30 seconds. Which step failed?**<br>
 If the tool list never appeared, check the handshake. If a fast tool still works, trace the slow call before changing timeouts. Check whether a write went through before retrying it.
 
-[**Open the timeout guide · 中文义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [Read the case](cases/mcp/tool-calling/tool-timeout-001.md) · [MCP shutdown and AnyIO](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [All clinics](https://jinning6.github.io/CyberHuaTuo/?from=github)
+[**MCP error guide in English**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=github) · [中文义诊](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [Read the case](cases/mcp/tool-calling/tool-timeout-001.md) · [MCP shutdown and AnyIO](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [All clinics](https://jinning6.github.io/CyberHuaTuo/?from=github)
 
 Maintainers can [add two troubleshooting links to a README or the GitHub issue chooser](https://jinning6.github.io/CyberHuaTuo/#projects). Readers can copy an English or Chinese reply that opens the same step.
 

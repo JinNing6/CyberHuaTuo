@@ -1,6 +1,6 @@
 "use strict";
 const source = new URL(location.href).searchParams.get("from");
-const known = ["github", "plugin", "bilibili", "xiaohongshu", "juejin", "linuxdo", "v2ex", "share", "issue", "relay", "readme", "template", "project"];
+const known = ["github", "plugin", "bilibili", "xiaohongshu", "juejin", "linuxdo", "v2ex", "share", "issue", "relay", "readme", "template", "project", "install", "cure", "skill", "guide"];
 const channel = known.includes(source) ? source : "direct";
 function setSourceLinks() {
   if (channel === "direct") return;

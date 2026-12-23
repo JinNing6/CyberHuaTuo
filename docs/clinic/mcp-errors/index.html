@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP ClientRequest timeout and AnyIO cancel scope errors | CyberHuaTuo</title>
+  <meta name="description" content="Troubleshoot MCP initialization, tools/list, slow tools, unknown writes and AnyIO shutdown errors. Seven checks with examples and links to the MCP and AnyIO documentation.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f7f0">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCP timeouts and shutdown errors">
+  <meta property="og:description" content="Find the last step that worked. Check a write before retrying it, and trace an AnyIO error back to the task that opened the session.">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../mcp-shutdown/seal.png" type="image/png">
+  <link rel="stylesheet" href="../mcp-shutdown/clinic.css?v=3">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../clinic.js?v=4"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#timeout">Skip to the checks</a>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="../../" data-clinic><span class="seal" aria-hidden="true">赛博<br>华佗</span>CyberHuaTuo</a>
+    <nav aria-label="Clinic"><a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a><a lang="zh-CN" data-clinic href="../../">中文义诊</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="column">FIELD GUIDE <span>/</span> MCP · PYTHON</p>
+      <h1 id="title">MCP timeouts<br> &amp; <em>shutdown errors</em></h1>
+      <p class="intro">Find the last step that worked. Choose the error you saw to get a check you can run or send to a teammate.</p>
+      <div class="actions"><a class="primary" href="#timeout">Request timed out ↓</a><a href="#shutdown">Cancel scope error ↓</a></div>
+    </div>
+    <figure><img width="640" height="640" src="../pharmacy.webp" alt="A physician examines a small robot in a traditional Chinese clinic."></figure>
+  </section>
+  <article id="timeout" class="grid">
+    <div>
+      <p class="column">01 <span>/</span> CLIENT REQUEST</p>
+      <h2>Where did the request stop?</h2>
+      <pre class="trace"><code><b>McpError</b>: Timed out while waiting for response to ClientRequest. Waited 30.0 seconds.</code></pre>
+      <p>The duration tells you how long the client waited. The server may still have completed the work.</p>
+      <p class="fine">See the <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle#timeouts">MCP timeout rules</a> and the <a href="https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/src/mcp/shared/session.py">Python SDK 1.30.0 request handler</a>.</p>
+    </div>
+    <div class="steps">
+      <section id="timeout-init">
+        <h3>No tool list appeared</h3>
+        <p>Check that the server started and the transport connected. Look for a response to <code>initialize</code>, then to <code>tools/list</code>. Check the effective timeout after the host imports your configuration.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-timeout/?from=guide&amp;stage=init#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+      <section id="timeout-slow">
+        <h3>Only slow tools time out</h3>
+        <p>For the same <code>tools/call</code> request, compare when the server received it, when its dependency returned and when the client stopped waiting. Identify the first deadline reached. Retest with a read-only tool.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-timeout/?from=guide&amp;stage=slow#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+      <section id="timeout-ui">
+        <h3>The UI keeps spinning after a timeout</h3>
+        <p>Check that the host passes the first timeout error back to the agent and clears the pending state. Confirm you can make another read-only call after the failure.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-timeout/?from=guide&amp;stage=ui#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+      <section id="timeout-write">
+        <h3>A write timed out. Can I retry?</h3>
+        <p>Pause retries. Check the operation record or the original idempotency key. If the result is still unknown, reconcile it first. Only consider a retry under your business rules once you know the operation did not run.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-timeout/?from=guide&amp;stage=write#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+    </div>
+  </article>
+  <article id="shutdown" class="grid">
+    <div>
+      <p class="column">02 <span>/</span> ANYIO</p>
+      <h2>Who closed the session?</h2>
+      <pre class="trace"><code><b>RuntimeError</b>: Attempted to exit cancel scope in a different task than it was entered in</code></pre>
+      <p>Each task must leave the cancel scopes it entered, starting with the most recent. An error during cleanup can hide an earlier connection failure.</p>
+      <p class="fine">See <a href="https://anyio.readthedocs.io/en/stable/cancellation.html#avoiding-cancel-scope-stack-corruption">AnyIO’s cancel scope rules</a> and a <a href="https://github.com/Kiln-AI/Kiln/issues/2108">reported shutdown failure</a>.</p>
+    </div>
+    <div class="steps">
+      <section id="shutdown-close">
+        <h3>The tool returned a result before shutdown failed</h3>
+        <p>On asyncio, compare <code>asyncio.current_task()</code> at session entry and exit. If they differ, let the task that opened the session close it. Test success, failure and cancellation, preserving the original result or error.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-shutdown/?from=guide&amp;stage=close#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+      <section id="shutdown-pool">
+        <h3>Cleanup fails during pool recycling</h3>
+        <p>Trace who opened the session and who closes it. Signal the owning task to stop accepting work, drain pending requests and close the session. Check a read-only call after reconnecting.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-shutdown/?from=guide&amp;stage=pool#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+      <section id="shutdown-init">
+        <h3>Connection failed before cleanup</h3>
+        <p>Find the first error before the shutdown exception. Check server startup, the <code>initialize</code> response and <code>tools/list</code> in order. Investigate the first missing response before changing cleanup.</p>
+        <div class="tools">
+          <button type="button" hidden>Copy reply</button>
+          <a data-clinic href="../mcp-shutdown/?from=guide&amp;stage=init#diagnosis" lang="zh-CN">中文排查步骤 →</a>
+        </div>
+      </section>
+    </div>
+  </article>
+  <aside class="report">
+    <h2>What changed after the check?</h2>
+    <p>Share the client and SDK versions, the step you tried and what happened. Keep logs, credentials, private URLs and business data out of public issues.</p>
+    <div class="actions">
+      <a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=mcp-tool-timeout-001&amp;channel=guide" id="feedback" data-outcome="timeout">Report a timeout result ↗</a>
+      <a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=mcp-cancel-scope-task-002&amp;channel=guide" data-outcome="shutdown">Report a shutdown result ↗</a>
+    </div>
+  </aside>
+</main>
+<footer class="wrap">
+  <span>CyberHuaTuo · <span lang="zh-CN">赛博华佗</span></span>
+  <div><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/blob/main/README_MCP.md">MCP setup ↗</a><a href="../../#projects" data-clinic lang="zh-CN">接入项目 →</a></div>
+</footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
