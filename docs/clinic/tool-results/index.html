@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工具结果配对检查 · OpenAI tool_calls / call_id / Claude tool_result | 赛博华佗</title>
+  <meta name="description" content="遇到 tool_calls、No tool output found for function call 或 tool_use 缺少 tool_result？在浏览器本地核对两列脱敏 ID，找出漏回、重复或多余的工具结果。">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f7f0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/">
+  <link rel="alternate" hreflang="en" href="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="工具结果配对检查 · CyberHuaTuo">
+  <meta property="og:description" content="选出请求使用的接口，填入同一轮的两组脱敏 ID。每个调用应当恰好对应一个结果。">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../mcp-shutdown/seal.png" type="image/png">
+  <link rel="stylesheet" href="../mcp-shutdown/clinic.css?v=3">
+  <link rel="stylesheet" href="check.css">
+  <script defer src="check.js"></script>
+</head>
+<body>
+<a class="skip" href="#checks">报错原文</a>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="../../"><span class="seal" aria-hidden="true">赛博<br>华佗</span>赛博华佗 <small>CyberHuaTuo</small></a>
+    <nav aria-label="页面导航">
+      <a href="../../">全部义诊</a>
+      <a href="#checks">报错原文</a>
+      <a id="locale" href="en/" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap opening">
+    <div class="intro-copy">
+      <p class="column">AI 义诊 03 <span>/</span> 工具调用</p>
+      <h1>工具跑完了，<br><em>少了哪条结果？</em></h1>
+      <p class="intro">选出请求使用的接口，填入同一轮的两组脱敏 ID。每个调用应当恰好对应一个结果。</p>
+      <div class="diagram" aria-hidden="true">
+        <div class="captions"><span>调用 ID</span><span>示例</span><span>结果 ID</span></div>
+        <div class="pair"><code>call_A</code><i></i><b>✓</b><i></i><code>call_A</code></div>
+        <div class="pair gap"><code>call_B</code><i></i><b>?</b><i></i><code>···</code></div>
+      </div>
+      <a class="fine" href="#checks">报错原文 ↓</a>
+    </div>
+    <section class="checker" aria-labelledby="turn" id="checker" hidden>
+      <h2 id="turn">核对本轮 ID</h2>
+      <div class="tabs" role="group" aria-label="选择接口">
+        <button type="button" data-mode="chat" aria-pressed="true">Chat Completions</button>
+        <button type="button" data-mode="responses" aria-pressed="false">Responses</button>
+        <button type="button" data-mode="claude" aria-pressed="false">Claude</button>
+      </div>
+      <p class="fine privacy">只填脱敏 ID，用空格、逗号或换行分隔。检查在本页完成，无需粘贴日志或密钥。</p>
+      <div class="inputs">
+        <label>调用 ID<code id="key-calls">tool_calls[].id</code>
+          <textarea id="calls" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" placeholder="call_A&#10;call_B"></textarea>
+        </label>
+        <label>结果 ID<code id="key-results">tool_call_id</code>
+          <textarea id="results" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" placeholder="call_A"></textarea>
+        </label>
+      </div>
+      <div class="controls">
+        <button type="button" class="primary" id="run">检查配对</button>
+        <button type="button" id="example">载入示例</button>
+        <button type="button" id="clear">清空</button>
+      </div>
+      <div id="output" role="status" aria-live="polite" aria-atomic="true"></div>
+      <p class="hint" id="hint"></p>
+      <div class="controls below"><button id="copy" type="button">复制排查建议</button><button type="button" id="send" hidden>分享</button><a id="view" href="#chat">查看该接口的报错 ↓</a></div>
+      <p class="fine end">复制内容只含公开建议和本页链接。</p>
+    </section>
+    <noscript>打开 JavaScript 可核对 ID。下方三份排查说明可直接阅读。</noscript>
+  </div>
+  <aside class="lab">
+    <div class="wrap precaution">
+      <h2>发送下一轮请求前</h2>
+      <div><p>结果没传回来，工具可能已经执行。涉及写入、扣费或发信，先用业务记录核对结果。状态未知就暂停重试，别用虚构的成功消息补齐。</p><p class="fine">这里只检查客户端工具调用的 ID 和次数。还要核对消息顺序、恢复的会话和真实执行结果。</p></div>
+    </div>
+  </aside>
+  <section class="wrap" id="checks" aria-labelledby="lookup">
+    <h2 id="lookup">按报错原文查</h2>
+    <p class="fine">下面以一次只读温度查询为例。示例只展示结果片段，需替换为本轮真实返回值。</p>
+    <article id="chat" data-case="openai-sdk-chat-tool-results-004">
+      <div>
+        <p class="column">01 <span>/</span> Chat Completions</p>
+        <h3>并行调用后漏了工具结果</h3>
+        <pre class="trace"><code>An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'.</code></pre>
+        <a class="back" hidden href="#checker">用此接口核对 ↑</a>
+      </div>
+      <div>
+        <p class="keys"><code data-call>tool_calls[].id</code> → <code data-result>tool_call_id</code></p>
+        <p class="advice">保留发起调用的 assistant 消息。每条 tool 消息的 tool_call_id 要对应一个原始 tool_calls[].id。先收齐本轮结果，再插入其他角色的消息。</p>
+        <pre class="example"><code>{&quot;role&quot;:&quot;tool&quot;, &quot;tool_call_id&quot;:&quot;call_B&quot;, &quot;content&quot;:&quot;21°C&quot;}</code></pre>
+        <p>并行调用要按 ID 配对，不能只数结果。裁剪历史时，把调用和对应的结果当成一组。</p>
+        <p class="fine"><a href="https://docs.langchain.com/oss/python/langchain/errors/INVALID_TOOL_RESULTS">查阅文档 ↗</a> · <a href="https://github.com/langchain-ai/langgraph/issues/9556">LangGraph #9556 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/openai-sdk/tool-calling/chat-tool-results-004.md">完整药方 ↗</a></p>
+        <div class="controls article-tools">
+          <button class="copy-step" hidden type="button">复制排查建议</button>
+          <a class="feedback" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=openai-sdk-chat-tool-results-004&amp;stage=Chat%20Completions&amp;channel=guide">反馈复测结果 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="responses" data-case="openai-sdk-responses-call-output-005">
+      <div>
+        <p class="column">02 <span>/</span> Responses API</p>
+        <h3>恢复对话时找不到函数结果</h3>
+        <pre class="trace"><code>No tool output found for function call call_B.</code></pre>
+        <a class="back" hidden href="#checker">用此接口核对 ↑</a>
+      </div>
+      <div>
+        <p class="keys"><code data-call>function_call.call_id</code> → <code data-result>function_call_output.call_id</code></p>
+        <p class="advice">从 function_call 读取 call_id，回传给 function_call_output。调用项自身的 id 和整个响应的 id 都是其他标识。</p>
+        <pre class="example"><code>{&quot;type&quot;:&quot;function_call_output&quot;, &quot;call_id&quot;:&quot;call_B&quot;, &quot;output&quot;:&quot;21°C&quot;}</code></pre>
+        <p>若报 <code>No function call found for function call output</code>，则是已有结果却找不到原调用。先恢复对应上下文，别再追加结果。</p>
+        <p>恢复对话时核对 previous_response_id 指向的响应。手动回放时保留所需的输出项，包括推理模型要求的 reasoning 项。</p>
+        <p class="fine"><a href="https://developers.openai.com/api/docs/guides/function-calling">查阅文档 ↗</a> · <a href="https://github.com/openai/openai-agents-python/issues/5642">OpenAI Agents #5642 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/openai-sdk/tool-calling/responses-call-output-005.md">完整药方 ↗</a></p>
+        <div class="controls article-tools">
+          <button class="copy-step" hidden type="button">复制排查建议</button>
+          <a class="feedback" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=openai-sdk-responses-call-output-005&amp;stage=Responses%20API&amp;channel=guide">反馈复测结果 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="claude" data-case="general-ai-claude-tool-results-006">
+      <div>
+        <p class="column">03 <span>/</span> Claude Messages</p>
+        <h3>工具结果放错了位置</h3>
+        <pre class="trace"><code>tool_use ids were found without tool_result blocks immediately after</code></pre>
+        <a class="back" hidden href="#checker">用此接口核对 ↑</a>
+      </div>
+      <div>
+        <p class="keys"><code data-call>tool_use.id</code> → <code data-result>tool_result.tool_use_id</code></p>
+        <p class="advice">把本轮客户端工具的结果块放到紧接着的同一条 user 消息开头。每个 tool_use_id 对应原 tool_use 块的 id。</p>
+        <pre class="example"><code>{&quot;type&quot;:&quot;tool_result&quot;, &quot;tool_use_id&quot;:&quot;call_B&quot;, &quot;content&quot;:&quot;21°C&quot;}</code></pre>
+        <p>先放齐所有 tool_result，再放文字。若调用实际失败，用 is_error 表明真实失败。服务端工具由服务端处理。</p>
+        <p class="fine"><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">查阅文档 ↗</a> · <a href="https://github.com/langchain-ai/langchain/issues/41802">LangChain #41802 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/general-ai/tool-calling/claude-tool-results-006.md">完整药方 ↗</a></p>
+        <div class="controls article-tools">
+          <button class="copy-step" hidden type="button">复制排查建议</button>
+          <a class="feedback" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=general-ai-claude-tool-results-006&amp;stage=Claude%20Messages&amp;channel=guide">反馈复测结果 ↗</a>
+        </div>
+      </div>
+    </article>
+    <p class="fine final">请结合当前版本复查。反馈在 GitHub 公开可见，提交前请删除私密信息。</p>
+  </section>
+</main>
+<footer class="wrap"><a href="../../">赛博华佗 · CyberHuaTuo</a><div><a href="../../#projects">接入项目</a><a href="../mcp-timeout/">排查 MCP 超时 →</a><a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a></div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

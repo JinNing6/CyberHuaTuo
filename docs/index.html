@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>赛博华佗 · AI 义诊 | MCP 与 Agent 报错排查</title>
-  <meta name="description" content="MCP 请求超时，还是关闭会话时出现 AnyIO cancel scope 异常？按症状查看公开问题、排查清单和复查方法。免安装，选场景即可。">
+  <meta name="description" content="在浏览器里核对 OpenAI 和 Claude 工具调用结果，排查 MCP 超时和 AnyIO 退出异常。查看报错原文、公开案例和复查方法，无需安装。">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f8f7f0">
   <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/">
@@ -42,8 +42,11 @@
     <div>
       <p class="column">AI 义诊 <span>/</span> Agent 与工具链科</p>
       <h1>给你的 Agent<br><em>看个诊。</em></h1>
-      <p class="intro">你遇到了哪一种 MCP 报错？选一条症状，跟着清单查。无需安装，也不用上传日志。</p>
+      <p class="intro">工具结果对不上、请求超时，还是退出时报错？选一条症状，在浏览器里查。无需安装或上传日志。</p>
       <div class="register">
+        <a href="clinic/tool-results/" data-clinic>
+          <span class="issue">03</span><span><b>工具跑完了，少了哪条结果？</b><code>OpenAI / Claude · 核对调用 ID</code></span><span aria-hidden="true">→</span>
+        </a>
         <a href="clinic/mcp-timeout/" data-clinic>
           <span class="issue">02</span><span><b>等了 30 秒，工具还没响应</b><code>Timed out … ClientRequest</code></span><span aria-hidden="true">→</span>
         </a>
@@ -78,23 +81,23 @@
     </div>
     <div class="embed">
       <h3>加到 README</h3>
-      <p class="sample"><a href="clinic/mcp-timeout/?from=project">MCP 超时排查</a> · <a href="clinic/mcp-shutdown/?from=project">AnyIO 退出异常</a></p>
-      <pre id="readme">[MCP 超时排查](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=readme) · [AnyIO 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=readme)</pre>
+      <p class="sample"><a href="clinic/tool-results/?from=project">工具结果核对</a> · <a href="clinic/mcp-timeout/?from=project">MCP 超时排查</a> · <a href="clinic/mcp-shutdown/?from=project">AnyIO 退出异常</a></p>
+      <pre id="readme">[工具结果核对](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=readme) · [MCP 超时排查](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=readme) · [AnyIO 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=readme)</pre>
       <button class="primary" type="button" data-copy="readme">复制 Markdown</button>
       <details>
         <summary>加到 GitHub 提问页</summary>
         <p class="fine">新建 <code>.github/ISSUE_TEMPLATE/config.yml</code> 时复制整段。若已有 <code>contact_links</code>，只追加下面的列表项，保留现有表单和设置。</p>
         <pre id="template">contact_links:
-  - name: MCP troubleshooting · 超时与退出报错自查
+  - name: Agent troubleshooting · 工具结果与 MCP 报错自查
     url: https://jinning6.github.io/CyberHuaTuo/?from=template
-    about: Check the last successful step before reporting an MCP timeout or an AnyIO shutdown error. 中文排查清单，无需粘贴日志。</pre>
+    about: Check missing OpenAI or Claude tool results, MCP timeouts and AnyIO shutdown errors. 在浏览器里排查，无需上传日志。</pre>
         <div class="transfer">
           <button type="button" class="primary" data-copy="template">复制整段 YAML</button>
           <button type="button" data-copy="item">只复制列表项</button>
         </div>
-        <pre id="item" hidden>  - name: MCP troubleshooting · 超时与退出报错自查
+        <pre id="item" hidden>  - name: Agent troubleshooting · 工具结果与 MCP 报错自查
     url: https://jinning6.github.io/CyberHuaTuo/?from=template
-    about: Check the last successful step before reporting an MCP timeout or an AnyIO shutdown error. 中文排查清单，无需粘贴日志。</pre>
+    about: Check missing OpenAI or Claude tool results, MCP timeouts and AnyIO shutdown errors. 在浏览器里排查，无需上传日志。</pre>
       </details>
     </div>
   </section>

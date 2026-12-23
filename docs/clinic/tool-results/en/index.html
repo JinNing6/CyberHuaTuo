@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool call ID checker · OpenAI tool_calls / call_id / Claude tool_result | CyberHuaTuo</title>
+  <meta name="description" content="Check missing, duplicate and extra tool results locally. Match tool_call_id, function_call_output.call_id and tool_use_id for OpenAI and Claude client tools.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f7f0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/">
+  <link rel="alternate" hreflang="en" href="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tool call ID checker · CyberHuaTuo">
+  <meta property="og:description" content="Choose the API and compare the two lists from a single turn. Every client tool call needs exactly one matching result.">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../mcp-shutdown/seal.png" type="image/png">
+  <link rel="stylesheet" href="../../mcp-shutdown/clinic.css?v=3">
+  <link rel="stylesheet" href="../check.css">
+  <script defer src="../check.js"></script>
+</head>
+<body>
+<a class="skip" href="#checks">Error messages</a>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="../../../"><span class="seal" aria-hidden="true">赛博<br>华佗</span>CyberHuaTuo</a>
+    <nav aria-label="Navigation">
+      <a href="../../mcp-errors/">MCP guide</a>
+      <a href="#checks">Error messages</a>
+      <a id="locale" href="../" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap opening">
+    <div class="intro-copy">
+      <p class="column">FIELD GUIDE 03 <span>/</span> TOOL CALLS</p>
+      <h1>Which tool call<br><em>lost its result?</em></h1>
+      <p class="intro">Choose the API and compare the two lists from a single turn. Every client tool call needs exactly one matching result.</p>
+      <div class="diagram" aria-hidden="true">
+        <div class="captions"><span>Call IDs</span><span>Example</span><span>Result IDs</span></div>
+        <div class="pair"><code>call_A</code><i></i><b>✓</b><i></i><code>call_A</code></div>
+        <div class="pair gap"><code>call_B</code><i></i><b>?</b><i></i><code>···</code></div>
+      </div>
+      <a class="fine" href="#checks">Error messages ↓</a>
+    </div>
+    <section class="checker" aria-labelledby="turn" id="checker" hidden>
+      <h2 id="turn">Check a single turn</h2>
+      <div class="tabs" role="group" aria-label="Choose an API">
+        <button type="button" data-mode="chat" aria-pressed="true">Chat Completions</button>
+        <button type="button" data-mode="responses" aria-pressed="false">Responses</button>
+        <button type="button" data-mode="claude" aria-pressed="false">Claude</button>
+      </div>
+      <p class="fine privacy">Enter redacted IDs only. Separate them with spaces, commas or new lines. The check runs locally. Leave out logs and credentials.</p>
+      <div class="inputs">
+        <label>Call IDs<code id="key-calls">tool_calls[].id</code>
+          <textarea id="calls" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" placeholder="call_A&#10;call_B"></textarea>
+        </label>
+        <label>Result IDs<code id="key-results">tool_call_id</code>
+          <textarea id="results" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" placeholder="call_A"></textarea>
+        </label>
+      </div>
+      <div class="controls">
+        <button type="button" class="primary" id="run">Check IDs</button>
+        <button type="button" id="example">Load example</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <div id="output" role="status" aria-live="polite" aria-atomic="true"></div>
+      <p class="hint" id="hint"></p>
+      <div class="controls below"><button id="copy" type="button">Copy advice</button><button type="button" id="send" hidden>Share</button><a id="view" href="#chat">Read this error ↓</a></div>
+      <p class="fine end">Copied replies include only public advice and a link.</p>
+    </section>
+    <noscript>Enable JavaScript to compare IDs. All three guides are below.</noscript>
+  </div>
+  <aside class="lab">
+    <div class="wrap precaution">
+      <h2>Before sending another turn</h2>
+      <div><p>The tool may have run even if its result is missing. Check operation records before retrying a write, payment or message. Pause retries while the outcome is unknown. Never invent a successful result.</p><p class="fine">This compares client tool IDs and counts only. Also check message order, conversation context and the actual outcome.</p></div>
+    </div>
+  </aside>
+  <section class="wrap" id="checks" aria-labelledby="lookup">
+    <h2 id="lookup">Find the error message</h2>
+    <p class="fine">Each fragment shows one result from a read-only temperature lookup. Use actual output for your own call.</p>
+    <article id="chat" data-case="openai-sdk-chat-tool-results-004">
+      <div>
+        <p class="column">01 <span>/</span> Chat Completions</p>
+        <h3>Chat Completions rejects a missing tool message</h3>
+        <pre class="trace"><code>An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'.</code></pre>
+        <a class="back" hidden href="#checker">Check these IDs ↑</a>
+      </div>
+      <div>
+        <p class="keys"><code data-call>tool_calls[].id</code> → <code data-result>tool_call_id</code></p>
+        <p class="advice">Keep the assistant turn and one tool message per call. Match each tool_call_id to the original tool_calls[].id before adding any other role.</p>
+        <pre class="example"><code>{&quot;role&quot;:&quot;tool&quot;, &quot;tool_call_id&quot;:&quot;call_B&quot;, &quot;content&quot;:&quot;21°C&quot;}</code></pre>
+        <p>Check for gaps between tool messages. Trim the assistant turn and its results together, and keep the actual output for every call.</p>
+        <p class="fine"><a href="https://docs.langchain.com/oss/python/langchain/errors/INVALID_TOOL_RESULTS">Documentation ↗</a> · <a href="https://github.com/langchain-ai/langgraph/issues/9556">LangGraph #9556 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/openai-sdk/tool-calling/chat-tool-results-004.md">Full case in Chinese ↗</a></p>
+        <div class="controls article-tools">
+          <button class="copy-step" hidden type="button">Copy advice</button>
+          <a class="feedback" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=openai-sdk-chat-tool-results-004&amp;stage=Chat%20Completions&amp;channel=guide">Report an outcome ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="responses" data-case="openai-sdk-responses-call-output-005">
+      <div>
+        <p class="column">02 <span>/</span> Responses API</p>
+        <h3>Responses API reports no tool output for a function call</h3>
+        <pre class="trace"><code>No tool output found for function call call_B.</code></pre>
+        <a class="back" hidden href="#checker">Check these IDs ↑</a>
+      </div>
+      <div>
+        <p class="keys"><code data-call>function_call.call_id</code> → <code data-result>function_call_output.call_id</code></p>
+        <p class="advice">Return each function_call.call_id in function_call_output.call_id. Keep the matching response context and check the execution record before retrying.</p>
+        <pre class="example"><code>{&quot;type&quot;:&quot;function_call_output&quot;, &quot;call_id&quot;:&quot;call_B&quot;, &quot;output&quot;:&quot;21°C&quot;}</code></pre>
+        <p>If you see <code>No function call found for function call output</code>, the result is present but its original call is missing. Recover the matching context before sending anything else.</p>
+        <p>When continuing with previous_response_id, check which response you resumed. For manual replay, keep required output items, including reasoning items when applicable.</p>
+        <p class="fine"><a href="https://developers.openai.com/api/docs/guides/function-calling">Documentation ↗</a> · <a href="https://github.com/openai/openai-agents-python/issues/5642">OpenAI Agents #5642 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/openai-sdk/tool-calling/responses-call-output-005.md">Full case in Chinese ↗</a></p>
+        <div class="controls article-tools">
+          <button class="copy-step" hidden type="button">Copy advice</button>
+          <a class="feedback" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=openai-sdk-responses-call-output-005&amp;stage=Responses%20API&amp;channel=guide">Report an outcome ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="claude" data-case="general-ai-claude-tool-results-006">
+      <div>
+        <p class="column">03 <span>/</span> Claude Messages</p>
+        <h3>Claude Messages expects tool_result blocks immediately after tool_use</h3>
+        <pre class="trace"><code>tool_use ids were found without tool_result blocks immediately after</code></pre>
+        <a class="back" hidden href="#checker">Check these IDs ↑</a>
+      </div>
+      <div>
+        <p class="keys"><code data-call>tool_use.id</code> → <code data-result>tool_result.tool_use_id</code></p>
+        <p class="advice">Put all client tool_result blocks first in the immediately following user message. Match each tool_use_id to its original tool_use.id and place text after the results.</p>
+        <pre class="example"><code>{&quot;type&quot;:&quot;tool_result&quot;, &quot;tool_use_id&quot;:&quot;call_B&quot;, &quot;content&quot;:&quot;21°C&quot;}</code></pre>
+        <p>For a failed client tool, report the real error with is_error. This check does not cover provider-managed server tools.</p>
+        <p class="fine"><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Documentation ↗</a> · <a href="https://github.com/langchain-ai/langchain/issues/41802">LangChain #41802 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/general-ai/tool-calling/claude-tool-results-006.md">Full case in Chinese ↗</a></p>
+        <div class="controls article-tools">
+          <button class="copy-step" hidden type="button">Copy advice</button>
+          <a class="feedback" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=01-clinic-feedback.yml&amp;prescription=general-ai-claude-tool-results-006&amp;stage=Claude%20Messages&amp;channel=guide">Report an outcome ↗</a>
+        </div>
+      </div>
+    </article>
+    <p class="fine final">Verify each suggestion locally. Feedback on GitHub is public.</p>
+  </section>
+</main>
+<footer class="wrap"><a href="../../../">赛博华佗 · CyberHuaTuo</a><div><a href="../../mcp-errors/">Troubleshoot MCP →</a><a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a></div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

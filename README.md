@@ -2,12 +2,15 @@
 
 Find a fix for an AI agent traceback, check the evidence and test it in your own environment. [中文说明](README_CN.md)
 
+**[Find a missing tool result in your browser](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github)**<br>
+Two calls, two results, still a 400? Load the example to see why repeating `call_A` leaves `call_B` unanswered. Compare redacted IDs for [Chat Completions](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github#chat), [Responses](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github#responses) or [Claude Messages](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github#claude). The IDs stay on your device.
+
 **MCP timed out after 30 seconds. Which step failed?**<br>
 If the tool list never appeared, check the handshake. If a fast tool still works, trace the slow call before changing timeouts. Check whether a write went through before retrying it.
 
 [**MCP error guide in English**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=github) · [中文义诊](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [Read the case](cases/mcp/tool-calling/tool-timeout-001.md) · [MCP shutdown and AnyIO](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [All clinics](https://jinning6.github.io/CyberHuaTuo/?from=github)
 
-Maintainers can [add two troubleshooting links to a README or the GitHub issue chooser](https://jinning6.github.io/CyberHuaTuo/#projects). Readers can copy an English or Chinese reply that opens the same step.
+Maintainers can [add troubleshooting links to a README or the GitHub issue chooser](https://jinning6.github.io/CyberHuaTuo/#projects). Readers can copy an English or Chinese reply that opens the same step.
 
 [![MCP timed out after 30 seconds. Check the last completed step.](docs/clinic/mcp-timeout/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github)
 
@@ -16,7 +19,7 @@ Maintainers can [add two troubleshooting links to a README or the GitHub issue c
 Python 3.10+. This example uses a case bundled with the published package. No model key is required.
 
 ```bash
-python -m pip install --upgrade "cyberhuatuo>=0.2.5" "mcp<2"
+python -m pip install --upgrade "cyberhuatuo>=0.2.6" "mcp<2"
 cyberhuatuo cure "ImportError: cannot import name ChatOpenAI from langchain" --framework langchain
 ```
 
