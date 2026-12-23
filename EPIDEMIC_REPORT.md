@@ -1,6 +1,6 @@
 # 🏥 疫情通报 Epidemic Report
 
-> 🕐 最后更新: 2026-12-23 09:50 · 自动生成 by `tools/stats.py`
+> 🕐 最后更新: 2026-12-23 13:45 · 自动生成 by `tools/stats.py`
 
 ---
 
@@ -47,10 +47,10 @@
 - `breaking-change` (7)
 - `agent-behavior` (5)
 - `security` (4)
+- `mcp` (4)
 - `authentication` (4)
 - `retrieval` (4)
 - `migration` (4)
-- `mcp` (3)
 
 ## 🏆 贡献者 Hall of Fame
 
