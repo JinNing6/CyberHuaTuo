@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MCP 等了 30 秒，卡在哪一步？McpError 超时排查 | 赛博华佗</title>
+  <title>McpError: Timed out while waiting for response to ClientRequest | MCP 超时排查 · 赛博华佗</title>
   <meta name="description" content="Timed out while waiting for response to ClientRequest. 在 MCP 初始化、工具调用、界面等待和写入结果不明四种场景中排查超时，核对取消和重试条件。">
   <meta name="theme-color" content="#f7f6ef">
   <meta name="referrer" content="no-referrer">
@@ -17,8 +17,8 @@
   <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../mcp-shutdown/seal.png" type="image/png">
-  <link rel="stylesheet" href="../mcp-shutdown/clinic.css">
-  <script defer src="../clinic.js"></script>
+  <link rel="stylesheet" href="../mcp-shutdown/clinic.css?v=3">
+  <script defer src="../clinic.js?v=3"></script>
 </head>
 <body data-case="mcp-tool-timeout-001" data-env="客户端 ___ / SDK ___">
 <a href="#diagnosis" class="skip">直接看诊断</a>
@@ -48,7 +48,7 @@
       <figure><img alt="赛博华佗在诊室检查一只机械猫的心脏，身后有两名机器人助手" src="clinic.webp" width="640" height="640" fetchpriority="high"></figure>
     </div>
     <section class="wrap consult" id="diagnosis">
-      <div>
+      <div id="symptoms">
         <h2>超时之前，你看到了什么？</h2>
         <p class="fine">选择最接近的一项。涉及写入或付款，先确认结果。</p>
         <template id="choice-init">
@@ -72,17 +72,37 @@
           <p class="fine">取消也不能保证撤销已完成的操作。用只读工具复查连接，避免重复发信、扣费或写入。</p>
         </template>
         <div class="options" role="group" aria-label="超时发生阶段">
-          <button type="button" data-stage="slow" aria-pressed="true" aria-controls="finding">快工具能用，慢工具才超时</button>
-          <button type="button" data-stage="init" aria-pressed="false" aria-controls="finding">连接时就失败，没看到工具列表</button>
-          <button type="button" data-stage="ui" aria-pressed="false" aria-controls="finding">日志已报错，界面还在转圈</button>
-          <button type="button" data-stage="write" aria-pressed="false" aria-controls="finding">操作会写入数据，结果还不确定</button>
+          <button type="button" data-stage="slow" data-advice='["MCP 快工具能用，慢工具超时","对齐同一个请求的三个时间点。服务端何时收到调用？下游何时返回？客户端何时停止等待？","确认哪一层先超时，再用只读工具复查。","Only slow MCP tools time out","For the same request, compare when the server received it, when its dependency responded and when the client stopped waiting.","Identify the first deadline reached, then check with a read-only tool."]' aria-pressed="true" aria-controls="finding">快工具能用，慢工具才超时</button>
+          <button type="button" data-stage="init" data-advice='["MCP 超时，工具列表还没出现","先查服务和连接，再分别确认 initialize 是否收到响应、tools/list 是否返回。","配置经过框架导入后，实际等待时间和设置一致吗？","MCP times out before the tool list appears","Check startup and the connection, then check the responses to initialize and tools/list separately.","Does the effective timeout still match the configuration after import?"]' aria-pressed="false" aria-controls="finding">连接时就失败，没看到工具列表</button>
+          <button type="button" data-stage="ui" data-advice='["MCP 日志已超时，界面还在转圈","检查宿主是否把失败传回 Agent，并让界面结束等待。保留最早的超时错误。","失败后能否继续发起一次只读调用？","MCP timed out, but the UI is still waiting","Check that the host passes the failure back to the agent and clears the pending state. Preserve the first timeout error.","Can you make a read-only call after the failure?"]' aria-pressed="false" aria-controls="finding">日志已报错，界面还在转圈</button>
+          <button type="button" data-stage="write" data-advice='["MCP 写入超时，能重试吗？","先暂停重试，查这次写入有没有成功。客户端停止等待时，远端可能已经执行了操作。","用业务记录或幂等键核对结果。确认未执行后，再按业务规则决定是否重试。","An MCP write timed out. Is a retry safe?","Pause retries and check whether the write succeeded. The server may have finished after the client stopped waiting.","Check the operation record or idempotency key. Only consider a retry under your business rules once you know the action did not run."]' aria-pressed="false" aria-controls="finding">操作会写入数据，结果还不确定</button>
         </div>
       </div>
-      <div id="finding" aria-live="polite" aria-atomic="true">
-        <h3>沿着一次慢调用查时间</h3>
-        <p>对齐同一个请求的三条记录。服务端何时收到调用？下游何时返回？客户端何时放弃等待？</p>
-        <pre><code>tools/call → 工具依赖 → 响应返回</code></pre>
-        <p class="fine">确认单次等待时间过短后，再调整该工具。Python SDK 1.30.0 中，<code>call_tool</code> 的 <code>read_timeout_seconds</code> 接收 <code>timedelta</code>，优先于会话级设置。</p>
+      <div class="prescription">
+        <p class="context" hidden><span id="scene"></span><a href="#symptoms">换个场景</a></p>
+        <div id="finding" aria-live="polite" aria-atomic="true">
+          <h3>沿着一次慢调用查时间</h3>
+          <p>对齐同一个请求的三条记录。服务端何时收到调用？下游何时返回？客户端何时放弃等待？</p>
+          <pre><code>tools/call → 工具依赖 → 响应返回</code></pre>
+          <p class="fine">确认单次等待时间过短后，再调整该工具。Python SDK 1.30.0 中，<code>call_tool</code> 的 <code>read_timeout_seconds</code> 接收 <code>timedelta</code>，优先于会话级设置。</p>
+        </div>
+        <div id="handoff" hidden>
+          <div class="transfer">
+            <button type="button" data-copy="message" class="primary">复制给同事</button>
+            <button type="button" id="copy-link">复制场景链接</button>
+            <button type="button" id="share">分享</button>
+          </div>
+          <details>
+            <summary>预览回复 · GitHub 格式和英文版</summary>
+            <div class="formats">
+              <label>用途 <select id="target"><option value="chat">聊天</option><option value="issue">GitHub Issue</option></select></label>
+              <label>语言 <select id="language"><option value="zh">中文</option><option value="en">English</option></select></label>
+            </div>
+            <pre id="message" tabindex="0"></pre>
+            <button type="button" class="copy-message" data-copy="message">复制这段回复</button>
+          </details>
+          <p class="fine">只分享公开建议和场景链接。复诊草稿留在本页。</p>
+        </div>
       </div>
       <noscript>没看到工具列表时检查连接与初始化。日志超时后界面仍在等待，查错误回传。写入结果不明时先核对业务记录，暂停重试。</noscript>
     </section>
@@ -135,7 +155,7 @@
     </section>
   </article>
 </main>
-<footer class="wrap"><a href="../mcp-shutdown/" data-clinic>← 上一期 · MCP 调用成功，退出却报错？</a><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/tool-calling/tool-timeout-001.md">完整药方 ↗</a><button type="button" id="share">分享病例</button></div></footer>
+<footer class="wrap"><a href="../mcp-shutdown/" data-clinic>← 上一期 · MCP 调用成功，退出却报错？</a><div><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/cases/mcp/tool-calling/tool-timeout-001.md">完整药方 ↗</a><a href="../../#projects">接入项目 →</a></div></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>

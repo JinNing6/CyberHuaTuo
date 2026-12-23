@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: MCP troubleshooting · 超时与退出报错自查
+    url: https://jinning6.github.io/CyberHuaTuo/?from=template
+    about: Check the last successful step before reporting an MCP timeout or an AnyIO shutdown error. 中文排查清单，无需粘贴日志。
   - name: Agent Traceback Clinic · 提交脱敏报错
     url: https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml
     about: Describe a reproducible failure and its environment. Remove private data first.
