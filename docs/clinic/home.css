@@ -1,0 +1,24 @@
+.register {border-top:1px solid var(--rule); margin-top:28px}
+.register a {display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; padding:18px 6px; font-size:clamp(17px,1.5vw,22px); color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.register a:hover,.register a:focus-visible {background:var(--pale)}
+.register .issue {align-self:start; color:var(--rust); font:600 17px/2.1 var(--mono)}
+.register code {display:block; font-size:clamp(13px,1.25vw,16px); color:var(--sub)}
+.register span:last-child {font:27px var(--mono); color:var(--jade)}
+.lab p a {color:#b1efd6}
+.lab .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.lab h2 {font-size:clamp(28px,2.6vw,36px)}
+@media(max-width:980px) {
+  .register a {gap:10px; padding:14px 0}
+  .register .issue {font-size:14px}
+  footer {flex-wrap:wrap; gap:14px}
+}
+@media(max-width:760px) {
+  .register {margin-top:20px}
+  .lab .grid {grid-template-columns:100%; gap:42px}
+  figure img {object-position:50% 53%}
+}
+@media(max-width:370px) {
+  .register a {font-size:16px; gap:8px}
+  .register code {font-size:12px}
+  .register span:last-child {font-size:20px}
+}

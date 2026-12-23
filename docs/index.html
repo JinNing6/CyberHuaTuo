@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>赛博华佗 · AI 义诊 | MCP 与 Agent 报错排查</title>
+  <meta name="description" content="MCP 请求超时，还是关闭会话时出现 AnyIO cancel scope 异常？按症状查看公开问题、排查清单和复查方法。免安装，选场景即可。">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f7f0">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="赛博华佗 · 给你的 Agent 看个诊">
+  <meta property="og:description" content="一个人踩过的坑，不应该让一万个 Agent 再踩一次。">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="clinic/mcp-shutdown/seal.png" type="image/png">
+  <link rel="stylesheet" href="clinic/mcp-shutdown/clinic.css">
+  <link rel="stylesheet" href="clinic/home.css">
+  <script src="clinic/clinic.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#cases">直接找病例</a>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="./" aria-label="赛博华佗首页" data-clinic>
+      <span class="seal" aria-hidden="true">赛博<br>华佗</span>
+      <span>赛博华佗 <small>CyberHuaTuo</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#contribute">提交病例</a>
+      <a href="https://github.com/JinNing6/CyberHuaTuo-Plugin">本地插件 ↗</a>
+      <a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="cases" class="wrap hero">
+    <div>
+      <p class="column">AI 义诊 <span>/</span> Agent 与工具链科</p>
+      <h1>给你的 Agent<br><em>看个诊。</em></h1>
+      <p class="intro">你遇到了哪一种 MCP 报错？选一条症状，跟着清单查。无需安装，也不用上传日志。</p>
+      <div class="register">
+        <a href="clinic/mcp-timeout/" data-clinic>
+          <span class="issue">02</span><span><b>等了 30 秒，工具还没响应</b><code>Timed out … ClientRequest</code></span><span aria-hidden="true">→</span>
+        </a>
+        <a href="clinic/mcp-shutdown/" data-clinic>
+          <span class="issue">01</span><span><b>拿到结果，退出时却报错</b><code>Attempted to exit cancel scope</code></span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <figure><img src="clinic/pharmacy.webp" width="640" height="640" alt="赛博华佗在机器人诊室查看病床旁的检查结果" fetchpriority="high"></figure>
+  </section>
+  <section class="lab" id="contribute">
+    <div class="wrap grid">
+      <div>
+        <h2>还有别的报错？</h2>
+        <p>留下软件版本、出错步骤和最短的一段报错。请先移除密钥、内网地址、个人信息和业务代码。GitHub 上的提交公开可见。</p>
+        <a class="download" href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml">提交脱敏病例 ↗</a>
+      </div>
+      <div>
+        <h2>试过药方，回来复诊</h2>
+        <p>告诉下一位读者，你用的哪个版本，改了哪一步，结果怎么样。有效、部分有效、无效，都值得记下来。</p>
+        <p><a href="https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/3">打开公开急诊帖 ↗</a></p>
+        <p class="fine">每期都附上游文档和公开问题。请结合自己的版本复查。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>一个人踩过的坑，不应该让一万个 Agent 再踩一次。</span><div><a href="https://github.com/JinNing6/CyberHuaTuo/tree/main/cases">完整药方库 ↗</a><a href="3d-universe/">探索药方宇宙 →</a></div></footer>
+</body>
+</html>

@@ -2,12 +2,12 @@
 
 你的 Agent 生病了？在这里查报错、看证据，验证哪张药方适合你的环境。[English](README.md)
 
-**MCP 已经返回 `ok`，退出时怎么又报错了？**<br>
-对照 DeerFlow、Kiln 和 MCP Python SDK 的公开讨论，查清谁打开会话、谁负责收尾。
+**MCP 等了 30 秒，到底卡在哪一步？**<br>
+工具列表都没出现，先查握手。快工具能用，慢工具超时，沿着请求查下游。写入类操作先确认结果，再决定能否重试。
 
-[**打开第一期义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [查看排查建议](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [提交脱敏报错](https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/new?template=00-agent-traceback-clinic.yml)
+[**打开第二期义诊**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github) · [查看药方](cases/mcp/tool-calling/tool-timeout-001.md) · [第一期 · MCP 退出时报错](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github) · [全部义诊](https://jinning6.github.io/CyberHuaTuo/?from=github)
 
-[![赛博华佗 AI 义诊，MCP 调用成功，退出却报错？](docs/clinic/mcp-shutdown/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=github)
+[![赛博华佗 AI 义诊，MCP 等了 30 秒，卡在哪一步？](docs/clinic/mcp-timeout/cover.jpg)](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=github)
 
 ### 在本地查一张药方
 
