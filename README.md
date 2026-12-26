@@ -2,6 +2,8 @@
 
 Find a fix for an AI agent traceback, check the evidence and test it in your own environment. [中文说明](README_CN.md)
 
+[**AI Safety Daily · 中文晨报**](https://jinning6.github.io/CyberHuaTuo/safety/) tracks reviewed advisories for 16 Python packages and offers one practical check for agent developers. [Subscribe via Atom](https://jinning6.github.io/CyberHuaTuo/safety/feed.xml)
+
 **[Find a missing tool result in your browser](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github)**<br>
 Two calls, two results, still a 400? Load the example to see why repeating `call_A` leaves `call_B` unanswered. Compare redacted IDs for [Chat Completions](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github#chat), [Responses](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github#responses) or [Claude Messages](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=github#claude). The IDs stay on your device.
 

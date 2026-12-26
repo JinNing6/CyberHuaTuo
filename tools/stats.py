@@ -105,6 +105,12 @@ def generate_report():
     lines.append("")
     lines.append("---")
     lines.append("")
+    lines.append(
+        "[AI 安全晨报](https://jinning6.github.io/CyberHuaTuo/safety/) · "
+        "[订阅](https://jinning6.github.io/CyberHuaTuo/safety/feed.xml) · "
+        "[框架动态](reports/epidemic/)"
+    )
+    lines.append("")
     lines.append("## 📊 生态总览")
     lines.append("")
     lines.append("| 指标 | 数值 |")

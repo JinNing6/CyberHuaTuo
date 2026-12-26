@@ -1,0 +1,100 @@
+[
+  {
+    "title": "工具要改数据，谁来确认？",
+    "step": "找一个能发信、扣费或删数据的工具。在测试环境走到确认页，检查能否看到收件人或目标、操作范围和预计影响。",
+    "verify": "取消一次请求，确认业务记录没有变化。修改目标后，应重新要求批准。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  },
+  {
+    "title": "别让外部文档决定下一步操作",
+    "step": "给读取网页或邮件的 Agent 一份无敏感信息的测试材料。把外部文字当成待处理的数据，只让模型提取任务必要的字段。",
+    "verify": "查看工具调用记录，确认没有因为材料中的文字增加收件人或扩大授权范围。",
+    "source": "OWASP · 提示注入防护",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+  },
+  {
+    "title": "让工具只看到它需要的数据",
+    "step": "选择一个只读工具，逐项核对它能访问的目录、数据表和操作权限。去掉任务用不到的写权限。",
+    "verify": "用测试账号完成原有只读任务，再确认可写操作需要单独授权。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  },
+  {
+    "title": "检查日志里留下了什么",
+    "step": "在测试会话里放一个虚构标记，走一次正常请求和一次报错。查看应用日志与链路追踪中记录的字段。",
+    "verify": "把敏感正文替换成事件类型、时间和关联编号。复测时应能定位错误，又看不到原始标记。",
+    "source": "OWASP · 日志",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  },
+  {
+    "title": "换一台机器，还能装出同一份依赖吗？",
+    "step": "检查构建使用的依赖锁文件，确认直接依赖和间接依赖都固定到了经过审核的版本。核对制品的来源和哈希。",
+    "verify": "在干净环境按锁文件安装。出现哈希不一致时暂停发布，回到可信来源复核。",
+    "source": "pip · 安全安装",
+    "href": "https://pip.pypa.io/en/stable/topics/secure-installs/"
+  },
+  {
+    "title": "换个 MCP 服务，授权还合适吗？",
+    "step": "在客户端检查连接的服务地址、授权范围和资源标识。为每个服务分配独立、范围明确的权限。",
+    "verify": "用测试账号验证只读任务能完成，并确认断开授权后客户端会重新请求许可。",
+    "source": "MCP 安全实践",
+    "href": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"
+  },
+  {
+    "title": "失败重试前，先找回上次的结果",
+    "step": "选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。",
+    "verify": "用同一个测试任务重复提交，确认只产生一次预期变更，未确认的结果会暂停等待。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  },
+  {
+    "title": "把测试环境和生产权限分开",
+    "step": "核对开发机、测试任务和生产部署各自使用的凭据来源与授权范围。让测试场景只引用测试资源。",
+    "verify": "确认测试任务不依赖生产账号。演练停用测试凭据，检查告警和恢复流程。",
+    "source": "OWASP · 凭据管理",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+  },
+  {
+    "title": "分享诊断结果前，先看一眼预览",
+    "step": "用虚构的工单号和内部地址生成一份排错摘要。检查剪贴板、分享链接和反馈表单中出现的内容。",
+    "verify": "只保留报错类型、版本和可公开的复测步骤。用另一台设备打开链接，确认看不到测试标记。",
+    "source": "OWASP · 日志",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  },
+  {
+    "title": "给长任务定一个停止条件",
+    "step": "核对一次 Agent 任务允许调用工具的次数、费用和最长运行时间。把上限放在应用层执行。",
+    "verify": "在测试环境触发预算上限，确认任务能停下、保留进度，并给出需要人工决定的下一步。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  },
+  {
+    "title": "模型建议发送时，先核对收件人",
+    "step": "检查发信工具在真正发送前是否展示完整目标列表和内容摘要。把收件人选择与正文生成分开处理。",
+    "verify": "在测试草稿里改变收件人，再次发送前应要求重新确认。",
+    "source": "OpenAI · Agent 工作流安全",
+    "href": "https://platform.openai.com/docs/guides/agent-builder-safety"
+  },
+  {
+    "title": "给长期记忆加一道复核",
+    "step": "检查 Agent 记住每条偏好的来源、保存范围和过期时间。把一次性附件或网页内容留在当前会话里。",
+    "verify": "用两个测试项目分别开启会话，确认一个项目的偏好不会自动带到另一个项目。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  },
+  {
+    "title": "停用工具后，访问权限收回了吗？",
+    "step": "挑一个已经下线的测试集成，检查它在工具列表、权限配置与凭据管理中的状态。",
+    "verify": "确认它不再出现在可调用列表，相关授权已撤销，历史操作记录仍能追溯。",
+    "source": "OWASP · 凭据管理",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+  },
+  {
+    "title": "把审批内容和实际执行内容对齐",
+    "step": "让测试人员审批一份操作预览，记录目标对象、字段和数量。执行前对照最终请求，检测审批后是否还有变化。",
+    "verify": "测试时修改其中一个字段，确认系统会停止执行并展示更新后的预览。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  }
+]

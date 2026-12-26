@@ -688,12 +688,12 @@ def report_to_json(report: EpidemicReport) -> dict:
     }
 
 
-def save_report(report: EpidemicReport) -> dict:
+def save_report(report: EpidemicReport, *, archive_markdown: bool = False) -> dict:
     """
     保存报告到文件系统
 
     输出：
-      - EPIDEMIC_REPORT.md (项目根目录)
+      - EPIDEMIC_REPORT.md（默认）或 reports/epidemic/latest.md（日报归档）
       - reports/epidemic/YYYY-MM-DD.json (JSON 存档)
 
     Returns:
@@ -701,15 +701,14 @@ def save_report(report: EpidemicReport) -> dict:
     """
     result = {}
 
-    # Markdown 报告 → 项目根目录
+    report_dir = config.EPIDEMIC_REPORT_DIR
+    report_dir.mkdir(parents=True, exist_ok=True)
     md_content = generate_markdown_report(report)
-    md_path = config.ROOT_DIR / "EPIDEMIC_REPORT.md"
+    md_path = report_dir / "latest.md" if archive_markdown else config.ROOT_DIR / "EPIDEMIC_REPORT.md"
     md_path.write_text(md_content, encoding="utf-8")
     result["markdown_path"] = str(md_path)
 
     # JSON 存档 → reports/epidemic/
-    report_dir = config.EPIDEMIC_REPORT_DIR
-    report_dir.mkdir(parents=True, exist_ok=True)
 
     json_filename = f"{report.report_date}.json"
     json_path = report_dir / json_filename
