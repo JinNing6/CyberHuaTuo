@@ -30,3 +30,9 @@
 .embed details {padding-top:17px; border-top:1px solid var(--rule)}
 .embed summary {font-size:16px}
 .embed code {overflow-wrap:anywhere}
+.bulletin {display:flex;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:15px}
+.bulletin strong {font:800 19px var(--serif)}
+.bulletin span {color:var(--sub)}
+.bulletin b {margin-left:auto;white-space:nowrap}
+.bulletin:hover b {text-decoration:underline}
+@media(max-width:760px){.bulletin {padding:11px 0}.bulletin strong{font-size:17px}.bulletin span{display:none}}

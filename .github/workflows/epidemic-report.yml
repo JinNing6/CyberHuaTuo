@@ -45,12 +45,14 @@ jobs:
         run: |
           python -c "
           import asyncio
-          from cyberhuatuo.epidemic_monitor import EpidemicMonitor, save_report
+          from cyberhuatuo.epidemic_monitor import EpidemicMonitor, report_to_json, save_report
+          from tools.safety_daily import publish
 
           async def main():
               monitor = EpidemicMonitor()
               report = await monitor.scan_all_frameworks()
-              result = save_report(report)
+              result = save_report(report, archive_markdown=True)
+              publish(report_to_json(report))
               print(f'Report saved: {result}')
 
           asyncio.run(main())
@@ -60,13 +62,15 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add EPIDEMIC_REPORT.md reports/epidemic/
+          git add reports/epidemic/ docs/safety/index.html docs/safety/feed.xml
+          git add -- 'docs/safety/????-??-??/entry.json' 'docs/safety/????-??-??/index.html'
           # 无变更则跳过
           git diff --staged --quiet && echo "No changes to commit" && exit 0
           git commit -m "📊 epidemic: update daily health report $(date -u +%Y-%m-%d)"
           # 拉取远端最新（解决并发推送冲突）+ 重试
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && break
+            git pull --rebase origin main && git push && exit 0
             echo "⚠️ Push failed (attempt $i/3), retrying in 5s..."
             sleep 5
           done
+          exit 1
