@@ -1,8 +1,10 @@
 # 🏥 疫情通报 Epidemic Report
 
-> 🕐 最后更新: 2026-12-25 04:25 · 自动生成 by `tools/stats.py`
+> 🕐 最后更新: 2026-12-26 04:23 · 自动生成 by `tools/stats.py`
 
 ---
+
+[AI 安全晨报](https://jinning6.github.io/CyberHuaTuo/safety/) · [订阅](https://jinning6.github.io/CyberHuaTuo/safety/feed.xml) · [框架动态](reports/epidemic/)
 
 ## 📊 生态总览
 
