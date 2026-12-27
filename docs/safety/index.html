@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 安全晨报 · 2026-12-26 | 赛博华佗</title>
-  <meta name="description" content="过去 24 小时未见新增或修订。已核对 16 个 AI 相关 Python 包。近 30 天有 7 条公告发布或更新，旧项目仍值得复查。 每日自查 · 工具要改数据，谁来确认？ 找一个能发信、扣费或删数据的工具。在测试环境走到确认页，检查能否看到收件人或目标、操作范围和预计影响。">
+  <title>AI 安全晨报 · 2026-12-27 | 赛博华佗</title>
+  <meta name="description" content="过去 24 小时未见新增或修订。已核对 16 个 AI 相关 Python 包。近 30 天有 7 条公告发布或更新，旧项目仍值得复查。 每日自查 · 别让外部文档决定下一步操作 给读取网页或邮件的 Agent 一份无敏感信息的测试材料。把外部文字当成待处理的数据，只让模型提取任务必要的字段。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <link rel="icon" href="./../clinic/mcp-shutdown/seal.png" type="image/png">
   <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/safety/">
   <link rel="alternate" type="application/atom+xml" href="https://jinning6.github.io/CyberHuaTuo/safety/feed.xml" title="赛博华佗 · AI 安全晨报">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="2026-12-26 · AI 安全晨报 | 过去 24 小时未见新增或修订">
-  <meta property="og:description" content="过去 24 小时未见新增或修订。已核对 16 个 AI 相关 Python 包。近 30 天有 7 条公告发布或更新，旧项目仍值得复查。 每日自查 · 工具要改数据，谁来确认？ 找一个能发信、扣费或删数据的工具。在测试环境走到确认页，检查能否看到收件人或目标、操作范围和预计影响。">
+  <meta property="og:title" content="2026-12-27 · AI 安全晨报 | 过去 24 小时未见新增或修订">
+  <meta property="og:description" content="过去 24 小时未见新增或修订。已核对 16 个 AI 相关 Python 包。近 30 天有 7 条公告发布或更新，旧项目仍值得复查。 每日自查 · 别让外部文档决定下一步操作 给读取网页或邮件的 Agent 一份无敏感信息的测试材料。把外部文字当成待处理的数据，只让模型提取任务必要的字段。">
   <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
   <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/safety/">
   <link rel="stylesheet" href="./../clinic/mcp-shutdown/clinic.css?v=3">
@@ -35,13 +35,13 @@
   <div class="mast">
     <h1>AI <em>安全晨报</em></h1>
     <div class="date">
-      <time datetime="2026-12-26T03:46:40+00:00">2026-12-26</time>
-      <span>星期六 · 03:46 UTC</span>
+      <time datetime="2026-12-27T03:19:03+00:00">2026-12-27</time>
+      <span>星期日 · 03:19 UTC</span>
     </div>
   </div>
   <div class="strap">
     <span>赛博华佗出品 · Agent 与工具链</span>
-<a href="2026-12-26/">本期永久链接 ↗</a>  </div>
+<a href="2026-12-27/">本期永久链接 ↗</a>  </div>
   <p id="age" role="status" hidden></p>
   <section class="front" aria-labelledby="headline">
     <div class="lead">
@@ -56,10 +56,10 @@
     </div>
     <aside class="check" aria-labelledby="tip">
       <p class="section-title"><span>02</span> 每日自查</p>
-      <h2 id="tip">工具要改数据，谁来确认？</h2>
-      <p>找一个能发信、扣费或删数据的工具。在测试环境走到确认页，检查能否看到收件人或目标、操作范围和预计影响。</p>
-      <p class="verify"><b>复测</b>取消一次请求，确认业务记录没有变化。修改目标后，应重新要求批准。</p>
-      <a class="ref" href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html">OWASP · AI Agent 安全 ↗</a>
+      <h2 id="tip">别让外部文档决定下一步操作</h2>
+      <p>给读取网页或邮件的 Agent 一份无敏感信息的测试材料。把外部文字当成待处理的数据，只让模型提取任务必要的字段。</p>
+      <p class="verify"><b>复测</b>查看工具调用记录，确认没有因为材料中的文字增加收件人或扩大授权范围。</p>
+      <a class="ref" href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">OWASP · 提示注入防护 ↗</a>
     </aside>
   </section>
   <section class="block" id="updates">
@@ -170,7 +170,7 @@
 
     <details id="scope">
       <summary>覆盖哪些软件包？如何计数？</summary>
-      <p>本期查询 <a href="https://docs.github.com/en/rest/security-advisories/global-advisories">GitHub Advisory Database</a> 中已审核且未撤回的 pip 公告。每个 GHSA 编号计一次。时间均为 UTC，24 小时窗口从 2026-12-25 03:46 至 2026-12-26 03:46。</p>
+      <p>本期查询 <a href="https://docs.github.com/en/rest/security-advisories/global-advisories">GitHub Advisory Database</a> 中已审核且未撤回的 pip 公告。每个 GHSA 编号计一次。时间均为 UTC，24 小时窗口从 2026-12-26 03:19 至 2026-12-27 03:19。</p>
       <p>窗口内首次发布记为新发。此前发布、窗口内更新记为修订，可能仅涉及元数据。更早的记录归入回看。未收录的包与尚未公开的问题不在统计范围内。</p>
       <p class="packages"><code>mcp</code><code>fastmcp</code><code>openai</code><code>openai-agents</code><code>anthropic</code><code>langchain</code><code>langchain-core</code><code>langgraph</code><code>langgraph-checkpoint</code><code>pydantic-ai-slim</code><code>crewai</code><code>llama-index-core</code><code>transformers</code><code>gradio</code><code>litellm</code><code>haystack-ai</code></p>
     </details>
@@ -181,8 +181,8 @@
       <h2>10 个项目的 GitHub 反馈</h2>
     </div>
     <div>
-      <p>截至 2026-12-26，近 7 天新增 <b>1,093</b> 条 Issue，关闭 <b>597</b> 条。</p>
-      <p class="caption">统计包含使用求助、功能建议和缺陷报告，仅反映社区活动。<a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-26.json">当期数据 ↗</a></p>
+      <p>截至 2026-12-27，近 7 天新增 <b>1,043</b> 条 Issue，关闭 <b>559</b> 条。</p>
+      <p class="caption">统计包含使用求助、功能建议和缺陷报告，仅反映社区活动。<a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-27.json">当期数据 ↗</a></p>
     </div>
   </section>
   <section class="block lower">
@@ -193,16 +193,16 @@
     </div>
     <div id="history">
       <h2>往期晨报</h2>
-      <p class="caption">这是第一期。后续可按日期回看。</p>
+      <a class="past" href="./2026-12-26/"><time>2026-12-26</time><span>工具要改数据，谁来确认？ ↗</span></a>
       <a class="ref" href="https://github.com/JinNing6/CyberHuaTuo/tree/main/docs/safety">全部存档 ↗</a>
     </div>
   </section>
-  <template id="text">赛博华佗 · AI 安全晨报 2026-12-26
+  <template id="text">赛博华佗 · AI 安全晨报 2026-12-27
 过去 24 小时未见新增或修订。已核对 16 个 AI 相关 Python 包。近 30 天有 7 条公告发布或更新，旧项目仍值得复查。
-每日自查 · 工具要改数据，谁来确认？
-找一个能发信、扣费或删数据的工具。在测试环境走到确认页，检查能否看到收件人或目标、操作范围和预计影响。
-取消一次请求，确认业务记录没有变化。修改目标后，应重新要求批准。
-https://jinning6.github.io/CyberHuaTuo/safety/2026-12-26/</template>
+每日自查 · 别让外部文档决定下一步操作
+给读取网页或邮件的 Agent 一份无敏感信息的测试材料。把外部文字当成待处理的数据，只让模型提取任务必要的字段。
+查看工具调用记录，确认没有因为材料中的文字增加收件人或扩大授权范围。
+https://jinning6.github.io/CyberHuaTuo/safety/2026-12-27/</template>
 </main>
 <footer class="wrap"><a href="./../clinic/tool-results/">核对工具结果 →</a><div><a href="./../">全部义诊</a><a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a></div></footer>
 <div id="notice" role="status" aria-live="polite"></div>
