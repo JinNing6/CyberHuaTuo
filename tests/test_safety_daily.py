@@ -44,9 +44,13 @@ def test_reviewed_windows_are_disjoint_and_keep_both_release_branches():
     assert [n["kind"] for n in data["recent"]] == ["新发", "修订"]
     assert data["recent"][0]["fixes"] == [("mcp", "1.30.0 / 2.2.0")]
     assert len(data["older"]) == 1
+    payload = daily.briefing(NOW, data, daily.today_tip(NOW), None)
+    assert payload["counts"] == {"new": 1, "updated": 1, "older": 1}
+    assert payload["advisories"][0]["fixes"] == [{"package": "mcp", "first_patched": ["1.30.0", "2.2.0"]}]
 
 
-def test_pages_use_fixed_data_source_and_fail_on_incomplete_search():
+def test_pages_use_fixed_data_source_and_fail_on_incomplete_search(monkeypatch):
+    monkeypatch.setattr(daily.time, "sleep", lambda _: None)
     def fake(request):
         assert request.url.host == "api.github.com"
         assert "authorization" not in request.headers

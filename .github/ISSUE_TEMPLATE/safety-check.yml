@@ -1,0 +1,47 @@
+name: 晨报复测 / Safety Daily follow-up
+description: 分享一次自查结果。只填写可以公开的信息。
+title: "[Safety check] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此表单公开可见。请概括结果，省略密钥、日志、客户资料、内部地址和未公开的问题。
+        Share only a summary you can make public. Omit credentials, logs, private data and undisclosed issues.
+  - type: input
+    id: edition
+    attributes:
+      label: 晨报链接 / Edition
+      placeholder: https://jinning6.github.io/CyberHuaTuo/safety/YYYY-MM-DD/
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 看到晨报的渠道 / Source
+      options:
+        - 官网或仓库 / Website or repository
+        - 订阅 / Atom
+        - Agent / JSON / MCP
+        - 外部引用 / Citation
+        - 其他 / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 复测结论 / Result
+      options:
+        - 符合预期 / Passed
+        - 调整后通过 / Passed after a change
+        - 仍需处理 / Needs work
+        - 未能复测 / Not tested
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 实际观察 / Observation
+      description: 在什么场景做了哪项检查？复测结果如何？
+      placeholder: 只读任务仍能查到公开数据。需要写入时，工具会请求单独确认。
+    validations:
+      required: true

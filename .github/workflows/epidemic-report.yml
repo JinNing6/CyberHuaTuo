@@ -39,12 +39,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: 🦠 Run Epidemic Scan
+        id: scan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EPIDEMIC_ENABLED: 'true'
         run: |
           python -c "
           import asyncio
+          import os
           from cyberhuatuo.epidemic_monitor import EpidemicMonitor, report_to_json, save_report
           from tools.safety_daily import publish
 
@@ -52,7 +54,9 @@ jobs:
               monitor = EpidemicMonitor()
               report = await monitor.scan_all_frameworks()
               result = save_report(report, archive_markdown=True)
-              publish(report_to_json(report))
+              available = publish(report_to_json(report))
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                  print(f'advisories={str(available).lower()}', file=output)
               print(f'Report saved: {result}')
 
           asyncio.run(main())
@@ -62,7 +66,8 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add reports/epidemic/ docs/safety/index.html docs/safety/feed.xml
+          git add reports/epidemic/ docs/safety/index.html docs/safety/feed.xml docs/safety/latest.json
+          git add -- 'docs/safety/????-??-??/briefing.json'
           git add -- 'docs/safety/????-??-??/entry.json' 'docs/safety/????-??-??/index.html'
           # 无变更则跳过
           git diff --staged --quiet && echo "No changes to commit" && exit 0
@@ -73,4 +78,10 @@ jobs:
             echo "⚠️ Push failed (attempt $i/3), retrying in 5s..."
             sleep 5
           done
+          exit 1
+
+      - name: Verify advisory coverage
+        if: steps.scan.outputs.advisories != 'true'
+        run: |
+          echo "::error::Advisory lookup failed. Check the published status and rerun after recovery."
           exit 1
