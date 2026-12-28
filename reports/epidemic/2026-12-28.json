@@ -1,11 +1,11 @@
 {
   "report_date": "2026-12-28",
-  "generated_at": "2026-12-28T03:46:27.121511+00:00",
+  "generated_at": "2026-12-28T15:00:47.663927+00:00",
   "framework_count": 10,
-  "total_open_issues": 6294,
-  "total_new_issues_7d": 855,
-  "total_closed_issues_7d": 489,
-  "avg_health_score": 43.8,
+  "total_open_issues": 6316,
+  "total_new_issues_7d": 912,
+  "total_closed_issues_7d": 524,
+  "avg_health_score": 43.5,
   "healthiest_frameworks": [
     "autogen",
     "haystack",
@@ -25,20 +25,20 @@
     "langgraph"
   ],
   "global_anomalies": [
-    "[langchain] ⚠️ 关闭率偏低：本周新增 31，仅关闭 9",
+    "[langchain] ⚠️ 关闭率偏低：本周新增 34，仅关闭 10",
     "[langchain] 🔴 存在 5 个高影响 Bug Issues",
     "[langchain] 🐛 Bug 类 Issue 占比达 70%",
-    "[crewai] ⚠️ 本周新增 172 个 Issues，高于常规水平",
-    "[crewai] ⚠️ 关闭率偏低：本周新增 172，仅关闭 34",
+    "[crewai] ⚠️ 本周新增 186 个 Issues，高于常规水平",
+    "[crewai] ⚠️ 关闭率偏低：本周新增 186，仅关闭 41",
     "[crewai] 🔴 存在 5 个高影响 Bug Issues",
     "[llamaindex] ⚠️ 关闭率偏低：本周新增 13，仅关闭 0",
     "[llamaindex] 🔴 存在 5 个高影响 Bug Issues",
     "[openai-sdk] 🔴 存在 5 个高影响 Bug Issues",
     "[dspy] 🔴 存在 5 个高影响 Bug Issues",
-    "[mcp] ⚠️ 关闭率偏低：本周新增 11，仅关闭 1",
+    "[mcp] ⚠️ 关闭率偏低：本周新增 12，仅关闭 1",
     "[mcp] 🔴 存在 5 个高影响 Bug Issues",
     "[mcp] 🐛 Bug 类 Issue 占比达 46%",
-    "[pydantic-ai] ⚠️ 本周新增 563 个 Issues，高于常规水平",
+    "[pydantic-ai] ⚠️ 本周新增 596 个 Issues，高于常规水平",
     "[pydantic-ai] 🔴 存在 5 个高影响 Bug Issues",
     "[langgraph] 🔴 存在 5 个高影响 Bug Issues"
   ],
@@ -49,12 +49,12 @@
       "owner": "langchain-ai",
       "repo": "langchain",
       "repo_url": "https://github.com/langchain-ai/langchain",
-      "open_issues_count": 729,
+      "open_issues_count": 731,
       "closed_issues_count": 0,
-      "new_issues_7d": 31,
-      "new_issues_30d": 168,
-      "closed_issues_7d": 9,
-      "closed_issues_30d": 77,
+      "new_issues_7d": 34,
+      "new_issues_30d": 171,
+      "closed_issues_7d": 10,
+      "closed_issues_30d": 78,
       "avg_close_time_hours": 0.0,
       "critical_issues": [
         {
@@ -121,7 +121,7 @@
           "created_at": "2026-01-26T09:29:14Z"
         }
       ],
-      "bug_count": 508,
+      "bug_count": 510,
       "top_issues": [
         {
           "number": 28508,
@@ -163,11 +163,11 @@
       "health_score": 34.4,
       "trend": "→ stable",
       "anomalies": [
-        "⚠️ 关闭率偏低：本周新增 31，仅关闭 9",
+        "⚠️ 关闭率偏低：本周新增 34，仅关闭 10",
         "🔴 存在 5 个高影响 Bug Issues",
         "🐛 Bug 类 Issue 占比达 70%"
       ],
-      "scanned_at": "2026-12-28T03:46:27.121576+00:00",
+      "scanned_at": "2026-12-28T15:00:47.663984+00:00",
       "scan_error": ""
     },
     {
@@ -176,24 +176,14 @@
       "owner": "crewAIInc",
       "repo": "crewAI",
       "repo_url": "https://github.com/crewAIInc/crewAI",
-      "open_issues_count": 680,
+      "open_issues_count": 687,
       "closed_issues_count": 0,
-      "new_issues_7d": 172,
-      "new_issues_30d": 650,
-      "closed_issues_7d": 34,
-      "closed_issues_30d": 431,
+      "new_issues_7d": 186,
+      "new_issues_30d": 664,
+      "closed_issues_7d": 41,
+      "closed_issues_30d": 438,
       "avg_close_time_hours": 0.0,
       "critical_issues": [
-        {
-          "number": 8680,
-          "title": "[BUG] Async MCP tool_filter is never awaited, so every tool passes the filter",
-          "url": "https://github.com/crewAIInc/crewAI/issues/8680",
-          "labels": [
-            "bug"
-          ],
-          "reactions": 0,
-          "created_at": "2026-10-27T19:45:28Z"
-        },
         {
           "number": 11148,
           "title": "[BUG] MCPServerAdapter auto-install runs an invalid `uv add` requirement",
@@ -233,19 +223,29 @@
           ],
           "reactions": 0,
           "created_at": "2026-12-17T16:13:23Z"
+        },
+        {
+          "number": 8319,
+          "title": "[BUG] Knowledge-enabled checkpoint restore attempts to instantiate abstract BaseKnowledgeStorage",
+          "url": "https://github.com/crewAIInc/crewAI/issues/8319",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2026-10-20T13:45:51Z"
         }
       ],
       "bug_count": 82,
       "top_issues": [],
       "label_distribution": {},
-      "health_score": 51.9,
+      "health_score": 52.3,
       "trend": "→ stable",
       "anomalies": [
-        "⚠️ 本周新增 172 个 Issues，高于常规水平",
-        "⚠️ 关闭率偏低：本周新增 172，仅关闭 34",
+        "⚠️ 本周新增 186 个 Issues，高于常规水平",
+        "⚠️ 关闭率偏低：本周新增 186，仅关闭 41",
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-28T03:46:52.639708+00:00",
+      "scanned_at": "2026-12-28T15:01:13.326656+00:00",
       "scan_error": ""
     },
     {
@@ -304,7 +304,7 @@
       "health_score": 67.0,
       "trend": "→ stable",
       "anomalies": [],
-      "scanned_at": "2026-12-28T03:47:17.937260+00:00",
+      "scanned_at": "2026-12-28T15:01:38.797381+00:00",
       "scan_error": ""
     },
     {
@@ -402,7 +402,7 @@
         "⚠️ 关闭率偏低：本周新增 13，仅关闭 0",
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-28T03:47:42.600151+00:00",
+      "scanned_at": "2026-12-28T15:02:03.432427+00:00",
       "scan_error": ""
     },
     {
@@ -411,10 +411,10 @@
       "owner": "openai",
       "repo": "openai-python",
       "repo_url": "https://github.com/openai/openai-python",
-      "open_issues_count": 53,
+      "open_issues_count": 55,
       "closed_issues_count": 0,
-      "new_issues_7d": 6,
-      "new_issues_30d": 25,
+      "new_issues_7d": 8,
+      "new_issues_30d": 27,
       "closed_issues_7d": 0,
       "closed_issues_30d": 31,
       "avg_close_time_hours": 0.0,
@@ -440,27 +440,6 @@
           "created_at": "2026-07-31T15:15:41Z"
         },
         {
-          "number": 2323,
-          "title": "Output response types are not usable as parameters",
-          "url": "https://github.com/openai/openai-python/issues/2323",
-          "labels": [
-            "bug",
-            "sdk"
-          ],
-          "reactions": 5,
-          "created_at": "2025-04-23T11:00:48Z"
-        },
-        {
-          "number": 2892,
-          "title": "Azure OpenAI - `model` parameter in request body causes failures when deployment name differs from model name",
-          "url": "https://github.com/openai/openai-python/issues/2892",
-          "labels": [
-            "bug"
-          ],
-          "reactions": 0,
-          "created_at": "2026-02-25T19:55:55Z"
-        },
-        {
           "number": 4036,
           "title": "Concurrent first use of streaming decode caches an incomplete discriminator map, so events decode as the wrong class",
           "url": "https://github.com/openai/openai-python/issues/4036",
@@ -469,9 +448,29 @@
           ],
           "reactions": 0,
           "created_at": "2026-10-07T21:29:35Z"
+        },
+        {
+          "number": 2740,
+          "title": "Improper handling of pydantic `extra=\"allow\"`",
+          "url": "https://github.com/openai/openai-python/issues/2740",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2025-11-08T00:05:22Z"
+        },
+        {
+          "number": 2959,
+          "title": "bug: Batch API result file download fails for large outputs (>200MB) with ConnectionResetError",
+          "url": "https://github.com/openai/openai-python/issues/2959",
+          "labels": [
+            "bug"
+          ],
+          "reactions": 0,
+          "created_at": "2026-03-10T18:05:14Z"
         }
       ],
-      "bug_count": 16,
+      "bug_count": 17,
       "top_issues": [
         {
           "number": 2561,
@@ -489,12 +488,12 @@
         }
       ],
       "label_distribution": {},
-      "health_score": 29.9,
+      "health_score": 29.5,
       "trend": "→ stable",
       "anomalies": [
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-28T03:48:07.769821+00:00",
+      "scanned_at": "2026-12-28T15:02:28.773096+00:00",
       "scan_error": ""
     },
     {
@@ -606,7 +605,7 @@
       "anomalies": [
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-28T03:48:32.925252+00:00",
+      "scanned_at": "2026-12-28T15:02:53.971545+00:00",
       "scan_error": ""
     },
     {
@@ -615,12 +614,12 @@
       "owner": "deepset-ai",
       "repo": "haystack",
       "repo_url": "https://github.com/deepset-ai/haystack",
-      "open_issues_count": 136,
+      "open_issues_count": 135,
       "closed_issues_count": 0,
       "new_issues_7d": 33,
       "new_issues_30d": 123,
-      "closed_issues_7d": 16,
-      "closed_issues_30d": 103,
+      "closed_issues_7d": 17,
+      "closed_issues_30d": 104,
       "avg_close_time_hours": 0.0,
       "critical_issues": [],
       "bug_count": 0,
@@ -634,10 +633,10 @@
         }
       ],
       "label_distribution": {},
-      "health_score": 65.3,
+      "health_score": 65.7,
       "trend": "→ stable",
       "anomalies": [],
-      "scanned_at": "2026-12-28T03:48:58.353737+00:00",
+      "scanned_at": "2026-12-28T15:03:19.250746+00:00",
       "scan_error": ""
     },
     {
@@ -646,10 +645,10 @@
       "owner": "modelcontextprotocol",
       "repo": "python-sdk",
       "repo_url": "https://github.com/modelcontextprotocol/python-sdk",
-      "open_issues_count": 156,
+      "open_issues_count": 157,
       "closed_issues_count": 0,
-      "new_issues_7d": 11,
-      "new_issues_30d": 80,
+      "new_issues_7d": 12,
+      "new_issues_30d": 81,
       "closed_issues_7d": 1,
       "closed_issues_30d": 251,
       "avg_close_time_hours": 0.0,
@@ -758,11 +757,11 @@
       "health_score": 25.3,
       "trend": "↑ improving",
       "anomalies": [
-        "⚠️ 关闭率偏低：本周新增 11，仅关闭 1",
+        "⚠️ 关闭率偏低：本周新增 12，仅关闭 1",
         "🔴 存在 5 个高影响 Bug Issues",
         "🐛 Bug 类 Issue 占比达 46%"
       ],
-      "scanned_at": "2026-12-28T03:49:23.315438+00:00",
+      "scanned_at": "2026-12-28T15:03:44.303466+00:00",
       "scan_error": ""
     },
     {
@@ -771,12 +770,12 @@
       "owner": "pydantic",
       "repo": "pydantic-ai",
       "repo_url": "https://github.com/pydantic/pydantic-ai",
-      "open_issues_count": 2605,
+      "open_issues_count": 2612,
       "closed_issues_count": 0,
-      "new_issues_7d": 563,
-      "new_issues_30d": 2678,
-      "closed_issues_7d": 414,
-      "closed_issues_30d": 1643,
+      "new_issues_7d": 596,
+      "new_issues_30d": 2711,
+      "closed_issues_7d": 440,
+      "closed_issues_30d": 1669,
       "avg_close_time_hours": 0.0,
       "critical_issues": [
         {
@@ -838,21 +837,26 @@
           "created_at": "2026-10-27T00:10:46Z"
         },
         {
-          "number": 16400,
-          "title": "MCPToolset: return_schema keeps the {\"result\": ...} wrapper that tool calls strip, so CodeMode stubs show the wrong type",
-          "url": "https://github.com/pydantic/pydantic-ai/issues/16400",
+          "number": 17777,
+          "title": "`chat` spans record only the normalized `content_filter` finish reason and drop the provider's refusal category and stop reason",
+          "url": "https://github.com/pydantic/pydantic-ai/issues/17777",
           "labels": [
             "bug",
-            "area:mcp",
+            "area:instrumentation",
+            "provider:bedrock",
+            "provider:anthropic",
+            "provider:google",
+            "needs-maintainer-discussion",
+            "provider:openai",
             "p:3-mid",
             "pkg:core",
-            "pydanty:triage-completed"
+            "pydanty:failed"
           ],
-          "reactions": 1,
-          "created_at": "2026-12-07T02:49:32Z"
+          "reactions": 0,
+          "created_at": "2026-12-14T13:07:43Z"
         }
       ],
-      "bug_count": 703,
+      "bug_count": 711,
       "top_issues": [
         {
           "number": 921,
@@ -894,10 +898,10 @@
       "health_score": 54.5,
       "trend": "→ stable",
       "anomalies": [
-        "⚠️ 本周新增 563 个 Issues，高于常规水平",
+        "⚠️ 本周新增 596 个 Issues，高于常规水平",
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-28T03:49:48.569804+00:00",
+      "scanned_at": "2026-12-28T15:04:09.590638+00:00",
       "scan_error": ""
     },
     {
@@ -906,10 +910,10 @@
       "owner": "langchain-ai",
       "repo": "langgraph",
       "repo_url": "https://github.com/langchain-ai/langgraph",
-      "open_issues_count": 428,
+      "open_issues_count": 432,
       "closed_issues_count": 0,
-      "new_issues_7d": 16,
-      "new_issues_30d": 128,
+      "new_issues_7d": 20,
+      "new_issues_30d": 132,
       "closed_issues_7d": 15,
       "closed_issues_30d": 78,
       "avg_close_time_hours": 0.0,
@@ -1005,12 +1009,12 @@
         }
       ],
       "label_distribution": {},
-      "health_score": 45.4,
+      "health_score": 42.7,
       "trend": "↑ improving",
       "anomalies": [
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-28T03:50:14.043122+00:00",
+      "scanned_at": "2026-12-28T15:04:35.072869+00:00",
       "scan_error": ""
     }
   ]
