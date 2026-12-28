@@ -1,8 +1,8 @@
 # 🦠 Agent 生态疫情通报
 # Agent Ecosystem Epidemic Report
 
-> **报告日期**: 2026-12-27
-> **生成时间**: 2026-12-27T03:14:59.165605+00:00
+> **报告日期**: 2026-12-28
+> **生成时间**: 2026-12-28T03:46:27.121511+00:00
 > **监控框架**: 10 个主流 Agent 框架
 
 ---
@@ -12,10 +12,10 @@
 | 指标 Metric | 数值 Value |
 |:---|:---|
 | 📈 监控框架数 Frameworks | **10** |
-| 🔓 总开放 Issues Total Open | **6,277** |
-| 📥 本周新增 New (7d) | **1,043** |
-| ✅ 本周关闭 Closed (7d) | **559** |
-| 💚 平均健康分 Avg Score | **43.7/100** |
+| 🔓 总开放 Issues Total Open | **6,294** |
+| 📥 本周新增 New (7d) | **855** |
+| ✅ 本周关闭 Closed (7d) | **489** |
+| 💚 平均健康分 Avg Score | **43.8/100** |
 
 ### 🏆 健康度排行 / Health Ranking
 
@@ -34,20 +34,20 @@
 
 ### 🚨 异常告警 / Anomaly Alerts
 
+- [langchain] ⚠️ 关闭率偏低：本周新增 31，仅关闭 9
 - [langchain] 🔴 存在 5 个高影响 Bug Issues
 - [langchain] 🐛 Bug 类 Issue 占比达 70%
-- [crewai] ⚠️ 本周新增 189 个 Issues，高于常规水平
-- [crewai] ⚠️ 关闭率偏低：本周新增 189，仅关闭 38
+- [crewai] ⚠️ 本周新增 172 个 Issues，高于常规水平
+- [crewai] ⚠️ 关闭率偏低：本周新增 172，仅关闭 34
 - [crewai] 🔴 存在 5 个高影响 Bug Issues
-- [llamaindex] ⚠️ 关闭率偏低：本周新增 24，仅关闭 0
+- [llamaindex] ⚠️ 关闭率偏低：本周新增 13，仅关闭 0
 - [llamaindex] 🔴 存在 5 个高影响 Bug Issues
 - [openai-sdk] 🔴 存在 5 个高影响 Bug Issues
 - [dspy] 🔴 存在 5 个高影响 Bug Issues
-- [haystack] ⚠️ 关闭率偏低：本周新增 39，仅关闭 11
-- [mcp] ⚠️ 关闭率偏低：本周新增 20，仅关闭 1
+- [mcp] ⚠️ 关闭率偏低：本周新增 11，仅关闭 1
 - [mcp] 🔴 存在 5 个高影响 Bug Issues
 - [mcp] 🐛 Bug 类 Issue 占比达 46%
-- [pydantic-ai] ⚠️ 本周新增 707 个 Issues，高于常规水平
+- [pydantic-ai] ⚠️ 本周新增 563 个 Issues，高于常规水平
 - [pydantic-ai] 🔴 存在 5 个高影响 Bug Issues
 - [langgraph] 🔴 存在 5 个高影响 Bug Issues
 
@@ -75,19 +75,16 @@
 ---
 
 ### 🟡 deepset-ai/haystack
-**框架**: `haystack` | **健康分数 Health Score**: **62.2/100** | **趋势 Trend**: → stable
+**框架**: `haystack` | **健康分数 Health Score**: **65.3/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 145 |
-| 本周新增 New (7d) | 39 |
+| 开放 Issues Open | 136 |
+| 本周新增 New (7d) | 33 |
 | 本月新增 New (30d) | 123 |
-| 本周关闭 Closed (7d) | 11 |
-| 本月关闭 Closed (30d) | 92 |
+| 本周关闭 Closed (7d) | 16 |
+| 本月关闭 Closed (30d) | 103 |
 | Bug 类 Issues | 0 |
-
-**异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 39，仅关闭 11
 
 **🔥 热门 Issues / Hot Issues**:
 - [OpenAI's Batch API Support](https://github.com/deepset-ai/haystack/issues/8482) (👍 3 / 💬 0)
@@ -95,19 +92,19 @@
 ---
 
 ### 🟠 pydantic/pydantic-ai
-**框架**: `pydantic-ai` | **健康分数 Health Score**: **53.9/100** | **趋势 Trend**: → stable
+**框架**: `pydantic-ai` | **健康分数 Health Score**: **54.5/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 2,599 |
-| 本周新增 New (7d) | 707 |
-| 本月新增 New (30d) | 2641 |
-| 本周关闭 Closed (7d) | 482 |
-| 本月关闭 Closed (30d) | 1606 |
-| Bug 类 Issues | 695 |
+| 开放 Issues Open | 2,605 |
+| 本周新增 New (7d) | 563 |
+| 本月新增 New (30d) | 2678 |
+| 本周关闭 Closed (7d) | 414 |
+| 本月关闭 Closed (30d) | 1643 |
+| Bug 类 Issues | 703 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 707 个 Issues，高于常规水平
+- ⚠️ 本周新增 563 个 Issues，高于常规水平
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🔥 热门 Issues / Hot Issues**:
@@ -123,20 +120,20 @@
 ---
 
 ### 🟠 crewAIInc/crewAI
-**框架**: `crewai` | **健康分数 Health Score**: **52.0/100** | **趋势 Trend**: → stable
+**框架**: `crewai` | **健康分数 Health Score**: **51.9/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 669 |
-| 本周新增 New (7d) | 189 |
-| 本月新增 New (30d) | 636 |
-| 本周关闭 Closed (7d) | 38 |
-| 本月关闭 Closed (30d) | 422 |
-| Bug 类 Issues | 80 |
+| 开放 Issues Open | 680 |
+| 本周新增 New (7d) | 172 |
+| 本月新增 New (30d) | 650 |
+| 本周关闭 Closed (7d) | 34 |
+| 本月关闭 Closed (30d) | 431 |
+| Bug 类 Issues | 82 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 189 个 Issues，高于常规水平
-- ⚠️ 关闭率偏低：本周新增 189，仅关闭 38
+- ⚠️ 本周新增 172 个 Issues，高于常规水平
+- ⚠️ 关闭率偏低：本周新增 172，仅关闭 34
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🚨 高危 Issues / Critical Issues**:
@@ -147,15 +144,15 @@
 ---
 
 ### 🟠 langchain-ai/langgraph
-**框架**: `langgraph` | **健康分数 Health Score**: **44.5/100** | **趋势 Trend**: ↑ improving
+**框架**: `langgraph` | **健康分数 Health Score**: **45.4/100** | **趋势 Trend**: ↑ improving
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 425 |
-| 本周新增 New (7d) | 18 |
-| 本月新增 New (30d) | 126 |
-| 本周关闭 Closed (7d) | 16 |
-| 本月关闭 Closed (30d) | 77 |
+| 开放 Issues Open | 428 |
+| 本周新增 New (7d) | 16 |
+| 本月新增 New (30d) | 128 |
+| 本周关闭 Closed (7d) | 15 |
+| 本月关闭 Closed (30d) | 78 |
 | Bug 类 Issues | 160 |
 
 **异常告警 Anomalies**:
@@ -170,34 +167,6 @@
 - [langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and param](https://github.com/langchain-ai/langgraph/issues/3716) (👍 12)
 - [Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint](https://github.com/langchain-ai/langgraph/issues/5672) (👍 9)
 - [【Command】：Can't use update and List[Send] at the same time if graph==Command.PAR](https://github.com/langchain-ai/langgraph/issues/5062) (👍 2)
-
----
-
-### 🔴 langchain-ai/langchain
-**框架**: `langchain` | **健康分数 Health Score**: **35.2/100** | **趋势 Trend**: → stable
-
-| 指标 | 数值 |
-|:---|:---|
-| 开放 Issues Open | 728 |
-| 本周新增 New (7d) | 32 |
-| 本月新增 New (30d) | 173 |
-| 本周关闭 Closed (7d) | 11 |
-| 本月关闭 Closed (30d) | 79 |
-| Bug 类 Issues | 508 |
-
-**异常告警 Anomalies**:
-- 🔴 存在 5 个高影响 Bug Issues
-- 🐛 Bug 类 Issue 占比达 70%
-
-**🔥 热门 Issues / Hot Issues**:
-- [The batch method from ChatModels and all the Runnables does not really support t](https://github.com/langchain-ai/langchain/issues/28508) (👍 37 / 💬 17)
-- [Prompts and Resources auto-discovery](https://github.com/langchain-ai/langchain/issues/40490) (👍 16 / 💬 7)
-- [Support dynamic tool addition/removal after agent creation and in middleware](https://github.com/langchain-ai/langchain/issues/33808) (👍 16 / 💬 19)
-
-**🚨 高危 Issues / Critical Issues**:
-- [`trim_messages` and `ChatAnthropic` token counter with tools](https://github.com/langchain-ai/langchain/issues/29637) (👍 8)
-- [Doesn't honour pydantic model field datatype and randomly throws `langchain_core](https://github.com/langchain-ai/langchain/issues/36603) (👍 10)
-- [AzureChatOpenAI Reasoning Summary not extracted properly](https://github.com/langchain-ai/langchain/issues/36862) (👍 2)
 
 ---
 
@@ -228,70 +197,43 @@
 
 ---
 
-### 🔴 run-llama/llama_index
-**框架**: `llamaindex` | **健康分数 Health Score**: **33.7/100** | **趋势 Trend**: → stable
+### 🔴 langchain-ai/langchain
+**框架**: `langchain` | **健康分数 Health Score**: **34.4/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 552 |
-| 本周新增 New (7d) | 24 |
-| 本月新增 New (30d) | 102 |
-| 本周关闭 Closed (7d) | 0 |
-| 本月关闭 Closed (30d) | 2 |
-| Bug 类 Issues | 180 |
+| 开放 Issues Open | 729 |
+| 本周新增 New (7d) | 31 |
+| 本月新增 New (30d) | 168 |
+| 本周关闭 Closed (7d) | 9 |
+| 本月关闭 Closed (30d) | 77 |
+| Bug 类 Issues | 508 |
 
 **异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 24，仅关闭 0
+- ⚠️ 关闭率偏低：本周新增 31，仅关闭 9
 - 🔴 存在 5 个高影响 Bug Issues
+- 🐛 Bug 类 Issue 占比达 70%
 
 **🔥 热门 Issues / Hot Issues**:
-- [[Bug]: Ollama: per-call think=False is silently dropped by the "or self.thinking](https://github.com/run-llama/llama_index/issues/22467) (👍 5 / 💬 5)
-- [[Feature Request]: Support Multiple Embeddings per Node](https://github.com/run-llama/llama_index/issues/10486) (👍 4 / 💬 13)
+- [The batch method from ChatModels and all the Runnables does not really support t](https://github.com/langchain-ai/langchain/issues/28508) (👍 37 / 💬 17)
+- [Prompts and Resources auto-discovery](https://github.com/langchain-ai/langchain/issues/40490) (👍 16 / 💬 7)
+- [Support dynamic tool addition/removal after agent creation and in middleware](https://github.com/langchain-ai/langchain/issues/33808) (👍 16 / 💬 19)
 
 **🚨 高危 Issues / Critical Issues**:
-- [[Bug]: No Input/Output Token count for Gemini 2.5 models](https://github.com/run-llama/llama_index/issues/19293) (👍 2)
-- [[Bug]: Nltk version v3.10.3 with important vul fixes cannot be used in llama-ind](https://github.com/run-llama/llama_index/issues/22839) (👍 1)
-- [[Bug]: Unable to use ChromaDB for vector memory](https://github.com/run-llama/llama_index/issues/15681) (👍 1)
-
----
-
-### 🔴 modelcontextprotocol/python-sdk
-**框架**: `mcp` | **健康分数 Health Score**: **29.5/100** | **趋势 Trend**: → stable
-
-| 指标 | 数值 |
-|:---|:---|
-| 开放 Issues Open | 155 |
-| 本周新增 New (7d) | 20 |
-| 本月新增 New (30d) | 82 |
-| 本周关闭 Closed (7d) | 1 |
-| 本月关闭 Closed (30d) | 251 |
-| Bug 类 Issues | 72 |
-
-**异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 20，仅关闭 1
-- 🔴 存在 5 个高影响 Bug Issues
-- 🐛 Bug 类 Issue 占比达 46%
-
-**🔥 热门 Issues / Hot Issues**:
-- [Option to not rewrite the logging configuration](https://github.com/modelcontextprotocol/python-sdk/issues/420) (👍 23 / 💬 12)
-- [Improving how function docstring gets converted to tool's jsonschema for FastMCP](https://github.com/modelcontextprotocol/python-sdk/issues/226) (👍 16 / 💬 14)
-- [Implement SEP-2663: Tasks Extension](https://github.com/modelcontextprotocol/python-sdk/issues/2806) (👍 11 / 💬 16)
-
-**🚨 高危 Issues / Critical Issues**:
-- [Exception in `ClientSessionGroup` if `streamable_http` MCP server is not availab](https://github.com/modelcontextprotocol/python-sdk/issues/915) (👍 8)
-- [`RuntimeError: Attempted to exit cancel scope in a different task` when cleaning](https://github.com/modelcontextprotocol/python-sdk/issues/577) (👍 6)
-- [AssertionError: Unexpected message while using middlewares](https://github.com/modelcontextprotocol/python-sdk/issues/883) (👍 6)
+- [`trim_messages` and `ChatAnthropic` token counter with tools](https://github.com/langchain-ai/langchain/issues/29637) (👍 8)
+- [Doesn't honour pydantic model field datatype and randomly throws `langchain_core](https://github.com/langchain-ai/langchain/issues/36603) (👍 10)
+- [AzureChatOpenAI Reasoning Summary not extracted properly](https://github.com/langchain-ai/langchain/issues/36862) (👍 2)
 
 ---
 
 ### 🔴 openai/openai-python
-**框架**: `openai-sdk` | **健康分数 Health Score**: **24.0/100** | **趋势 Trend**: → stable
+**框架**: `openai-sdk` | **健康分数 Health Score**: **29.9/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 50 |
-| 本周新增 New (7d) | 4 |
-| 本月新增 New (30d) | 22 |
+| 开放 Issues Open | 53 |
+| 本周新增 New (7d) | 6 |
+| 本月新增 New (30d) | 25 |
 | 本周关闭 Closed (7d) | 0 |
 | 本月关闭 Closed (30d) | 31 |
 | Bug 类 Issues | 16 |
@@ -307,6 +249,62 @@
 - [Error "Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required..." ](https://github.com/openai/openai-python/issues/2561) (👍 5)
 - [Aborting a streaming Responses API request drops the function_call item, breakin](https://github.com/openai/openai-python/issues/3561) (👍 2)
 - [Output response types are not usable as parameters](https://github.com/openai/openai-python/issues/2323) (👍 5)
+
+---
+
+### 🔴 run-llama/llama_index
+**框架**: `llamaindex` | **健康分数 Health Score**: **28.7/100** | **趋势 Trend**: ↑ improving
+
+| 指标 | 数值 |
+|:---|:---|
+| 开放 Issues Open | 553 |
+| 本周新增 New (7d) | 13 |
+| 本月新增 New (30d) | 101 |
+| 本周关闭 Closed (7d) | 0 |
+| 本月关闭 Closed (30d) | 2 |
+| Bug 类 Issues | 180 |
+
+**异常告警 Anomalies**:
+- ⚠️ 关闭率偏低：本周新增 13，仅关闭 0
+- 🔴 存在 5 个高影响 Bug Issues
+
+**🔥 热门 Issues / Hot Issues**:
+- [[Bug]: Ollama: per-call think=False is silently dropped by the "or self.thinking](https://github.com/run-llama/llama_index/issues/22467) (👍 5 / 💬 5)
+- [[Feature Request]: Support Multiple Embeddings per Node](https://github.com/run-llama/llama_index/issues/10486) (👍 4 / 💬 13)
+
+**🚨 高危 Issues / Critical Issues**:
+- [[Bug]: No Input/Output Token count for Gemini 2.5 models](https://github.com/run-llama/llama_index/issues/19293) (👍 2)
+- [[Bug]: Nltk version v3.10.3 with important vul fixes cannot be used in llama-ind](https://github.com/run-llama/llama_index/issues/22839) (👍 1)
+- [[Bug]: Unable to use ChromaDB for vector memory](https://github.com/run-llama/llama_index/issues/15681) (👍 1)
+
+---
+
+### 🔴 modelcontextprotocol/python-sdk
+**框架**: `mcp` | **健康分数 Health Score**: **25.3/100** | **趋势 Trend**: ↑ improving
+
+| 指标 | 数值 |
+|:---|:---|
+| 开放 Issues Open | 156 |
+| 本周新增 New (7d) | 11 |
+| 本月新增 New (30d) | 80 |
+| 本周关闭 Closed (7d) | 1 |
+| 本月关闭 Closed (30d) | 251 |
+| Bug 类 Issues | 72 |
+
+**异常告警 Anomalies**:
+- ⚠️ 关闭率偏低：本周新增 11，仅关闭 1
+- 🔴 存在 5 个高影响 Bug Issues
+- 🐛 Bug 类 Issue 占比达 46%
+
+**🔥 热门 Issues / Hot Issues**:
+- [Option to not rewrite the logging configuration](https://github.com/modelcontextprotocol/python-sdk/issues/420) (👍 23 / 💬 12)
+- [Improving how function docstring gets converted to tool's jsonschema for FastMCP](https://github.com/modelcontextprotocol/python-sdk/issues/226) (👍 16 / 💬 14)
+- [Implement SEP-2663: Tasks Extension](https://github.com/modelcontextprotocol/python-sdk/issues/2806) (👍 11 / 💬 16)
+
+**🚨 高危 Issues / Critical Issues**:
+- [Exception in `ClientSessionGroup` if `streamable_http` MCP server is not availab](https://github.com/modelcontextprotocol/python-sdk/issues/915) (👍 8)
+- [`RuntimeError: Attempted to exit cancel scope in a different task` when cleaning](https://github.com/modelcontextprotocol/python-sdk/issues/577) (👍 6)
+- [Server hangs when shutting down if a connection is still open](https://github.com/modelcontextprotocol/python-sdk/issues/1272) (👍 6)
 
 ---
 
