@@ -44,6 +44,8 @@ h3{font:600 18px/1.45 var(--mono);margin:0;overflow-wrap:anywhere}
 .pulse b{font:600 20px var(--mono);color:var(--jade)}
 .lower{padding-bottom:58px}
 .lower h2{margin-bottom:14px}
+.lower .integration{font:700 20px/1.4 var(--sans, sans-serif);margin:28px 0 10px}
+.check p.caption{margin-bottom:0}
 .past{justify-content:flex-start;border-top:1px solid var(--rule);padding:10px 0;font-size:15px;text-decoration:none}
 .past time{font:14px var(--mono);color:var(--sub);white-space:nowrap}
 #age{padding:10px 0;color:var(--rust);margin:0}

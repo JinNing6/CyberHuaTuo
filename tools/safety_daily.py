@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -48,8 +50,46 @@ def utc(value: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
+def get_page(client: httpx.Client, url: str) -> httpx.Response:
+    """Retry transient failures, respecting GitHub's cooldown without blocking publication."""
+    for attempt in range(3):
+        delay = 2 ** (attempt + 1)
+        try:
+            response = client.get(url, follow_redirects=False)
+            response.raise_for_status()
+            return response
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code
+            headers = exc.response.headers
+            retry = headers.get("retry-after")
+            limited = headers.get("x-ratelimit-remaining") == "0"
+            if attempt == 2 or not (
+                status in {408, 429, 500, 502, 503, 504} or (status == 403 and (retry or limited))
+            ):
+                raise
+            if retry is not None:
+                if not retry.isdigit() or len(retry) > 4:
+                    raise
+                delay = max(delay, int(retry))
+            if limited:
+                reset = headers.get("x-ratelimit-reset", "")
+                if not reset.isdigit() or len(reset) > 12:
+                    raise
+                delay = max(delay, int(reset) - int(time.time()) + 1)
+            if delay > 30:
+                raise
+            reason = f"HTTP {status}"
+        except httpx.TransportError as exc:
+            if attempt == 2:
+                raise
+            reason = type(exc).__name__
+        print(f"Retrying public advisories in {delay}s ({reason})")
+        time.sleep(delay)
+    raise RuntimeError("Advisory retries exhausted")
+
+
 def reviewed(client: httpx.Client, now: datetime) -> list[dict]:
-    """Only request public reviewed notices, without sending project credentials."""
+    """Only request public, reviewed notices from the fixed GitHub API."""
     query = {
         "affects": ",".join(PACKAGES),
         "type": "reviewed",
@@ -61,8 +101,7 @@ def reviewed(client: httpx.Client, now: datetime) -> list[dict]:
     }
     rows = []
     for page in range(1, 6):
-        response = client.get(DB + "?" + urlencode(dict(query, page=page)))
-        response.raise_for_status()
+        response = get_page(client, DB + "?" + urlencode(dict(query, page=page)))
         batch = response.json()
         if not isinstance(batch, list):
             raise ValueError("Expected an advisory list")
@@ -207,11 +246,70 @@ def atom(entries: list[dict]) -> str:
     return ET.tostring(feed, encoding="utf-8", xml_declaration=True).decode() + "\n"
 
 
+def last_complete(folder: Path, history: list[dict]) -> str | None:
+    for item in history:
+        path = folder / item["day"] / "briefing.json"
+        if path.is_file():
+            past = json.loads(path.read_text(encoding="utf-8"))
+            if past.get("status") == "ok" and past.get("day") == item["day"]:
+                return BASE + item["day"] + "/"
+    return None
+
+
+def briefing(now: datetime, info: dict, tip: dict, previous: str | None) -> dict:
+    """Use stable, language-independent fields for consumers. Unknown counts stay null."""
+    day = now.date().isoformat()
+    kinds = {"新发": "new", "修订": "updated", "回看": "older"}
+    levels = {label: key for key, label in LEVELS.items()}
+    items = [
+        {
+            "id": row["id"],
+            "url": row["link"],
+            "kind": kinds[row["kind"]],
+            "severity": levels.get(row["level"], "unknown"),
+            "published_at": row["published"].isoformat(),
+            "updated_at": row["updated"].isoformat(),
+            "fixes": [
+                {"package": name, "first_patched": [None if v == "待查原文" else v for v in versions.split(" / ")]}
+                for name, versions in row["fixes"]
+            ],
+        }
+        for row in info["recent"] + info["older"]
+    ]
+    counts = Counter(item["kind"] for item in items)
+    return {
+        "schema_version": 1,
+        "status": "ok" if info["available"] else "unavailable",
+        "day": day,
+        "generated_at": now.isoformat(timespec="seconds"),
+        "window_start": info["since"].isoformat(timespec="seconds"),
+        "lookback_days": LOOKBACK,
+        "url": BASE + day + "/",
+        "source": "https://github.com/advisories",
+        "packages": list(PACKAGES),
+        "counts": {key: counts[key] for key in kinds.values()} if info["available"] else None,
+        "advisories": items if info["available"] else None,
+        "previous_complete_url": previous,
+        "practice": tip,
+    }
+
+
+def feedback_url(day: str) -> str:
+    query = urlencode({
+        "template": "safety-check.yml",
+        "title": f"[Safety check] {day}",
+        "edition": BASE + day + "/",
+    })
+    return "https://github.com/JinNing6/CyberHuaTuo/issues/new?" + query
+
+
 def render(folder: Path, now: datetime, info: dict, report: dict) -> None:
     day = now.date().isoformat()
     tip = today_tip(now)
     url = BASE + day + "/"
     history = prior_issues(folder, day)
+    previous = last_complete(folder, history) if not info["available"] else None
+    payload = briefing(now, info, tip, previous)
     issue = {
         "stamp": now.isoformat(timespec="seconds"),
         "day": day,
@@ -241,6 +339,8 @@ def render(folder: Path, now: datetime, info: dict, report: dict) -> None:
         "base": BASE,
         "summary": issue["summary"],
         "days": LOOKBACK,
+        "previous": previous,
+        "feedback": feedback_url(day),
     }
     current = page.render(**context, root="./", fixed=False)
     permalink = page.render(**context, root="../", fixed=True)
@@ -250,24 +350,36 @@ def render(folder: Path, now: datetime, info: dict, report: dict) -> None:
         print("::warning::Preserved the available edition for today")
         return
     (dated / "entry.json").write_text(json.dumps(issue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    machine = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    (dated / "briefing.json").write_text(machine, encoding="utf-8")
+    (folder / "latest.json").write_text(machine, encoding="utf-8")
     (dated / "index.html").write_text(permalink, encoding="utf-8")
     (folder / "index.html").write_text(current, encoding="utf-8")
     (folder / "feed.xml").write_text(feed, encoding="utf-8")
 
 
-def publish(report: dict, folder: Path = ROOT / "docs" / "safety") -> None:
+def publish(report: dict, folder: Path = ROOT / "docs" / "safety") -> bool:
     now = datetime.now(timezone.utc).replace(microsecond=0)
+    headers = {"User-Agent": "CyberHuaTuo-safety-daily", "Accept": "application/vnd.github+json"}
+    # Reuse Actions' per-job GitHub quota for this same-host request only.
+    if os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
     try:
-        with httpx.Client(timeout=12, headers={"User-Agent": "CyberHuaTuo-safety-daily"}) as client:
+        with httpx.Client(timeout=12, headers=headers) as client:
             data = reviewed(client, now)
         info = digest(now, data)
     except (httpx.HTTPError, KeyError, AttributeError, TypeError, ValueError) as error:
-        print(f"::warning::Advisories unavailable ({type(error).__name__})")
+        reason = type(error).__name__
+        if isinstance(error, httpx.HTTPStatusError):
+            reason = f"HTTP {error.response.status_code}"
+        print(f"::warning::Advisories unavailable ({reason})")
         info = digest(now, None)
     render(folder, now, info, report)
-    print(f"Safety edition {now.date()} / {info['headline']} / {len(info['older'])} older notices")
+    print(f"Safety edition {now.date()} / {info['headline']}")
+    return info["available"]
 
 
 if __name__ == "__main__":
     latest = max((ROOT / "reports" / "epidemic").glob("????-??-??.json"), default=None)
-    publish(json.loads(latest.read_text(encoding="utf-8")) if latest else {})
+    if not publish(json.loads(latest.read_text(encoding="utf-8")) if latest else {}):
+        raise SystemExit(1)

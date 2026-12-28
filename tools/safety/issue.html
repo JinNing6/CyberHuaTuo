@@ -33,6 +33,7 @@
   <link rel="icon" href="{{ root }}../clinic/mcp-shutdown/seal.png" type="image/png">
   <link rel="canonical" href="{{ url if fixed else base }}">
   <link rel="alternate" type="application/atom+xml" href="{{ base }}feed.xml" title="赛博华佗 · AI 安全晨报">
+  <link rel="alternate" type="application/json" href="{{ url ~ 'briefing.json' if fixed else base ~ 'latest.json' }}" title="AI Safety Daily JSON">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ day }} · AI 安全晨报 | {{ info.headline }}">
   <meta property="og:description" content="{{ summary }}">
@@ -84,6 +85,7 @@
       <p>{{ tip.step }}</p>
       <p class="verify"><b>复测</b>{{ tip.verify }}</p>
       <a class="ref" href="{{ tip.href }}">{{ tip.source }} ↗</a>
+      <p class="caption">做完了？<a id="followup" href="{{ feedback }}" rel="noreferrer">反馈复测结果 ↗</a>（GitHub 公开表单）</p>
     </aside>
   </section>
   <section class="block" id="updates">
@@ -105,6 +107,7 @@
     {% endif %}
     {% else %}
     <p>公告数据暂缺。请直接核对 <a href="https://github.com/advisories">GitHub Advisory Database ↗</a>。</p>
+    {% if previous %}<p><a href="{{ previous }}">查看上次核对成功的晨报（{{ previous[-11:-1] }}）</a>。历史记录仅供回看。</p>{% endif %}
     {% endif %}
     <details id="scope">
       <summary>覆盖哪些软件包？如何计数？</summary>
@@ -130,6 +133,9 @@
       <h2>订阅晨报</h2>
       <p>把 <a id="feed" href="{{ root }}feed.xml">Atom 订阅地址</a> 添加到 RSS 阅读器，获取下一期。</p>
       <button id="copy-feed" type="button" hidden>复制订阅地址</button>
+      <h3 class="integration">接入 Agent</h3>
+      <p class="caption"><a id="latest-json" href="{{ root }}latest.json">最新 JSON</a> · <a id="dated-json" href="{{ url }}briefing.json">本期 JSON</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/docs/safety/README.md">接入说明 ↗</a></p>
+      <p class="caption">引用时保留本期永久链接和核对时间。数据暂缺时，请以官方公告为准。</p>
     </div>
     <div id="history">
       <h2>往期晨报</h2>
