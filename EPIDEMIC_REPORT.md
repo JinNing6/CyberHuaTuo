@@ -1,6 +1,6 @@
 # 🏥 疫情通报 Epidemic Report
 
-> 🕐 最后更新: 2026-12-27 04:01 · 自动生成 by `tools/stats.py`
+> 🕐 最后更新: 2026-12-28 04:31 · 自动生成 by `tools/stats.py`
 
 ---
 
