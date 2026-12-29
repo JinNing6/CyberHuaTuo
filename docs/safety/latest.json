@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "day": "2026-12-28",
-  "generated_at": "2026-12-28T15:04:55+00:00",
-  "window_start": "2026-12-27T15:04:55+00:00",
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T05:15:06+00:00",
+  "window_start": "2026-12-28T05:15:06+00:00",
   "lookback_days": 30,
-  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2026-12-28/",
+  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2026-12-29/",
   "source": "https://github.com/advisories",
   "packages": [
     "mcp",
@@ -146,10 +146,10 @@
   ],
   "previous_complete_url": null,
   "practice": {
-    "title": "让工具只看到它需要的数据",
-    "step": "选择一个只读工具，逐项核对它能访问的目录、数据表和操作权限。去掉任务用不到的写权限。",
-    "verify": "用测试账号完成原有只读任务，再确认可写操作需要单独授权。",
-    "source": "OWASP · AI Agent 安全",
-    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+    "title": "检查日志里留下了什么",
+    "step": "在测试会话里放一个虚构标记，走一次正常请求和一次报错。查看应用日志与链路追踪中记录的字段。",
+    "verify": "把敏感正文替换成事件类型、时间和关联编号。复测时应能定位错误，又看不到原始标记。",
+    "source": "OWASP · 日志",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
   }
 }

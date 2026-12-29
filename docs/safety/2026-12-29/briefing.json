@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T05:15:06+00:00",
+  "window_start": "2026-12-28T05:15:06+00:00",
+  "lookback_days": 30,
+  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2026-12-29/",
+  "source": "https://github.com/advisories",
+  "packages": [
+    "mcp",
+    "fastmcp",
+    "openai",
+    "openai-agents",
+    "anthropic",
+    "langchain",
+    "langchain-core",
+    "langgraph",
+    "langgraph-checkpoint",
+    "pydantic-ai-slim",
+    "crewai",
+    "llama-index-core",
+    "transformers",
+    "gradio",
+    "litellm",
+    "haystack-ai"
+  ],
+  "counts": {
+    "new": 0,
+    "updated": 0,
+    "older": 7
+  },
+  "advisories": [
+    {
+      "id": "GHSA-r75f-5x8p-qvmc",
+      "url": "https://github.com/advisories/GHSA-r75f-5x8p-qvmc",
+      "kind": "older",
+      "severity": "critical",
+      "published_at": "2026-04-24T16:17:07+00:00",
+      "updated_at": "2026-12-22T16:53:28+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wxxx-gvqv-xp7p",
+      "url": "https://github.com/advisories/GHSA-wxxx-gvqv-xp7p",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-05-11T16:17:23+00:00",
+      "updated_at": "2026-12-22T16:48:35+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p9cj-vqc4-6qf6",
+      "url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-12-06T21:30:27+00:00",
+      "updated_at": "2026-12-22T00:20:59+00:00",
+      "fixes": [
+        {
+          "package": "transformers",
+          "first_patched": [
+            "5.25.0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4cx6-qfwr-9vfq",
+      "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-11-23T00:30:27+00:00",
+      "updated_at": "2026-12-21T23:21:58+00:00",
+      "fixes": [
+        {
+          "package": "gradio",
+          "first_patched": [
+            "6.32.0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-237m-2qxv-ww7c",
+      "url": "https://github.com/advisories/GHSA-237m-2qxv-ww7c",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-09-25T18:31:27+00:00",
+      "updated_at": "2026-12-21T18:24:18+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.101.0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4g5m-c9r5-49xf",
+      "url": "https://github.com/advisories/GHSA-4g5m-c9r5-49xf",
+      "kind": "older",
+      "severity": "low",
+      "published_at": "2026-07-22T22:38:04+00:00",
+      "updated_at": "2026-12-06T11:02:30+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5jmr-gcrj-2c9q",
+      "url": "https://github.com/advisories/GHSA-5jmr-gcrj-2c9q",
+      "kind": "older",
+      "severity": "medium",
+      "published_at": "2026-07-22T22:37:15+00:00",
+      "updated_at": "2026-12-06T11:02:12+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.7"
+          ]
+        }
+      ]
+    }
+  ],
+  "previous_complete_url": null,
+  "practice": {
+    "title": "检查日志里留下了什么",
+    "step": "在测试会话里放一个虚构标记，走一次正常请求和一次报错。查看应用日志与链路追踪中记录的字段。",
+    "verify": "把敏感正文替换成事件类型、时间和关联编号。复测时应能定位错误，又看不到原始标记。",
+    "source": "OWASP · 日志",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  }
+}
