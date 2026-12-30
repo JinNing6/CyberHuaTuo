@@ -1,9 +1,9 @@
 {
   "report_date": "2026-12-30",
-  "generated_at": "2026-12-30T03:35:09.123676+00:00",
+  "generated_at": "2026-12-30T04:00:10.853947+00:00",
   "framework_count": 10,
-  "total_open_issues": 6439,
-  "total_new_issues_7d": 640,
+  "total_open_issues": 6440,
+  "total_new_issues_7d": 641,
   "total_closed_issues_7d": 326,
   "avg_health_score": 44.5,
   "healthiest_frameworks": [
@@ -27,8 +27,8 @@
   "global_anomalies": [
     "[langchain] 🔴 存在 5 个高影响 Bug Issues",
     "[langchain] 🐛 Bug 类 Issue 占比达 70%",
-    "[crewai] ⚠️ 本周新增 166 个 Issues，高于常规水平",
-    "[crewai] ⚠️ 关闭率偏低：本周新增 166，仅关闭 37",
+    "[crewai] ⚠️ 本周新增 167 个 Issues，高于常规水平",
+    "[crewai] ⚠️ 关闭率偏低：本周新增 167，仅关闭 37",
     "[crewai] 🔴 存在 5 个高影响 Bug Issues",
     "[llamaindex] 🔴 存在 5 个高影响 Bug Issues",
     "[openai-sdk] ⚠️ 关闭率偏低：本周新增 23，仅关闭 0",
@@ -165,7 +165,7 @@
         "🔴 存在 5 个高影响 Bug Issues",
         "🐛 Bug 类 Issue 占比达 70%"
       ],
-      "scanned_at": "2026-12-30T03:35:09.123735+00:00",
+      "scanned_at": "2026-12-30T04:00:10.854002+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 39,
@@ -182,10 +182,10 @@
       "owner": "crewAIInc",
       "repo": "crewAI",
       "repo_url": "https://github.com/crewAIInc/crewAI",
-      "open_issues_count": 717,
+      "open_issues_count": 718,
       "closed_issues_count": 0,
-      "new_issues_7d": 166,
-      "new_issues_30d": 663,
+      "new_issues_7d": 167,
+      "new_issues_30d": 664,
       "closed_issues_7d": 37,
       "closed_issues_30d": 399,
       "avg_close_time_hours": 0.0,
@@ -247,11 +247,11 @@
       "health_score": 52.3,
       "trend": "→ stable",
       "anomalies": [
-        "⚠️ 本周新增 166 个 Issues，高于常规水平",
-        "⚠️ 关闭率偏低：本周新增 166，仅关闭 37",
+        "⚠️ 本周新增 167 个 Issues，高于常规水平",
+        "⚠️ 关闭率偏低：本周新增 167，仅关闭 37",
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-30T03:35:35.003073+00:00",
+      "scanned_at": "2026-12-30T04:00:36.995869+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 50,
@@ -314,7 +314,7 @@
       "health_score": 67.0,
       "trend": "→ stable",
       "anomalies": [],
-      "scanned_at": "2026-12-30T03:36:00.547627+00:00",
+      "scanned_at": "2026-12-30T04:01:02.477727+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 0,
@@ -415,7 +415,7 @@
       "anomalies": [
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-30T03:36:25.080464+00:00",
+      "scanned_at": "2026-12-30T04:01:26.937064+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 9,
@@ -515,7 +515,7 @@
         "⚠️ 关闭率偏低：本周新增 23，仅关闭 0",
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-30T03:36:50.281183+00:00",
+      "scanned_at": "2026-12-30T04:01:52.064085+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 23,
@@ -631,7 +631,7 @@
       "anomalies": [
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-30T03:37:15.701558+00:00",
+      "scanned_at": "2026-12-30T04:02:17.398684+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 6,
@@ -666,7 +666,7 @@
       "health_score": 65.8,
       "trend": "→ stable",
       "anomalies": [],
-      "scanned_at": "2026-12-30T03:37:40.862919+00:00",
+      "scanned_at": "2026-12-30T04:02:42.582256+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 23,
@@ -795,7 +795,7 @@
         "🔴 存在 5 个高影响 Bug Issues",
         "🐛 Bug 类 Issue 占比达 45%"
       ],
-      "scanned_at": "2026-12-30T03:38:05.942141+00:00",
+      "scanned_at": "2026-12-30T04:03:08.323015+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 13,
@@ -898,7 +898,7 @@
           "created_at": "2026-12-14T13:07:43Z"
         }
       ],
-      "bug_count": 751,
+      "bug_count": 752,
       "top_issues": [
         {
           "number": 921,
@@ -943,7 +943,7 @@
         "⚠️ 本周新增 336 个 Issues，高于常规水平",
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-30T03:38:31.208603+00:00",
+      "scanned_at": "2026-12-30T04:03:33.627690+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 50,
@@ -1068,7 +1068,7 @@
       "anomalies": [
         "🔴 存在 5 个高影响 Bug Issues"
       ],
-      "scanned_at": "2026-12-30T03:38:57.014259+00:00",
+      "scanned_at": "2026-12-30T04:03:59.486074+00:00",
       "scan_error": "",
       "issue_sample": {
         "size": 25,

@@ -2,7 +2,7 @@
 # Agent Ecosystem Epidemic Report
 
 > **报告日期**: 2026-12-30
-> **生成时间**: 2026-12-30T03:35:09.123676+00:00
+> **生成时间**: 2026-12-30T04:00:10.853947+00:00
 > **监控框架**: 10 个主流 Agent 框架
 
 ---
@@ -12,8 +12,8 @@
 | 指标 Metric | 数值 Value |
 |:---|:---|
 | 📈 监控框架数 Frameworks | **10** |
-| 🔓 总开放 Issues Total Open | **6,439** |
-| 📥 本周新增 New (7d) | **640** |
+| 🔓 总开放 Issues Total Open | **6,440** |
+| 📥 本周新增 New (7d) | **641** |
 | ✅ 本周关闭 Closed (7d) | **326** |
 | 💚 平均健康分 Avg Score | **44.5/100** |
 
@@ -36,8 +36,8 @@
 
 - [langchain] 🔴 存在 5 个高影响 Bug Issues
 - [langchain] 🐛 Bug 类 Issue 占比达 70%
-- [crewai] ⚠️ 本周新增 166 个 Issues，高于常规水平
-- [crewai] ⚠️ 关闭率偏低：本周新增 166，仅关闭 37
+- [crewai] ⚠️ 本周新增 167 个 Issues，高于常规水平
+- [crewai] ⚠️ 关闭率偏低：本周新增 167，仅关闭 37
 - [crewai] 🔴 存在 5 个高影响 Bug Issues
 - [llamaindex] 🔴 存在 5 个高影响 Bug Issues
 - [openai-sdk] ⚠️ 关闭率偏低：本周新增 23，仅关闭 0
@@ -100,7 +100,7 @@
 | 本月新增 New (30d) | 2665 |
 | 本周关闭 Closed (7d) | 251 |
 | 本月关闭 Closed (30d) | 1662 |
-| Bug 类 Issues | 751 |
+| Bug 类 Issues | 752 |
 
 **异常告警 Anomalies**:
 - ⚠️ 本周新增 336 个 Issues，高于常规水平
@@ -123,16 +123,16 @@
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 717 |
-| 本周新增 New (7d) | 166 |
-| 本月新增 New (30d) | 663 |
+| 开放 Issues Open | 718 |
+| 本周新增 New (7d) | 167 |
+| 本月新增 New (30d) | 664 |
 | 本周关闭 Closed (7d) | 37 |
 | 本月关闭 Closed (30d) | 399 |
 | Bug 类 Issues | 86 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 166 个 Issues，高于常规水平
-- ⚠️ 关闭率偏低：本周新增 166，仅关闭 37
+- ⚠️ 本周新增 167 个 Issues，高于常规水平
+- ⚠️ 关闭率偏低：本周新增 167，仅关闭 37
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🚨 高危 Issues / Critical Issues**:
