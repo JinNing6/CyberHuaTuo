@@ -50,6 +50,41 @@ h3{font:600 18px/1.45 var(--mono);margin:0;overflow-wrap:anywhere}
 .past time{font:14px var(--mono);color:var(--sub);white-space:nowrap}
 #age{padding:10px 0;color:var(--rust);margin:0}
 #history .ref{display:inline-block;padding-top:10px}
+.weekly,.tables{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(26px,5vw,76px);align-items:start}
+.ratio{font-size:16px;border-block:1px solid var(--rule);padding:10px 0}
+.ratio b,.plot b{font:700 24px var(--mono);color:var(--jade)}
+.plot figcaption{display:flex;justify-content:center;gap:32px;font-size:15px}
+.plot .opened{color:var(--jade)}
+.plot .closed,.closed b,.release b{color:var(--rust)}
+.plot figcaption span:before{content:"";display:inline-block;width:24px;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.plot figcaption .closed:before{border-top-style:dashed}
+.plot svg{display:block;width:100%;margin:10px 0}
+.plot line{stroke:currentColor;stroke-width:3}
+.plot .closed line{stroke-dasharray:8 5}
+.plot circle{fill:currentColor}
+.plot .rule{stroke:var(--rule);stroke-width:1}
+.plot text{font:16px var(--mono);fill:var(--sub)}
+.plot .caption{text-align:center}
+.archive{margin-top:16px;border-top:1px solid var(--rule)}
+.archive summary,#scope summary{cursor:pointer;color:var(--jade);font-weight:650}
+.archive summary{padding:16px 0}
+.tables table{font-size:15px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:100%}
+.tables caption{text-align:left;font-weight:650;padding-bottom:8px}
+.tables th,.tables td{border-bottom:1px solid var(--rule);padding:7px 5px}
+.tables thead th{background:var(--pale)}
+.tables th:first-child{text-align:left}
+.tables tbody th{font-weight:400}
+.signals{margin-top:22px}
+.signals h2{margin-bottom:12px}
+.signal,.release{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.signal h3{font:700 20px/1.5 var(--serif)}
+.signal p,.release p{margin:0}
+.signal .caption a{display:inline-block;margin-left:12px}
+.signal .caption,.release .caption{margin-top:5px}
+.signal:last-child{padding-bottom:0}
+.release{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.release h3{padding-bottom:6px}
+.method{margin:10px 0 0}
 @media(max-width:900px){
   .front,.pulse,.lower{gap:24px}
   .front{padding-top:30px}
@@ -79,6 +114,19 @@ h3{font:600 18px/1.45 var(--mono);margin:0;overflow-wrap:anywhere}
   .fixed,.when{grid-column:1/-1}
   .when{display:flex;flex-wrap:wrap;gap:0 13px;font-size:14px}
   .pulse{gap:12px}
+  .weekly,.tables,.signal,.release{grid-template-columns:100%;gap:18px}
+  .signal,.release{gap:7px}
+  .signal h3{display:inline-block;margin-right:12px}
+  .tables table{font-size:14px}
+  .tables th,.tables td{padding:7px 3px}
+  .plot figcaption{gap:20px}
+  .plot b{font-size:20px}
+  .plot text{font-size:18px}
+  .plot .caption{font-size:13px}
+  .signals{margin-top:12px}
+  .archive summary{padding:13px 0}
+  .release h3{font-size:16px}
+  .check,.buttons,.tables,.signal,.release,.archive{overflow-wrap:anywhere}
   .strap,.date{font-size:13px}
   .strap{gap:6px;flex-wrap:wrap}
   .date time{font-size:17px}

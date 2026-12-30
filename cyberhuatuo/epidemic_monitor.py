@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 from .config import config
 from .issue_miner import TARGET_REPOS, GitHubClient, TargetRepo
+from .issue_signals import SAMPLE_LIMIT, title_sample
 
 # ===== 数据结构 =====
 
@@ -63,6 +64,7 @@ class FrameworkHealthData:
     # 元数据
     scanned_at: str = ""
     scan_error: str = ""
+    issue_sample: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -147,6 +149,7 @@ class EpidemicMonitor:
                 target.owner, target.repo,
                 extra_qualifiers=[f"created:>{date_7d}"],
                 state="",
+                sample=data.issue_sample,
             )
             data.new_issues_7d = new_7d
 
@@ -244,7 +247,7 @@ class EpidemicMonitor:
             data.anomalies = self._detect_anomalies(data)
 
         except Exception as e:
-            data.scan_error = str(e)
+            data.scan_error = type(e).__name__
             print(f"  ⚠️ 扫描 {target.owner}/{target.repo} 出错: {e}")
 
         return data
@@ -255,12 +258,9 @@ class EpidemicMonitor:
         repo: str,
         extra_qualifiers: list[str] | None = None,
         state: str = "open",
+        sample: dict | None = None,
     ) -> int:
-        """通过 Search API 获取匹配数量（仅返回 total_count）"""
-
-        import httpx
-
-        await self.github._wait_if_limited(is_search=True)
+        """Reuse the weekly search page for title counts. Incomplete searches have no count."""
 
         q_parts = [f"repo:{owner}/{repo}", "is:issue"]
         if state:
@@ -268,42 +268,18 @@ class EpidemicMonitor:
         if extra_qualifiers:
             q_parts.extend(extra_qualifiers)
 
-        q = " ".join(q_parts)
-        params = {"q": q, "per_page": 1}
-        url = f"{self.github.BASE_URL}/search/issues"
-
-        try:
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                response = await client.get(
-                    url,
-                    params=params,
-                    headers=self.github._headers(),
-                )
-                self.github._update_rate_limits(response, is_search=True)
-
-                if response.status_code == 200:
-                    data = response.json()
-                    return data.get("total_count", 0)
-                elif response.status_code == 403:
-                    retry_after = response.headers.get("retry-after")
-                    if retry_after:
-                        wait = int(retry_after)
-                        print(f"  ⏳ Search API 403，等待 {wait}s ...")
-                        await asyncio.sleep(wait)
-                        return await self._search_count(owner, repo, extra_qualifiers, state)
-                    return 0
-                elif response.status_code == 429:
-                    retry_after = int(response.headers.get("retry-after", 60))
-                    print(f"  ⏳ Search API 429，等待 {retry_after}s ...")
-                    await asyncio.sleep(retry_after)
-                    return await self._search_count(owner, repo, extra_qualifiers, state)
-                else:
-                    print(f"  ⚠️ Search API 错误: HTTP {response.status_code}")
-                    return 0
-
-        except Exception as e:
-            print(f"  ⚠️ Search API 请求失败: {e}")
-            return 0
+        params = {"q": " ".join(q_parts), "per_page": 1}
+        if sample is not None:
+            params.update(per_page=SAMPLE_LIMIT, sort="created", order="desc")
+        data = await self.github._request("GET", "/search/issues", params=params, is_search=True)
+        if not isinstance(data, dict) or data.get("incomplete_results") is not False:
+            raise ValueError("Incomplete GitHub issue search")
+        count = data.get("total_count")
+        if type(count) is not int or count < 0:
+            raise ValueError("Missing GitHub issue count")
+        if sample is not None and isinstance(data.get("items"), list):
+            sample.update(title_sample(data["items"]))
+        return count
 
     def calculate_health_score(self, data: FrameworkHealthData) -> float:
         """
@@ -670,6 +646,7 @@ def report_to_json(report: EpidemicReport) -> dict:
             "anomalies": fw.anomalies,
             "scanned_at": fw.scanned_at,
             "scan_error": fw.scan_error,
+            "issue_sample": fw.issue_sample,
         }
 
     return {
