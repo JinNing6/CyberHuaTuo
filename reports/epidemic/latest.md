@@ -1,8 +1,8 @@
 # 🦠 Agent 生态疫情通报
 # Agent Ecosystem Epidemic Report
 
-> **报告日期**: 2026-12-29
-> **生成时间**: 2026-12-29T05:11:01.023814+00:00
+> **报告日期**: 2026-12-30
+> **生成时间**: 2026-12-30T03:35:09.123676+00:00
 > **监控框架**: 10 个主流 Agent 框架
 
 ---
@@ -12,15 +12,15 @@
 | 指标 Metric | 数值 Value |
 |:---|:---|
 | 📈 监控框架数 Frameworks | **10** |
-| 🔓 总开放 Issues Total Open | **6,353** |
-| 📥 本周新增 New (7d) | **722** |
-| ✅ 本周关闭 Closed (7d) | **430** |
-| 💚 平均健康分 Avg Score | **44.2/100** |
+| 🔓 总开放 Issues Total Open | **6,439** |
+| 📥 本周新增 New (7d) | **640** |
+| ✅ 本周关闭 Closed (7d) | **326** |
+| 💚 平均健康分 Avg Score | **44.5/100** |
 
 ### 🏆 健康度排行 / Health Ranking
 
-🥇 **haystack**
-🥈 **autogen**
+🥇 **autogen**
+🥈 **haystack**
 🥉 **pydantic-ai**
 
 ### ⚠️ 需要关注 / Needs Attention
@@ -36,41 +36,23 @@
 
 - [langchain] 🔴 存在 5 个高影响 Bug Issues
 - [langchain] 🐛 Bug 类 Issue 占比达 70%
-- [crewai] ⚠️ 本周新增 170 个 Issues，高于常规水平
-- [crewai] ⚠️ 关闭率偏低：本周新增 170，仅关闭 38
+- [crewai] ⚠️ 本周新增 166 个 Issues，高于常规水平
+- [crewai] ⚠️ 关闭率偏低：本周新增 166，仅关闭 37
 - [crewai] 🔴 存在 5 个高影响 Bug Issues
-- [llamaindex] ⚠️ 关闭率偏低：本周新增 12，仅关闭 0
 - [llamaindex] 🔴 存在 5 个高影响 Bug Issues
-- [openai-sdk] ⚠️ 关闭率偏低：本周新增 16，仅关闭 0
+- [openai-sdk] ⚠️ 关闭率偏低：本周新增 23，仅关闭 0
 - [openai-sdk] 🔴 存在 5 个高影响 Bug Issues
 - [dspy] 🔴 存在 5 个高影响 Bug Issues
-- [mcp] ⚠️ 关闭率偏低：本周新增 12，仅关闭 1
+- [mcp] ⚠️ 关闭率偏低：本周新增 13，仅关闭 0
 - [mcp] 🔴 存在 5 个高影响 Bug Issues
-- [mcp] 🐛 Bug 类 Issue 占比达 46%
-- [pydantic-ai] ⚠️ 本周新增 425 个 Issues，高于常规水平
+- [mcp] 🐛 Bug 类 Issue 占比达 45%
+- [pydantic-ai] ⚠️ 本周新增 336 个 Issues，高于常规水平
 - [pydantic-ai] 🔴 存在 5 个高影响 Bug Issues
 - [langgraph] 🔴 存在 5 个高影响 Bug Issues
 
 ---
 
 ## 📋 各框架详情 / Framework Details
-
-### 🟡 deepset-ai/haystack
-**框架**: `haystack` | **健康分数 Health Score**: **67.8/100** | **趋势 Trend**: → stable
-
-| 指标 | 数值 |
-|:---|:---|
-| 开放 Issues Open | 135 |
-| 本周新增 New (7d) | 23 |
-| 本月新增 New (30d) | 122 |
-| 本周关闭 Closed (7d) | 15 |
-| 本月关闭 Closed (30d) | 104 |
-| Bug 类 Issues | 0 |
-
-**🔥 热门 Issues / Hot Issues**:
-- [OpenAI's Batch API Support](https://github.com/deepset-ai/haystack/issues/8482) (👍 3 / 💬 0)
-
----
 
 ### 🟡 microsoft/autogen
 **框架**: `autogen` | **健康分数 Health Score**: **67.0/100** | **趋势 Trend**: → stable
@@ -91,20 +73,37 @@
 
 ---
 
-### 🟠 pydantic/pydantic-ai
-**框架**: `pydantic-ai` | **健康分数 Health Score**: **55.5/100** | **趋势 Trend**: ↑ improving
+### 🟡 deepset-ai/haystack
+**框架**: `haystack` | **健康分数 Health Score**: **65.8/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 2,624 |
-| 本周新增 New (7d) | 425 |
-| 本月新增 New (30d) | 2725 |
-| 本周关闭 Closed (7d) | 347 |
-| 本月关闭 Closed (30d) | 1674 |
-| Bug 类 Issues | 722 |
+| 开放 Issues Open | 140 |
+| 本周新增 New (7d) | 23 |
+| 本月新增 New (30d) | 125 |
+| 本周关闭 Closed (7d) | 12 |
+| 本月关闭 Closed (30d) | 91 |
+| Bug 类 Issues | 0 |
+
+**🔥 热门 Issues / Hot Issues**:
+- [OpenAI's Batch API Support](https://github.com/deepset-ai/haystack/issues/8482) (👍 3 / 💬 0)
+
+---
+
+### 🟠 pydantic/pydantic-ai
+**框架**: `pydantic-ai` | **健康分数 Health Score**: **54.1/100** | **趋势 Trend**: ↑ improving
+
+| 指标 | 数值 |
+|:---|:---|
+| 开放 Issues Open | 2,661 |
+| 本周新增 New (7d) | 336 |
+| 本月新增 New (30d) | 2665 |
+| 本周关闭 Closed (7d) | 251 |
+| 本月关闭 Closed (30d) | 1662 |
+| Bug 类 Issues | 751 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 425 个 Issues，高于常规水平
+- ⚠️ 本周新增 336 个 Issues，高于常规水平
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🔥 热门 Issues / Hot Issues**:
@@ -120,94 +119,40 @@
 ---
 
 ### 🟠 crewAIInc/crewAI
-**框架**: `crewai` | **健康分数 Health Score**: **52.5/100** | **趋势 Trend**: → stable
+**框架**: `crewai` | **健康分数 Health Score**: **52.3/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 700 |
-| 本周新增 New (7d) | 170 |
-| 本月新增 New (30d) | 669 |
-| 本周关闭 Closed (7d) | 38 |
-| 本月关闭 Closed (30d) | 425 |
-| Bug 类 Issues | 82 |
+| 开放 Issues Open | 717 |
+| 本周新增 New (7d) | 166 |
+| 本月新增 New (30d) | 663 |
+| 本周关闭 Closed (7d) | 37 |
+| 本月关闭 Closed (30d) | 399 |
+| Bug 类 Issues | 86 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 170 个 Issues，高于常规水平
-- ⚠️ 关闭率偏低：本周新增 170，仅关闭 38
+- ⚠️ 本周新增 166 个 Issues，高于常规水平
+- ⚠️ 关闭率偏低：本周新增 166，仅关闭 37
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🚨 高危 Issues / Critical Issues**:
+- [[BUG] Flow reports success (FlowFinishedEvent) when an or_() handler fails while](https://github.com/crewAIInc/crewAI/issues/11675) (👍 0)
+- [[BUG] Tool publish rejects synced branches with “ahead” or “behind” in the name](https://github.com/crewAIInc/crewAI/issues/9877) (👍 0)
 - [[BUG] MCPServerAdapter auto-install runs an invalid `uv add` requirement](https://github.com/crewAIInc/crewAI/issues/11148) (👍 0)
-- [[BUG] RecallFlow deep recall widens leaf scopes to "/" and does not validate LLM](https://github.com/crewAIInc/crewAI/issues/10669) (👍 0)
-- [[BUG] RecallFlow silently drops all memory matches when time_filter has a timezo](https://github.com/crewAIInc/crewAI/issues/11249) (👍 0)
 
 ---
 
-### 🟠 langchain-ai/langgraph
-**框架**: `langgraph` | **健康分数 Health Score**: **43.2/100** | **趋势 Trend**: → stable
+### 🟠 langchain-ai/langchain
+**框架**: `langchain` | **健康分数 Health Score**: **40.4/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 432 |
-| 本周新增 New (7d) | 22 |
-| 本月新增 New (30d) | 133 |
-| 本周关闭 Closed (7d) | 17 |
+| 开放 Issues Open | 739 |
+| 本周新增 New (7d) | 39 |
+| 本月新增 New (30d) | 175 |
+| 本周关闭 Closed (7d) | 14 |
 | 本月关闭 Closed (30d) | 80 |
-| Bug 类 Issues | 159 |
-
-**异常告警 Anomalies**:
-- 🔴 存在 5 个高影响 Bug Issues
-
-**🔥 热门 Issues / Hot Issues**:
-- [langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and param](https://github.com/langchain-ai/langgraph/issues/3716) (👍 12 / 💬 53)
-- [Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint](https://github.com/langchain-ai/langgraph/issues/5672) (👍 9 / 💬 53)
-- [Add support for Python 3.14](https://github.com/langchain-ai/langgraph/issues/5253) (👍 8 / 💬 27)
-
-**🚨 高危 Issues / Critical Issues**:
-- [langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and param](https://github.com/langchain-ai/langgraph/issues/3716) (👍 12)
-- [Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint](https://github.com/langchain-ai/langgraph/issues/5672) (👍 9)
-- [【Command】：Can't use update and List[Send] at the same time if graph==Command.PAR](https://github.com/langchain-ai/langgraph/issues/5062) (👍 2)
-
----
-
-### 🔴 stanfordnlp/dspy
-**框架**: `dspy` | **健康分数 Health Score**: **35.3/100** | **趋势 Trend**: → stable
-
-| 指标 | 数值 |
-|:---|:---|
-| 开放 Issues Open | 389 |
-| 本周新增 New (7d) | 6 |
-| 本月新增 New (30d) | 35 |
-| 本周关闭 Closed (7d) | 0 |
-| 本月关闭 Closed (30d) | 4 |
-| Bug 类 Issues | 91 |
-
-**异常告警 Anomalies**:
-- 🔴 存在 5 个高影响 Bug Issues
-
-**🔥 热门 Issues / Hot Issues**:
-- [How do I optimise for F1 score?](https://github.com/stanfordnlp/dspy/issues/556) (👍 11 / 💬 6)
-- [Better async support](https://github.com/stanfordnlp/dspy/issues/1975) (👍 13 / 💬 3)
-- [[Notice] LiteLLM Supply Chain Attack](https://github.com/stanfordnlp/dspy/issues/9500) (👍 9 / 💬 1)
-
-**🚨 高危 Issues / Critical Issues**:
-- [[Bug] TypeError: SFTConfig.__init__() got an unexpected keyword argument 'max_se](https://github.com/stanfordnlp/dspy/issues/8762) (👍 5)
-- [[Bug] Bus error on import when cache on network drive (occurs rarely on some mac](https://github.com/stanfordnlp/dspy/issues/8799) (👍 2)
-- [[Bug] dspy.utils.exceptions.AdapterParseError: Adapter ChatAdapter failed to par](https://github.com/stanfordnlp/dspy/issues/8276) (👍 1)
-
----
-
-### 🔴 langchain-ai/langchain
-**框架**: `langchain` | **健康分数 Health Score**: **35.0/100** | **趋势 Trend**: → stable
-
-| 指标 | 数值 |
-|:---|:---|
-| 开放 Issues Open | 731 |
-| 本周新增 New (7d) | 36 |
-| 本月新增 New (30d) | 170 |
-| 本周关闭 Closed (7d) | 12 |
-| 本月关闭 Closed (30d) | 79 |
-| Bug 类 Issues | 509 |
+| Bug 类 Issues | 516 |
 
 **异常告警 Anomalies**:
 - 🔴 存在 5 个高影响 Bug Issues
@@ -225,20 +170,47 @@
 
 ---
 
-### 🔴 openai/openai-python
-**框架**: `openai-sdk` | **健康分数 Health Score**: **31.5/100** | **趋势 Trend**: ↓ declining
+### 🔴 langchain-ai/langgraph
+**框架**: `langgraph` | **健康分数 Health Score**: **38.8/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 63 |
-| 本周新增 New (7d) | 16 |
-| 本月新增 New (30d) | 35 |
+| 开放 Issues Open | 438 |
+| 本周新增 New (7d) | 25 |
+| 本月新增 New (30d) | 135 |
+| 本周关闭 Closed (7d) | 12 |
+| 本月关闭 Closed (30d) | 79 |
+| Bug 类 Issues | 161 |
+
+**异常告警 Anomalies**:
+- 🔴 存在 5 个高影响 Bug Issues
+
+**🔥 热门 Issues / Hot Issues**:
+- [langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and param](https://github.com/langchain-ai/langgraph/issues/3716) (👍 12 / 💬 53)
+- [Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint](https://github.com/langchain-ai/langgraph/issues/5672) (👍 9 / 💬 53)
+- [Add support for Python 3.14](https://github.com/langchain-ai/langgraph/issues/5253) (👍 8 / 💬 27)
+
+**🚨 高危 Issues / Critical Issues**:
+- [langgraph-checkpoint-postgres (psycopg.OperationalError: sending query and param](https://github.com/langchain-ai/langgraph/issues/3716) (👍 12)
+- [Run Cancellation Causes Loss of Streamed State Not Yet Persisted as a Checkpoint](https://github.com/langchain-ai/langgraph/issues/5672) (👍 9)
+- [【Command】：Can't use update and List[Send] at the same time if graph==Command.PAR](https://github.com/langchain-ai/langgraph/issues/5062) (👍 2)
+
+---
+
+### 🔴 openai/openai-python
+**框架**: `openai-sdk` | **健康分数 Health Score**: **37.9/100** | **趋势 Trend**: ↓ declining
+
+| 指标 | 数值 |
+|:---|:---|
+| 开放 Issues Open | 70 |
+| 本周新增 New (7d) | 23 |
+| 本月新增 New (30d) | 40 |
 | 本周关闭 Closed (7d) | 0 |
-| 本月关闭 Closed (30d) | 31 |
+| 本月关闭 Closed (30d) | 3 |
 | Bug 类 Issues | 17 |
 
 **异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 16，仅关闭 0
+- ⚠️ 关闭率偏低：本周新增 23，仅关闭 0
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🔥 热门 Issues / Hot Issues**:
@@ -252,20 +224,46 @@
 
 ---
 
+### 🔴 stanfordnlp/dspy
+**框架**: `dspy` | **健康分数 Health Score**: **35.2/100** | **趋势 Trend**: ↑ improving
+
+| 指标 | 数值 |
+|:---|:---|
+| 开放 Issues Open | 391 |
+| 本周新增 New (7d) | 6 |
+| 本月新增 New (30d) | 37 |
+| 本周关闭 Closed (7d) | 0 |
+| 本月关闭 Closed (30d) | 4 |
+| Bug 类 Issues | 92 |
+
+**异常告警 Anomalies**:
+- 🔴 存在 5 个高影响 Bug Issues
+
+**🔥 热门 Issues / Hot Issues**:
+- [How do I optimise for F1 score?](https://github.com/stanfordnlp/dspy/issues/556) (👍 11 / 💬 6)
+- [Better async support](https://github.com/stanfordnlp/dspy/issues/1975) (👍 13 / 💬 3)
+- [[Notice] LiteLLM Supply Chain Attack](https://github.com/stanfordnlp/dspy/issues/9500) (👍 9 / 💬 1)
+
+**🚨 高危 Issues / Critical Issues**:
+- [[Bug] TypeError: SFTConfig.__init__() got an unexpected keyword argument 'max_se](https://github.com/stanfordnlp/dspy/issues/8762) (👍 5)
+- [[Bug] Bus error on import when cache on network drive (occurs rarely on some mac](https://github.com/stanfordnlp/dspy/issues/8799) (👍 2)
+- [[Bug] dspy.utils.exceptions.AdapterParseError: Adapter ChatAdapter failed to par](https://github.com/stanfordnlp/dspy/issues/8276) (👍 1)
+
+---
+
 ### 🔴 run-llama/llama_index
 **框架**: `llamaindex` | **健康分数 Health Score**: **28.8/100** | **趋势 Trend**: ↑ improving
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 554 |
-| 本周新增 New (7d) | 12 |
-| 本月新增 New (30d) | 102 |
+| 开放 Issues Open | 556 |
+| 本周新增 New (7d) | 9 |
+| 本月新增 New (30d) | 101 |
 | 本周关闭 Closed (7d) | 0 |
 | 本月关闭 Closed (30d) | 2 |
 | Bug 类 Issues | 180 |
 
 **异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 12，仅关闭 0
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🔥 热门 Issues / Hot Issues**:
@@ -280,21 +278,21 @@
 ---
 
 ### 🔴 modelcontextprotocol/python-sdk
-**框架**: `mcp` | **健康分数 Health Score**: **25.5/100** | **趋势 Trend**: ↑ improving
+**框架**: `mcp` | **健康分数 Health Score**: **24.5/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 158 |
-| 本周新增 New (7d) | 12 |
-| 本月新增 New (30d) | 80 |
-| 本周关闭 Closed (7d) | 1 |
-| 本月关闭 Closed (30d) | 251 |
+| 开放 Issues Open | 160 |
+| 本周新增 New (7d) | 13 |
+| 本月新增 New (30d) | 78 |
+| 本周关闭 Closed (7d) | 0 |
+| 本月关闭 Closed (30d) | 250 |
 | Bug 类 Issues | 72 |
 
 **异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 12，仅关闭 1
+- ⚠️ 关闭率偏低：本周新增 13，仅关闭 0
 - 🔴 存在 5 个高影响 Bug Issues
-- 🐛 Bug 类 Issue 占比达 46%
+- 🐛 Bug 类 Issue 占比达 45%
 
 **🔥 热门 Issues / Hot Issues**:
 - [Option to not rewrite the logging configuration](https://github.com/modelcontextprotocol/python-sdk/issues/420) (👍 23 / 💬 12)
