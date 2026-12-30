@@ -35,12 +35,12 @@
   <link rel="alternate" type="application/atom+xml" href="{{ base }}feed.xml" title="赛博华佗 · AI 安全晨报">
   <link rel="alternate" type="application/json" href="{{ url ~ 'briefing.json' if fixed else base ~ 'latest.json' }}" title="AI Safety Daily JSON">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="{{ day }} · AI 安全晨报 | {{ info.headline }}">
+  <meta property="og:title" content="{{ day }} · AI 安全晨报 | {{ story.title }}">
   <meta property="og:description" content="{{ summary }}">
   <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
   <meta property="og:url" content="{{ url if fixed else base }}">
   <link rel="stylesheet" href="{{ root }}../clinic/mcp-shutdown/clinic.css?v=3">
-  <link rel="stylesheet" href="{{ root }}paper.css">
+  <link rel="stylesheet" href="{{ root }}paper.css?v=2">
   <script defer src="{{ root }}share.js"></script>
 </head>
 <body>
@@ -70,13 +70,19 @@
   <p id="age" role="status" hidden></p>
   <section class="front" aria-labelledby="headline">
     <div class="lead">
-      <p class="section-title"><span>01</span> 公告速览</p>
-      <h2 id="headline">{{ info.headline }}</h2>
-      <p>{{ info.details }}</p>
+      <p class="section-title"><span>01</span> {{ story.label }}</p>
+      <h2 id="headline">{{ story.title }}</h2>
+      <p>{{ story.body }}</p>
+      {% if story.target != "updates" %}
+      <p class="source"><a href="#updates">已审核公告</a> · {{ info.headline }}。</p>
+      {% else %}
       <p class="source">来源 · <a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip">GitHub 已审核公告 ↗</a>　<a href="#scope">查看范围</a></p>
+      {% endif %}
       <div class="buttons">
         <button id="copy" class="primary" type="button" hidden>复制本期摘要</button>
-        <a href="#updates">{% if info.available and info.recent %}看本期公告{% elif info.available %}查近期公告{% else %}看数据说明{% endif %} ↓</a>
+        {% if week %}<a href="#ecosystem">七日趋势 ↓</a>{% endif %}
+        {% if releases %}<a href="#versions">版本明细 ↓</a>{% endif %}
+        {% if story.target == "updates" %}<a href="#updates">查公告 ↓</a>{% endif %}
       </div>
     </div>
     <aside class="check" aria-labelledby="tip">
@@ -88,8 +94,12 @@
       <p class="caption">做完了？<a id="followup" href="{{ feedback }}" rel="noreferrer">反馈复测结果 ↗</a>（GitHub 公开表单）</p>
     </aside>
   </section>
+  {% set sections = namespace(n=3) %}
+  {% include "ecosystem.html" %}
   <section class="block" id="updates">
-    <p class="section-title"><span>03</span> 软件包与修复版本</p>
+    <p class="section-title"><span>0{{ sections.n }}</span> 已审核公告与修复版本</p>
+    <h2>{{ info.headline }}</h2>
+    <p>{{ info.details }}</p>
     {% if info.available %}
     <p class="caption">按公告最近更新时间排序。不同版本分支的首个修复版分开列出。升级前请打开原文核对影响范围，并在测试环境验证兼容性。</p>
     {% for label in ["新发", "修订"] %}
@@ -100,8 +110,10 @@
     {% endif %}
     {% endfor %}
     {% if info.older %}
-    <h2 class="list-heading">近 {{ days }} 天回看 · {{ info.older | length }} 条</h2>
+    <details class="archive">
+    <summary>近 {{ days }} 天回看 · {{ info.older | length }} 条</summary>
     {{ table(info.older) }}
+    </details>
     {% elif not info.recent %}
     <p>本期没有可列出的公开公告。</p>
     {% endif %}
@@ -116,18 +128,6 @@
       <p class="packages">{% for package in packages %}<code>{{ package }}</code>{% endfor %}</p>
     </details>
   </section>
-  {% if activity %}
-  <section class="block pulse">
-    <div>
-      <p class="section-title"><span>04</span> 框架动态</p>
-      <h2>{{ activity.count }} 个项目的 GitHub 反馈</h2>
-    </div>
-    <div>
-      <p>截至 {{ activity.day }}，近 7 天新增 <b>{{ "{:,}".format(activity.opened) }}</b> 条 Issue，关闭 <b>{{ "{:,}".format(activity.closed) }}</b> 条。</p>
-      <p class="caption">统计包含使用求助、功能建议和缺陷报告，仅反映社区活动。<a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/{{ activity.day }}.json">当期数据 ↗</a></p>
-    </div>
-  </section>
-  {% endif %}
   <section class="block lower">
     <div id="subscribe">
       <h2>订阅晨报</h2>
@@ -148,10 +148,11 @@
     </div>
   </section>
   <template id="text">赛博华佗 · AI 安全晨报 {{ day }}
-{{ info.headline }}。{{ info.details }}
+{{ story.summary }}
 每日自查 · {{ tip.title }}
 {{ tip.step }}
 {{ tip.verify }}
+核对时间 · {{ time.strftime('%Y-%m-%d %H:%M') }} UTC
 {{ url }}</template>
 </main>
 <footer class="wrap"><a href="{{ root }}../clinic/tool-results/">核对工具结果 →</a><div><a href="{{ root }}../">全部义诊</a><a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a></div></footer>

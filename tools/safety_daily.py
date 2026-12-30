@@ -15,6 +15,12 @@ from urllib.parse import urlencode
 import httpx
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+if __package__:
+    from . import framework_digest, release_digest
+else:
+    import framework_digest
+    import release_digest
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BASE = "https://jinning6.github.io/CyberHuaTuo/safety/"
@@ -303,18 +309,71 @@ def feedback_url(day: str) -> str:
     return "https://github.com/JinNing6/CyberHuaTuo/issues/new?" + query
 
 
-def render(folder: Path, now: datetime, info: dict, report: dict) -> None:
+def lead_story(info: dict, week: dict | None, releases: dict | None, tip: dict) -> dict:
+    """Prefer changed advisories, then verifiable releases, then matched support snapshots."""
+    headline = info["headline"]
+    fact = f"{headline}。{info['details']}"
+    story = {"title": headline, "label": "公告速览", "body": info["details"], "target": "updates"}
+    summary = [fact]
+    if releases and releases["new_24h"]:
+        count = releases["new_24h"]
+        versions = releases["versions"][:count]
+        first = next((v for v in versions if v["requirement_changed"]), versions[0])
+        package = first["package"]
+        title = f"{package} {first['version']} 发布"
+        body = f"过去 24 小时，已核对的 {len(releases['checked'])} 个包共发布 {count} 个稳定版。"
+        if count == 2 and len(versions) == 2 and versions[0]["package"] == versions[1]["package"] and not first["requirement_changed"]:
+            title = f"{package} 发布两个稳定版"
+            a, b = versions
+            body = f"过去 24 小时，{package} 发布了 {a['version']} 和 {b['version']}。"
+            if a["requires_python"] and b["requires_python"] and a["requires_python"] != b["requires_python"]:
+                body += f"两版对 Python 的要求分别为 {a['requires_python']} 和 {b['requires_python']}，请按项目锁定的分支核对。"
+        elif first["requirement_changed"]:
+            body += f"这个版本声明的 Python 要求从 {first['previous_requires_python']} 改为 {first['requires_python']}。"
+        elif first["requires_python"]:
+            body += f"该版本声明的 Python 要求为 {first['requires_python']}。"
+        if info["available"] and not info["recent"]:
+            story.update(title=title, label="版本速递", body=body, target="versions")
+        summary.append(f"{title}。{body}")
+    if week:
+        summary.append(framework_digest.analysis(week))
+        if info["available"] and not info["recent"] and story["target"] == "updates":
+            first, last = week["snapshots"][0], week["snapshots"][-1]
+            if first["opened"] is None:
+                title = f"{len(week['projects'])} 个项目近 7 天新增 {last['opened']:,} 条 Issue"
+            else:
+                title = "近 7 天 Issue 新增量较上周" + framework_digest.change(last["opened"] - first["opened"])
+            story.update(title=title, label="框架观察", body=summary[-1], target="ecosystem")
+        sample = week["sample"]
+        if sample and sample["topics"]:
+            topic = sample["topics"][0]
+            summary.append(f"抽样的 {sample['size']} 条标题中，{topic['count']} 条提到{topic['label']}。")
+    if story["target"] != "updates":
+        summary[0] = f"过去 24 小时，{info['checked']} 个包的已审核公告均未见新增或修订。"
+        summary.insert(0, summary.pop(1))
+    story["summary"] = " ".join(summary)
+    story["feed_title"] = tip["title"] if info["available"] and not info["recent"] and story["target"] == "updates" else story["title"]
+    return story
+
+
+def render(folder: Path, now: datetime, info: dict, report: dict, releases: dict | None = None) -> None:
     day = now.date().isoformat()
     tip = today_tip(now)
     url = BASE + day + "/"
     history = prior_issues(folder, day)
     previous = last_complete(folder, history) if not info["available"] else None
     payload = briefing(now, info, tip, previous)
+    week = framework_digest.weekly(report, now)
+    if week:
+        payload["ecosystem"] = week
+    if releases:
+        payload["releases"] = releases
+    story = lead_story(info, week, releases, tip)
     issue = {
         "stamp": now.isoformat(timespec="seconds"),
         "day": day,
-        "title": info["headline"] if info["recent"] else tip["title"],
-        "summary": f"{info['headline']}。{info['details']} 每日自查 · {tip['title']} {tip['step']}",
+        "title": story["feed_title"],
+        "summary": f"{story['summary']} 每日自查 · {tip['title']} {tip['step']}",
     }
     folder.mkdir(exist_ok=True, parents=True)
     dated = folder / day
@@ -333,7 +392,11 @@ def render(folder: Path, now: datetime, info: dict, report: dict) -> None:
         "day": day,
         "time": now,
         "history": history,
-        "activity": activity(report),
+        "story": story,
+        "week": week,
+        "analysis": framework_digest.analysis(week) if week else None,
+        "chart": framework_digest.chart(week) if week else None,
+        "releases": releases,
         "packages": PACKAGES,
         "url": url,
         "base": BASE,
@@ -374,7 +437,8 @@ def publish(report: dict, folder: Path = ROOT / "docs" / "safety") -> bool:
             reason = f"HTTP {error.response.status_code}"
         print(f"::warning::Advisories unavailable ({reason})")
         info = digest(now, None)
-    render(folder, now, info, report)
+    releases = release_digest.collect(PACKAGES, now) if report.get("frameworks") else None
+    render(folder, now, info, report, releases)
     print(f"Safety edition {now.date()} / {info['headline']}")
     return info["available"]
 

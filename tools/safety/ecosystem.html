@@ -1,0 +1,128 @@
+{% if week %}
+{% set latest = week.snapshots[-1] %}
+{% set first = week.snapshots[0] %}
+<section class="block" id="ecosystem" aria-labelledby="weekly">
+  <p class="section-title"><span>0{{ sections.n }}</span> Agent 生态观察 · GitHub Issues</p>
+  {% set sections.n = sections.n + 1 %}
+  <div class="weekly">
+    <div>
+      <h2 id="weekly">七日反馈趋势</h2>
+      <p>{{ analysis }}</p>
+      {% if latest.closed_per_100 != none %}
+      <p class="ratio">每新增 100 条，同期关闭 <b>{{ latest.closed_per_100 }}</b> 条</p>
+      {% endif %}
+      <p class="caption">关闭量可包含旧帖。Issue 也包括求助和建议，这一比值不能衡量解决率或安全性。</p>
+      <p class="caption">本期采集 {{ week.covered }}/{{ week.tracked }} 个项目，图中固定比较 {{ week.projects | length }} 个。<a href="{{ latest.url }}">本期快照 ↗</a>{% if first.opened != none %} · <a href="{{ first.url }}">上周快照 ↗</a>{% endif %}</p>
+    </div>
+    <figure class="plot">
+      <figcaption><span class="opened">新增 <b>{{ "{:,}".format(latest.opened) }}</b></span><span class="closed">关闭 <b>{{ "{:,}".format(latest.closed) }}</b></span></figcaption>
+      <svg viewBox="0 0 544 224" role="img" aria-labelledby="plot-title plot-desc">
+        <title id="plot-title">近七期新增和关闭 Issue 数</title>
+        <desc id="plot-desc">每个点为当期滚动七天的数量。实线代表新增，虚线代表关闭。具体数值和来源见下方数据表。</desc>
+        {% for y,value in [(22,chart.top), (103,chart.top//2), (184,0)] %}
+        <line x1="56" y1="{{ y }}" x2="518" y2="{{ y }}" class="rule" />
+        <text text-anchor="end" x="46" y="{{ y+5 }}">{{ value }}</text>
+        {% endfor %}
+        {% for label in chart.dates %}
+        <text text-anchor="middle" x="{{ 62+74*loop.index0 }}" y="215">{{ label }}</text>
+        {% endfor %}
+        {% for name, series in chart.series.items() %}
+        <g class="{{ name }}">
+          {% for x1,y1,x2,y2 in series.lines %}<line x1="{{ x1 }}" y1="{{ y1 }}" x2="{{ x2 }}" y2="{{ y2 }}"/>{% endfor %}
+          {% for x,y in series.dots %}<circle cx="{{ x }}" cy="{{ y }}" r="4"/>{% endfor %}
+        </g>
+        {% endfor %}
+      </svg>
+      <p class="caption">每点为当期的近 7 天快照，窗口重叠，请勿相加。</p>
+    </figure>
+  </div>
+  <details class="archive">
+    <summary>展开逐日数据、项目明细和计算方法</summary>
+    <p class="caption">按 UTC 日期查询 GitHub 中的非 PR 反馈，新增按创建日期，关闭按查询时已关闭且关闭日期落在窗口内统计。每天采集时刻会变化，历史快照可能有未标注的缺数。比较两端均有效的项目，中间缺测留空。若上周无共同样本，仅展示当期样本走势。</p>
+    <div class="tables">
+      <table>
+        <caption>每期快照及原始数据</caption>
+        <thead><tr><th>日期</th><th>新增</th><th>关闭</th><th>每百条关闭量</th></tr></thead>
+        <tbody>
+        {% for p in week.snapshots %}
+        <tr><th scope="row">{% if p.opened != none %}<a href="{{ p.url }}">{{ p.day[5:] }} ↗</a>{% else %}{{ p.day[5:] }}{% endif %}</th>
+          {% for n in [p.opened,p.closed,p.closed_per_100] %}<td>{{ n if n != none else '—' }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <table>
+        <caption>各项目近 7 天反馈 · 变化按新增量计算</caption>
+        <thead><tr><th>项目</th><th>新增</th><th>关闭</th><th>较上周</th></tr></thead>
+        <tbody>
+        {% for p in week.projects %}
+        <tr><th scope="row"><a href="https://github.com/{{ p.repo }}/issues">{{ p.name }} ↗</a></th><td>{{ p.opened }}</td><td>{{ p.closed }}</td><td>{{ "{:+}".format(p.change) if p.change != none else "—" }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% set sample = week.sample %}
+  {% if sample %}
+  <div class="signals" id="signals">
+    <h2>开发者在问什么</h2>
+    <p class="caption">从 {{ sample.covered }} 个项目各取近 7 天最新的至多 {{ sample.per_repo_limit }} 条 Issue，共 {{ sample.size }} 条。按标题关键词归类，一条可命中多类。仅供选择复测方向，样本无法代表实际故障率。</p>
+    {% for topic in sample.topics %}
+    <article class="signal">
+      <div><h3>{{ topic.label }}</h3><span class="caption">{{ topic.count }} 条标题 · {{ topic.repositories }} 个项目</span></div>
+      <div><p>{{ topic.check }} <a href="{{ topic.guide }}" rel="noreferrer">复测参考 ↗</a></p>
+        <p class="caption">样本 {% for item in topic.examples %}<a href="https://github.com/{{ item.repo }}/issues/{{ item.number }}" rel="noreferrer">{{ item.repo.split('/')[-1] }} #{{ item.number }} ↗</a> {% endfor %}</p>
+      </div>
+    </article>
+    {% else %}
+    <p>样本中未匹配到超时、限流、会话关闭、数据校验或依赖冲突关键词。</p>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="caption">本期没有可用的标题样本。</p>
+  {% endif %}
+</section>
+{% endif %}
+{% macro version_rows(versions) %}
+{% for v in versions %}
+<article class="release">
+  <div>
+    <h3><a href="{{ v.url }}" rel="noreferrer">{{ v.package }} {{ v.version }} ↗</a></h3>
+    <time class="caption" datetime="{{ v.published_at }}">{{ v.published_at[:10] }} · {{ v.published_at[11:16] }} UTC</time>
+  </div>
+  <div>
+    {% if v.requirement_changed %}
+    <b>Python 声明有变化</b> <code>{{ v.previous_requires_python }}</code> → <code>{{ v.requires_python }}</code>
+    {% elif v.requires_python %}
+    Python <code>{{ v.requires_python }}</code>
+    {% else %}
+    Python 要求待核对
+    {% endif %}
+    <p class="caption">{% if v.previous_version %}对照 <a href="https://pypi.org/project/{{ v.package }}/{{ v.previous_version }}/">{{ v.previous_version }}</a> · {% endif %}{{ "缺少可比声明" if v.requirement_changed == none else ("请核对项目解释器" if v.requirement_changed else "声明未变") }}</p>
+  </div>
+</article>
+{% endfor %}
+{% endmacro %}
+{% if releases %}
+<section class="block" id="versions">
+  <p class="section-title"><span>0{{ sections.n }}</span> 版本与兼容性 · PyPI</p>
+  {% set sections.n = sections.n + 1 %}
+  {% if releases.checked %}
+  <h2>过去 24 小时发布 {{ releases.new_24h }} 个稳定版</h2>
+  <p>已核对 {{ releases.checked | length }}/{{ packages | length }} 个包。先按锁文件确认版本分支，再用相同 Python 环境安装候选版本，执行 <code>python -m pip check</code> 并重跑一条关键用例。</p>
+  {{ version_rows(releases.versions[:releases.new_24h]) }}
+  {% set earlier = releases.versions[releases.new_24h:] %}
+  {% if earlier %}
+  <details class="archive">
+    <summary>近 7 天的其他稳定版 · {{ earlier | length }} 个</summary>
+    {{ version_rows(earlier) }}
+  </details>
+  {% endif %}
+  {% if releases.total_7d > releases.versions | length %}<p class="caption">近 7 天共 {{ releases.total_7d }} 个版本，仅列最近 {{ releases.versions | length }} 个。</p>{% endif %}
+  <p class="caption method">按 <a href="https://docs.pypi.org/api/json/">PyPI 文件元数据</a>中的首次非撤回上传时间统计，排除预发布版。补丁版对照同一主次版本下的前版，新的次版本对照同一主版本下的前版。仅比较 Requires-Python 声明，实际兼容性需要复测。</p>
+  {% else %}
+  <h2>本期版本数据暂缺</h2>
+  {% endif %}
+  {% if releases.missing %}<p class="caption">未能核对的包 · {{ releases.missing | join('、') }}</p>{% endif %}
+</section>
+{% endif %}
