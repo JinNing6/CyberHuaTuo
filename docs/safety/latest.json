@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "day": "2026-12-30",
-  "generated_at": "2026-12-30T04:04:19+00:00",
-  "window_start": "2026-12-29T04:04:19+00:00",
+  "day": "2026-12-31",
+  "generated_at": "2026-12-31T04:14:23+00:00",
+  "window_start": "2026-12-30T04:14:23+00:00",
   "lookback_days": 30,
-  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2026-12-30/",
+  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2026-12-31/",
   "source": "https://github.com/advisories",
   "packages": [
     "mcp",
@@ -146,11 +146,11 @@
   ],
   "previous_complete_url": null,
   "practice": {
-    "title": "换一台机器，还能装出同一份依赖吗？",
-    "step": "检查构建使用的依赖锁文件，确认直接依赖和间接依赖都固定到了经过审核的版本。核对制品的来源和哈希。",
-    "verify": "在干净环境按锁文件安装。出现哈希不一致时暂停发布，回到可信来源复核。",
-    "source": "pip · 安全安装",
-    "href": "https://pip.pypa.io/en/stable/topics/secure-installs/"
+    "title": "换个 MCP 服务，授权还合适吗？",
+    "step": "在客户端检查连接的服务地址、授权范围和资源标识。为每个服务分配独立、范围明确的权限。",
+    "verify": "用测试账号验证只读任务能完成，并确认断开授权后客户端会重新请求许可。",
+    "source": "MCP 安全实践",
+    "href": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"
   },
   "ecosystem": {
     "tracked": 10,
@@ -159,74 +159,74 @@
       {
         "repo": "pydantic/pydantic-ai",
         "name": "Pydantic AI",
-        "opened": 336,
-        "closed": 251,
-        "previous_opened": 701,
-        "change": -365
+        "opened": 275,
+        "closed": 159,
+        "previous_opened": 779,
+        "change": -504
       },
       {
         "repo": "crewAIInc/crewAI",
         "name": "CrewAI",
-        "opened": 167,
-        "closed": 37,
-        "previous_opened": 229,
-        "change": -62
+        "opened": 163,
+        "closed": 38,
+        "previous_opened": 212,
+        "change": -49
       },
       {
         "repo": "openai/openai-python",
         "name": "OpenAI Python",
-        "opened": 23,
+        "opened": 26,
         "closed": 0,
-        "previous_opened": 3,
-        "change": 20
+        "previous_opened": 2,
+        "change": 24
       },
       {
         "repo": "run-llama/llama_index",
         "name": "LlamaIndex",
-        "opened": 9,
+        "opened": 8,
         "closed": 0,
-        "previous_opened": 26,
-        "change": -17
-      },
-      {
-        "repo": "deepset-ai/haystack",
-        "name": "Haystack",
-        "opened": 23,
-        "closed": 12,
-        "previous_opened": 38,
-        "change": -15
-      },
-      {
-        "repo": "modelcontextprotocol/python-sdk",
-        "name": "MCP Python SDK",
-        "opened": 13,
-        "closed": 0,
-        "previous_opened": 25,
-        "change": -12
+        "previous_opened": 30,
+        "change": -22
       },
       {
         "repo": "langchain-ai/langchain",
         "name": "LangChain",
-        "opened": 39,
-        "closed": 14,
-        "previous_opened": 31,
-        "change": 8
+        "opened": 46,
+        "closed": 19,
+        "previous_opened": 32,
+        "change": 14
       },
       {
-        "repo": "langchain-ai/langgraph",
-        "name": "LangGraph",
-        "opened": 25,
-        "closed": 12,
-        "previous_opened": 28,
-        "change": -3
+        "repo": "deepset-ai/haystack",
+        "name": "Haystack",
+        "opened": 22,
+        "closed": 17,
+        "previous_opened": 36,
+        "change": -14
+      },
+      {
+        "repo": "modelcontextprotocol/python-sdk",
+        "name": "MCP Python SDK",
+        "opened": 11,
+        "closed": 0,
+        "previous_opened": 20,
+        "change": -9
       },
       {
         "repo": "stanfordnlp/dspy",
         "name": "DSPy",
-        "opened": 6,
-        "closed": 0,
-        "previous_opened": 6,
-        "change": 0
+        "opened": 5,
+        "closed": 1,
+        "previous_opened": 9,
+        "change": -4
+      },
+      {
+        "repo": "langchain-ai/langgraph",
+        "name": "LangGraph",
+        "opened": 26,
+        "closed": 9,
+        "previous_opened": 27,
+        "change": -1
       },
       {
         "repo": "microsoft/autogen",
@@ -238,13 +238,6 @@
       }
     ],
     "snapshots": [
-      {
-        "day": "2026-12-23",
-        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-23.json",
-        "opened": 1087,
-        "closed": 557,
-        "closed_per_100": 51.2
-      },
       {
         "day": "2026-12-24",
         "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-24.json",
@@ -293,10 +286,17 @@
         "opened": 641,
         "closed": 326,
         "closed_per_100": 50.9
+      },
+      {
+        "day": "2026-12-31",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-31.json",
+        "opened": 582,
+        "closed": 243,
+        "closed_per_100": 41.8
       }
     ],
     "sample": {
-      "size": 238,
+      "size": 244,
       "covered": 10,
       "per_repo_limit": 50,
       "topics": [
@@ -305,7 +305,7 @@
           "label": "请求超时",
           "check": "用同一条只读请求分别记录连接、首个响应和结束时间，确认超时发生在哪一步。",
           "guide": "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/",
-          "count": 6,
+          "count": 5,
           "repositories": 2,
           "examples": [
             {
@@ -323,13 +323,9 @@
           "label": "请求限流",
           "check": "用本地模拟响应先返回 429 再返回成功，核对等待时间和最大重试次数。",
           "guide": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
-          "count": 2,
-          "repositories": 2,
+          "count": 1,
+          "repositories": 1,
           "examples": [
-            {
-              "repo": "langchain-ai/langchain",
-              "number": 42625
-            },
             {
               "repo": "run-llama/llama_index",
               "number": 25159
@@ -373,9 +369,19 @@
       "haystack-ai"
     ],
     "missing": [],
-    "new_24h": 2,
-    "total_7d": 14,
+    "new_24h": 1,
+    "total_7d": 13,
     "versions": [
+      {
+        "package": "openai",
+        "version": "3.77.0",
+        "published_at": "2026-12-30T20:53:35.094887+00:00",
+        "url": "https://pypi.org/project/openai/3.77.0/",
+        "requires_python": ">=3.10",
+        "previous_version": "3.76.1",
+        "previous_requires_python": ">=3.10",
+        "requirement_changed": false
+      },
       {
         "package": "litellm",
         "version": "1.108.36",
@@ -494,26 +500,6 @@
         "requires_python": ">=3.10",
         "previous_version": "0.29.0",
         "previous_requires_python": ">=3.10",
-        "requirement_changed": false
-      },
-      {
-        "package": "litellm",
-        "version": "1.108.35",
-        "published_at": "2026-12-23T23:06:11.979851+00:00",
-        "url": "https://pypi.org/project/litellm/1.108.35/",
-        "requires_python": ">=3.10,<3.15",
-        "previous_version": "1.108.34",
-        "previous_requires_python": ">=3.10,<3.15",
-        "requirement_changed": false
-      },
-      {
-        "package": "litellm",
-        "version": "1.108.34",
-        "published_at": "2026-12-23T04:55:09.988889+00:00",
-        "url": "https://pypi.org/project/litellm/1.108.34/",
-        "requires_python": ">=3.10,<3.15",
-        "previous_version": "1.108.33",
-        "previous_requires_python": ">=3.10,<3.15",
         "requirement_changed": false
       }
     ]
