@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 安全晨报 · 2027-01-01 | 赛博华佗</title>
+  <meta name="description" content="10 个项目近 7 天新增 563 条 Issue，关闭 247 条。与 7 天前的快照相比，新增量减少 596 条。Pydantic AI 减少 539 条，其余 9 个项目合计减少 57 条。 过去 24 小时，16 个包的已审核公告均未见新增或修订。 抽样的 248 条标题中，3 条提到请求限流。 每日自查 · 失败重试前，先找回上次的结果 选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="../../clinic/mcp-shutdown/seal.png" type="image/png">
+  <link rel="canonical" href="https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/">
+  <link rel="alternate" type="application/atom+xml" href="https://jinning6.github.io/CyberHuaTuo/safety/feed.xml" title="赛博华佗 · AI 安全晨报">
+  <link rel="alternate" type="application/json" href="https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/briefing.json" title="AI Safety Daily JSON">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2027-01-01 · AI 安全晨报 | 近 7 天 Issue 新增量较上周减少 596 条">
+  <meta property="og:description" content="10 个项目近 7 天新增 563 条 Issue，关闭 247 条。与 7 天前的快照相比，新增量减少 596 条。Pydantic AI 减少 539 条，其余 9 个项目合计减少 57 条。 过去 24 小时，16 个包的已审核公告均未见新增或修订。 抽样的 248 条标题中，3 条提到请求限流。 每日自查 · 失败重试前，先找回上次的结果 选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。">
+  <meta property="og:image" content="https://jinning6.github.io/CyberHuaTuo/clinic/cover.jpg">
+  <meta property="og:url" content="https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/">
+  <link rel="stylesheet" href="../../clinic/mcp-shutdown/clinic.css?v=3">
+  <link rel="stylesheet" href="../paper.css?v=2">
+  <script defer src="../share.js"></script>
+</head>
+<body>
+<a class="skip" href="#news">直接读本期</a>
+<header>
+  <div class="wrap bar">
+    <a href="../../" class="name"><span class="seal" aria-hidden="true">赛博<br>华佗</span><span>赛博华佗 <small>CyberHuaTuo</small></span></a>
+    <nav aria-label="晨报导航">
+      <a href="../../">AI 义诊</a>
+      <a href="#history">往期</a>
+      <a href="#subscribe">订阅晨报</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="news">
+  <div class="mast">
+    <h1>AI <em>安全晨报</em></h1>
+    <div class="date">
+      <time datetime="2027-01-01T04:33:02+00:00">2027-01-01</time>
+      <span>星期五 · 04:33 UTC</span>
+    </div>
+  </div>
+  <div class="strap">
+    <span>赛博华佗出品 · Agent 与工具链</span>
+<a href="../">返回最新一期 ↑</a>  </div>
+  <p id="age" role="status" hidden></p>
+  <section class="front" aria-labelledby="headline">
+    <div class="lead">
+      <p class="section-title"><span>01</span> 框架观察</p>
+      <h2 id="headline">近 7 天 Issue 新增量较上周减少 596 条</h2>
+      <p>10 个项目近 7 天新增 563 条 Issue，关闭 247 条。与 7 天前的快照相比，新增量减少 596 条。Pydantic AI 减少 539 条，其余 9 个项目合计减少 57 条。</p>
+      <p class="source"><a href="#updates">已审核公告</a> · 过去 24 小时未见新增或修订。</p>
+      <div class="buttons">
+        <button id="copy" class="primary" type="button" hidden>复制本期摘要</button>
+<a href="#ecosystem">七日趋势 ↓</a><a href="#versions">版本明细 ↓</a>      </div>
+    </div>
+    <aside class="check" aria-labelledby="tip">
+      <p class="section-title"><span>02</span> 每日自查</p>
+      <h2 id="tip">失败重试前，先找回上次的结果</h2>
+      <p>选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。</p>
+      <p class="verify"><b>复测</b>用同一个测试任务重复提交，确认只产生一次预期变更，未确认的结果会暂停等待。</p>
+      <a class="ref" href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html">OWASP · AI Agent 安全 ↗</a>
+      <p class="caption">做完了？<a id="followup" href="https://github.com/JinNing6/CyberHuaTuo/issues/new?template=safety-check.yml&amp;title=%5BSafety+check%5D+2027-01-01&amp;edition=https%3A%2F%2Fjinning6.github.io%2FCyberHuaTuo%2Fsafety%2F2027-01-01%2F" rel="noreferrer">反馈复测结果 ↗</a>（GitHub 公开表单）</p>
+    </aside>
+  </section>
+<section class="block" id="ecosystem" aria-labelledby="weekly">
+  <p class="section-title"><span>03</span> Agent 生态观察 · GitHub Issues</p>
+  <div class="weekly">
+    <div>
+      <h2 id="weekly">七日反馈趋势</h2>
+      <p>10 个项目近 7 天新增 563 条 Issue，关闭 247 条。与 7 天前的快照相比，新增量减少 596 条。Pydantic AI 减少 539 条，其余 9 个项目合计减少 57 条。</p>
+      <p class="ratio">每新增 100 条，同期关闭 <b>43.9</b> 条</p>
+      <p class="caption">关闭量可包含旧帖。Issue 也包括求助和建议，这一比值不能衡量解决率或安全性。</p>
+      <p class="caption">本期采集 10/10 个项目，图中固定比较 10 个。<a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2027-01-01.json">本期快照 ↗</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-25.json">上周快照 ↗</a></p>
+    </div>
+    <figure class="plot">
+      <figcaption><span class="opened">新增 <b>563</b></span><span class="closed">关闭 <b>247</b></span></figcaption>
+      <svg viewBox="0 0 544 224" role="img" aria-labelledby="plot-title plot-desc">
+        <title id="plot-title">近七期新增和关闭 Issue 数</title>
+        <desc id="plot-desc">每个点为当期滚动七天的数量。实线代表新增，虚线代表关闭。具体数值和来源见下方数据表。</desc>
+        <line x1="56" y1="22" x2="518" y2="22" class="rule" />
+        <text text-anchor="end" x="46" y="27">1200</text>
+        <line x1="56" y1="103" x2="518" y2="103" class="rule" />
+        <text text-anchor="end" x="46" y="108">600</text>
+        <line x1="56" y1="184" x2="518" y2="184" class="rule" />
+        <text text-anchor="end" x="46" y="189">0</text>
+        <text text-anchor="middle" x="62" y="215">12/26</text>
+        <text text-anchor="middle" x="136" y="215">12/27</text>
+        <text text-anchor="middle" x="210" y="215">12/28</text>
+        <text text-anchor="middle" x="284" y="215">12/29</text>
+        <text text-anchor="middle" x="358" y="215">12/30</text>
+        <text text-anchor="middle" x="432" y="215">12/31</text>
+        <text text-anchor="middle" x="506" y="215">01/01</text>
+        <g class="opened">
+<line x1="62" y1="36.4" x2="136" y2="43.2"/><line x1="136" y1="43.2" x2="210" y2="60.9"/><line x1="210" y1="60.9" x2="284" y2="86.5"/><line x1="284" y1="86.5" x2="358" y2="97.5"/><line x1="358" y1="97.5" x2="432" y2="105.4"/><line x1="432" y1="105.4" x2="506" y2="108.0"/><circle cx="62" cy="36.4" r="4"/><circle cx="136" cy="43.2" r="4"/><circle cx="210" cy="60.9" r="4"/><circle cx="284" cy="86.5" r="4"/><circle cx="358" cy="97.5" r="4"/><circle cx="432" cy="105.4" r="4"/><circle cx="506" cy="108.0" r="4"/>        </g>
+        <g class="closed">
+<line x1="62" y1="103.4" x2="136" y2="108.5"/><line x1="136" y1="108.5" x2="210" y2="113.3"/><line x1="210" y1="113.3" x2="284" y2="126.0"/><line x1="284" y1="126.0" x2="358" y2="140.0"/><line x1="358" y1="140.0" x2="432" y2="151.2"/><line x1="432" y1="151.2" x2="506" y2="150.7"/><circle cx="62" cy="103.4" r="4"/><circle cx="136" cy="108.5" r="4"/><circle cx="210" cy="113.3" r="4"/><circle cx="284" cy="126.0" r="4"/><circle cx="358" cy="140.0" r="4"/><circle cx="432" cy="151.2" r="4"/><circle cx="506" cy="150.7" r="4"/>        </g>
+      </svg>
+      <p class="caption">每点为当期的近 7 天快照，窗口重叠，请勿相加。</p>
+    </figure>
+  </div>
+  <details class="archive">
+    <summary>展开逐日数据、项目明细和计算方法</summary>
+    <p class="caption">按 UTC 日期查询 GitHub 中的非 PR 反馈，新增按创建日期，关闭按查询时已关闭且关闭日期落在窗口内统计。每天采集时刻会变化，历史快照可能有未标注的缺数。比较两端均有效的项目，中间缺测留空。若上周无共同样本，仅展示当期样本走势。</p>
+    <div class="tables">
+      <table>
+        <caption>每期快照及原始数据</caption>
+        <thead><tr><th>日期</th><th>新增</th><th>关闭</th><th>每百条关闭量</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-25.json">12-25 ↗</a></th>
+<td>1159</td><td>634</td><td>54.7</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-26.json">12-26 ↗</a></th>
+<td>1093</td><td>597</td><td>54.6</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-27.json">12-27 ↗</a></th>
+<td>1043</td><td>559</td><td>53.6</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-28.json">12-28 ↗</a></th>
+<td>912</td><td>524</td><td>57.5</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-29.json">12-29 ↗</a></th>
+<td>722</td><td>430</td><td>59.6</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-30.json">12-30 ↗</a></th>
+<td>641</td><td>326</td><td>50.9</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-31.json">12-31 ↗</a></th>
+<td>582</td><td>243</td><td>41.8</td>        </tr>
+        <tr><th scope="row"><a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2027-01-01.json">01-01 ↗</a></th>
+<td>563</td><td>247</td><td>43.9</td>        </tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>各项目近 7 天反馈 · 变化按新增量计算</caption>
+        <thead><tr><th>项目</th><th>新增</th><th>关闭</th><th>较上周</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="https://github.com/pydantic/pydantic-ai/issues">Pydantic AI ↗</a></th><td>264</td><td>152</td><td>-539</td></tr>
+        <tr><th scope="row"><a href="https://github.com/crewAIInc/crewAI/issues">CrewAI ↗</a></th><td>151</td><td>46</td><td>-49</td></tr>
+        <tr><th scope="row"><a href="https://github.com/openai/openai-python/issues">OpenAI Python ↗</a></th><td>28</td><td>0</td><td>+27</td></tr>
+        <tr><th scope="row"><a href="https://github.com/run-llama/llama_index/issues">LlamaIndex ↗</a></th><td>9</td><td>1</td><td>-19</td></tr>
+        <tr><th scope="row"><a href="https://github.com/deepset-ai/haystack/issues">Haystack ↗</a></th><td>22</td><td>17</td><td>-15</td></tr>
+        <tr><th scope="row"><a href="https://github.com/langchain-ai/langchain/issues">LangChain ↗</a></th><td>44</td><td>20</td><td>+6</td></tr>
+        <tr><th scope="row"><a href="https://github.com/modelcontextprotocol/python-sdk/issues">MCP Python SDK ↗</a></th><td>13</td><td>0</td><td>-6</td></tr>
+        <tr><th scope="row"><a href="https://github.com/stanfordnlp/dspy/issues">DSPy ↗</a></th><td>5</td><td>1</td><td>-4</td></tr>
+        <tr><th scope="row"><a href="https://github.com/langchain-ai/langgraph/issues">LangGraph ↗</a></th><td>27</td><td>10</td><td>+3</td></tr>
+        <tr><th scope="row"><a href="https://github.com/microsoft/autogen/issues">AutoGen ↗</a></th><td>0</td><td>0</td><td>+0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <div class="signals" id="signals">
+    <h2>开发者在问什么</h2>
+    <p class="caption">从 10 个项目各取近 7 天最新的至多 50 条 Issue，共 248 条。按标题关键词归类，一条可命中多类。仅供选择复测方向，样本无法代表实际故障率。</p>
+    <article class="signal">
+      <div><h3>请求限流</h3><span class="caption">3 条标题 · 2 个项目</span></div>
+      <div><p>用本地模拟响应先返回 429 再返回成功，核对等待时间和最大重试次数。 <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429" rel="noreferrer">复测参考 ↗</a></p>
+        <p class="caption">样本 <a href="https://github.com/pydantic/pydantic-ai/issues/20962" rel="noreferrer">pydantic-ai #20962 ↗</a> <a href="https://github.com/run-llama/llama_index/issues/25159" rel="noreferrer">llama_index #25159 ↗</a> </p>
+      </div>
+    </article>
+    <article class="signal">
+      <div><h3>请求超时</h3><span class="caption">3 条标题 · 1 个项目</span></div>
+      <div><p>用同一条只读请求分别记录连接、首个响应和结束时间，确认超时发生在哪一步。 <a href="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/" rel="noreferrer">复测参考 ↗</a></p>
+        <p class="caption">样本 <a href="https://github.com/pydantic/pydantic-ai/issues/20872" rel="noreferrer">pydantic-ai #20872 ↗</a> </p>
+      </div>
+    </article>
+    <article class="signal">
+      <div><h3>会话关闭异常</h3><span class="caption">1 条标题 · 1 个项目</span></div>
+      <div><p>在同一个任务内建立并关闭会话，连续运行两次，确认退出时没有残留异常。 <a href="https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/" rel="noreferrer">复测参考 ↗</a></p>
+        <p class="caption">样本 <a href="https://github.com/modelcontextprotocol/python-sdk/issues/4249" rel="noreferrer">python-sdk #4249 ↗</a> </p>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="block" id="versions">
+  <p class="section-title"><span>04</span> 版本与兼容性 · PyPI</p>
+  <h2>过去 24 小时发布 0 个稳定版</h2>
+  <p>已核对 16/16 个包。先按锁文件确认版本分支，再用相同 Python 环境安装候选版本，执行 <code>python -m pip check</code> 并重跑一条关键用例。</p>
+  
+  <details class="archive">
+    <summary>近 7 天的其他稳定版 · 10 个</summary>
+    <article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/openai/3.77.0/" rel="noreferrer">openai 3.77.0 ↗</a></h3>
+    <time class="caption" datetime="2026-12-30T20:53:35.094887+00:00">2026-12-30 · 20:53 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.10</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/openai/3.76.1/">3.76.1</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/litellm/1.108.36/" rel="noreferrer">litellm 1.108.36 ↗</a></h3>
+    <time class="caption" datetime="2026-12-30T01:19:27.383879+00:00">2026-12-30 · 01:19 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.10,&lt;3.15</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/litellm/1.108.35/">1.108.35</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/litellm/1.116.0/" rel="noreferrer">litellm 1.116.0 ↗</a></h3>
+    <time class="caption" datetime="2026-12-29T23:56:17.648879+00:00">2026-12-29 · 23:56 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.10,&lt;3.16</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/litellm/1.115.1/">1.115.1</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/langchain-core/1.9.8/" rel="noreferrer">langchain-core 1.9.8 ↗</a></h3>
+    <time class="caption" datetime="2026-12-29T02:03:48.939760+00:00">2026-12-29 · 02:03 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.11.0,&lt;4.0.0</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/langchain-core/1.9.7/">1.9.7</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/fastmcp/4.2.12/" rel="noreferrer">fastmcp 4.2.12 ↗</a></h3>
+    <time class="caption" datetime="2026-12-28T22:07:57.227800+00:00">2026-12-28 · 22:07 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.11</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/fastmcp/4.2.11/">4.2.11</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/fastmcp/3.4.18/" rel="noreferrer">fastmcp 3.4.18 ↗</a></h3>
+    <time class="caption" datetime="2026-12-28T22:06:55.296362+00:00">2026-12-28 · 22:06 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.10</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/fastmcp/3.4.17/">3.4.17</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/pydantic-ai-slim/2.85.0/" rel="noreferrer">pydantic-ai-slim 2.85.0 ↗</a></h3>
+    <time class="caption" datetime="2026-12-28T17:33:27.824358+00:00">2026-12-28 · 17:33 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.11</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/pydantic-ai-slim/2.84.0/">2.84.0</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/crewai/1.15.56/" rel="noreferrer">crewai 1.15.56 ↗</a></h3>
+    <time class="caption" datetime="2026-12-27T21:57:14.471508+00:00">2026-12-27 · 21:57 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.10,&lt;3.14</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/crewai/1.15.55/">1.15.55</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/langchain-core/1.9.7/" rel="noreferrer">langchain-core 1.9.7 ↗</a></h3>
+    <time class="caption" datetime="2026-12-26T22:42:50.149367+00:00">2026-12-26 · 22:42 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.11.0,&lt;4.0.0</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/langchain-core/1.9.6/">1.9.6</a> · 声明未变</p>
+  </div>
+</article>
+<article class="release">
+  <div>
+    <h3><a href="https://pypi.org/project/crewai/1.15.55/" rel="noreferrer">crewai 1.15.55 ↗</a></h3>
+    <time class="caption" datetime="2026-12-26T22:02:38.740622+00:00">2026-12-26 · 22:02 UTC</time>
+  </div>
+  <div>
+    Python <code>&gt;=3.10,&lt;3.14</code>
+    <p class="caption">对照 <a href="https://pypi.org/project/crewai/1.15.54/">1.15.54</a> · 声明未变</p>
+  </div>
+</article>
+
+  </details>
+  <p class="caption method">按 <a href="https://docs.pypi.org/api/json/">PyPI 文件元数据</a>中的首次非撤回上传时间统计，排除预发布版。补丁版对照同一主次版本下的前版，新的次版本对照同一主版本下的前版。仅比较 Requires-Python 声明，实际兼容性需要复测。</p>
+</section>
+  <section class="block" id="updates">
+    <p class="section-title"><span>05</span> 已审核公告与修复版本</p>
+    <h2>过去 24 小时未见新增或修订</h2>
+    <p>已核对 16 个 AI 相关 Python 包。近 30 天有 7 条公告发布或更新，旧项目仍值得复查。</p>
+    <p class="caption">按公告最近更新时间排序。不同版本分支的首个修复版分开列出。升级前请打开原文核对影响范围，并在测试环境验证兼容性。</p>
+    <details class="archive">
+    <summary>近 30 天回看 · 7 条</summary>
+    <div class="updates">
+  <div class="labels"><span>软件包与公告</span><span>评级</span><span>首个修复版</span><span>首次发布 / 最近修订</span></div>
+  <article class="line">
+    <div>
+      <h3>litellm</h3>
+      <a href="https://github.com/advisories/GHSA-r75f-5x8p-qvmc" rel="noreferrer">GHSA-r75f-5x8p-qvmc ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>严重</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>1.83.7</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-04-24</span>
+      <span>更新 2026-12-22</span>
+    </div>
+  </article>
+  <article class="line">
+    <div>
+      <h3>litellm</h3>
+      <a href="https://github.com/advisories/GHSA-wxxx-gvqv-xp7p" rel="noreferrer">GHSA-wxxx-gvqv-xp7p ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>高</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>1.83.10</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-05-11</span>
+      <span>更新 2026-12-22</span>
+    </div>
+  </article>
+  <article class="line">
+    <div>
+      <h3>transformers</h3>
+      <a href="https://github.com/advisories/GHSA-p9cj-vqc4-6qf6" rel="noreferrer">GHSA-p9cj-vqc4-6qf6 ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>高</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>5.25.0</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-12-06</span>
+      <span>更新 2026-12-22</span>
+    </div>
+  </article>
+  <article class="line">
+    <div>
+      <h3>gradio</h3>
+      <a href="https://github.com/advisories/GHSA-4cx6-qfwr-9vfq" rel="noreferrer">GHSA-4cx6-qfwr-9vfq ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>高</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>6.32.0</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-11-23</span>
+      <span>更新 2026-12-21</span>
+    </div>
+  </article>
+  <article class="line">
+    <div>
+      <h3>litellm</h3>
+      <a href="https://github.com/advisories/GHSA-237m-2qxv-ww7c" rel="noreferrer">GHSA-237m-2qxv-ww7c ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>高</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>1.101.0</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-09-25</span>
+      <span>更新 2026-12-21</span>
+    </div>
+  </article>
+  <article class="line">
+    <div>
+      <h3>litellm</h3>
+      <a href="https://github.com/advisories/GHSA-4g5m-c9r5-49xf" rel="noreferrer">GHSA-4g5m-c9r5-49xf ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>低</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>1.83.10</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-07-22</span>
+      <span>更新 2026-12-06</span>
+    </div>
+  </article>
+  <article class="line">
+    <div>
+      <h3>litellm</h3>
+      <a href="https://github.com/advisories/GHSA-5jmr-gcrj-2c9q" rel="noreferrer">GHSA-5jmr-gcrj-2c9q ↗</a>
+    </div>
+    <div class="grade"><span class="sm">评级 </span>中</div>
+    <div class="fixed"><span class="sm">首个修复版 </span>
+      <div><code>1.83.7</code></div>
+    </div>
+    <div class="when">
+      <span>发布 2026-07-22</span>
+      <span>更新 2026-12-06</span>
+    </div>
+  </article>
+</div>
+
+    </details>
+    <details id="scope">
+      <summary>覆盖哪些软件包？如何计数？</summary>
+      <p>本期查询 <a href="https://docs.github.com/en/rest/security-advisories/global-advisories">GitHub Advisory Database</a> 中已审核且未撤回的 pip 公告。每个 GHSA 编号计一次。时间均为 UTC，24 小时窗口从 2026-12-31 04:33 至 2027-01-01 04:33。</p>
+      <p>窗口内首次发布记为新发。此前发布、窗口内更新记为修订，可能仅涉及元数据。更早的记录归入回看。未收录的包与尚未公开的问题不在统计范围内。</p>
+      <p class="packages"><code>mcp</code><code>fastmcp</code><code>openai</code><code>openai-agents</code><code>anthropic</code><code>langchain</code><code>langchain-core</code><code>langgraph</code><code>langgraph-checkpoint</code><code>pydantic-ai-slim</code><code>crewai</code><code>llama-index-core</code><code>transformers</code><code>gradio</code><code>litellm</code><code>haystack-ai</code></p>
+    </details>
+  </section>
+  <section class="block lower">
+    <div id="subscribe">
+      <h2>订阅晨报</h2>
+      <p>把 <a id="feed" href="../feed.xml">Atom 订阅地址</a> 添加到 RSS 阅读器，获取下一期。</p>
+      <button id="copy-feed" type="button" hidden>复制订阅地址</button>
+      <h3 class="integration">接入 Agent</h3>
+      <p class="caption"><a id="latest-json" href="../latest.json">最新 JSON</a> · <a id="dated-json" href="https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/briefing.json">本期 JSON</a> · <a href="https://github.com/JinNing6/CyberHuaTuo/blob/main/docs/safety/README.md">接入说明 ↗</a></p>
+      <p class="caption">引用时保留本期永久链接和核对时间。数据暂缺时，请以官方公告为准。</p>
+    </div>
+    <div id="history">
+      <h2>往期晨报</h2>
+      <a class="past" href="../2026-12-31/"><time>2026-12-31</time><span>openai 3.77.0 发布 ↗</span></a>
+      <a class="past" href="../2026-12-30/"><time>2026-12-30</time><span>litellm 发布两个稳定版 ↗</span></a>
+      <a class="past" href="../2026-12-29/"><time>2026-12-29</time><span>检查日志里留下了什么 ↗</span></a>
+      <a class="past" href="../2026-12-28/"><time>2026-12-28</time><span>让工具只看到它需要的数据 ↗</span></a>
+      <a class="past" href="../2026-12-27/"><time>2026-12-27</time><span>别让外部文档决定下一步操作 ↗</span></a>
+      <a class="past" href="../2026-12-26/"><time>2026-12-26</time><span>工具要改数据，谁来确认？ ↗</span></a>
+      <a class="ref" href="https://github.com/JinNing6/CyberHuaTuo/tree/main/docs/safety">全部存档 ↗</a>
+    </div>
+  </section>
+  <template id="text">赛博华佗 · AI 安全晨报 2027-01-01
+10 个项目近 7 天新增 563 条 Issue，关闭 247 条。与 7 天前的快照相比，新增量减少 596 条。Pydantic AI 减少 539 条，其余 9 个项目合计减少 57 条。 过去 24 小时，16 个包的已审核公告均未见新增或修订。 抽样的 248 条标题中，3 条提到请求限流。
+每日自查 · 失败重试前，先找回上次的结果
+选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。
+用同一个测试任务重复提交，确认只产生一次预期变更，未确认的结果会暂停等待。
+核对时间 · 2027-01-01 04:33 UTC
+https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/</template>
+</main>
+<footer class="wrap"><a href="../../clinic/tool-results/">核对工具结果 →</a><div><a href="../../">全部义诊</a><a href="https://github.com/JinNing6/CyberHuaTuo">GitHub ↗</a></div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

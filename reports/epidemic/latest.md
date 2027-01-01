@@ -1,8 +1,8 @@
 # 🦠 Agent 生态疫情通报
 # Agent Ecosystem Epidemic Report
 
-> **报告日期**: 2026-12-31
-> **生成时间**: 2026-12-31T04:10:14.180123+00:00
+> **报告日期**: 2027-01-01
+> **生成时间**: 2027-01-01T04:28:51.222918+00:00
 > **监控框架**: 10 个主流 Agent 框架
 
 ---
@@ -12,10 +12,10 @@
 | 指标 Metric | 数值 Value |
 |:---|:---|
 | 📈 监控框架数 Frameworks | **10** |
-| 🔓 总开放 Issues Total Open | **6,482** |
-| 📥 本周新增 New (7d) | **582** |
-| ✅ 本周关闭 Closed (7d) | **243** |
-| 💚 平均健康分 Avg Score | **44.8/100** |
+| 🔓 总开放 Issues Total Open | **6,511** |
+| 📥 本周新增 New (7d) | **563** |
+| ✅ 本周关闭 Closed (7d) | **247** |
+| 💚 平均健康分 Avg Score | **45.2/100** |
 
 ### 🏆 健康度排行 / Health Ranking
 
@@ -36,17 +36,16 @@
 
 - [langchain] 🔴 存在 5 个高影响 Bug Issues
 - [langchain] 🐛 Bug 类 Issue 占比达 70%
-- [crewai] ⚠️ 本周新增 163 个 Issues，高于常规水平
-- [crewai] ⚠️ 关闭率偏低：本周新增 163，仅关闭 38
+- [crewai] ⚠️ 本周新增 151 个 Issues，高于常规水平
 - [crewai] 🔴 存在 5 个高影响 Bug Issues
 - [llamaindex] 🔴 存在 5 个高影响 Bug Issues
-- [openai-sdk] ⚠️ 关闭率偏低：本周新增 26，仅关闭 0
+- [openai-sdk] ⚠️ 关闭率偏低：本周新增 28，仅关闭 0
 - [openai-sdk] 🔴 存在 5 个高影响 Bug Issues
 - [dspy] 🔴 存在 5 个高影响 Bug Issues
-- [mcp] ⚠️ 关闭率偏低：本周新增 11，仅关闭 0
+- [mcp] ⚠️ 关闭率偏低：本周新增 13，仅关闭 0
 - [mcp] 🔴 存在 5 个高影响 Bug Issues
-- [mcp] 🐛 Bug 类 Issue 占比达 45%
-- [pydantic-ai] ⚠️ 本周新增 275 个 Issues，高于常规水平
+- [mcp] 🐛 Bug 类 Issue 占比达 44%
+- [pydantic-ai] ⚠️ 本周新增 264 个 Issues，高于常规水平
 - [pydantic-ai] 🔴 存在 5 个高影响 Bug Issues
 - [langgraph] 🔴 存在 5 个高影响 Bug Issues
 
@@ -59,11 +58,11 @@
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 139 |
+| 开放 Issues Open | 144 |
 | 本周新增 New (7d) | 22 |
-| 本月新增 New (30d) | 125 |
+| 本月新增 New (30d) | 128 |
 | 本周关闭 Closed (7d) | 17 |
-| 本月关闭 Closed (30d) | 90 |
+| 本月关闭 Closed (30d) | 84 |
 | Bug 类 Issues | 0 |
 
 **🔥 热门 Issues / Hot Issues**:
@@ -91,20 +90,19 @@
 ---
 
 ### 🟠 crewAIInc/crewAI
-**框架**: `crewai` | **健康分数 Health Score**: **52.0/100** | **趋势 Trend**: → stable
+**框架**: `crewai` | **健康分数 Health Score**: **52.7/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 735 |
-| 本周新增 New (7d) | 163 |
-| 本月新增 New (30d) | 665 |
-| 本周关闭 Closed (7d) | 38 |
-| 本月关闭 Closed (30d) | 393 |
-| Bug 类 Issues | 95 |
+| 开放 Issues Open | 742 |
+| 本周新增 New (7d) | 151 |
+| 本月新增 New (30d) | 651 |
+| 本周关闭 Closed (7d) | 46 |
+| 本月关闭 Closed (30d) | 387 |
+| Bug 类 Issues | 102 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 163 个 Issues，高于常规水平
-- ⚠️ 关闭率偏低：本周新增 163，仅关闭 38
+- ⚠️ 本周新增 151 个 Issues，高于常规水平
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🚨 高危 Issues / Critical Issues**:
@@ -115,19 +113,19 @@
 ---
 
 ### 🟠 pydantic/pydantic-ai
-**框架**: `pydantic-ai` | **健康分数 Health Score**: **51.4/100** | **趋势 Trend**: ↑ improving
+**框架**: `pydantic-ai` | **健康分数 Health Score**: **51.3/100** | **趋势 Trend**: ↑ improving
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 2,672 |
-| 本周新增 New (7d) | 275 |
-| 本月新增 New (30d) | 2602 |
-| 本周关闭 Closed (7d) | 159 |
-| 本月关闭 Closed (30d) | 1561 |
-| Bug 类 Issues | 764 |
+| 开放 Issues Open | 2,679 |
+| 本周新增 New (7d) | 264 |
+| 本月新增 New (30d) | 2520 |
+| 本周关闭 Closed (7d) | 152 |
+| 本月关闭 Closed (30d) | 1498 |
+| Bug 类 Issues | 769 |
 
 **异常告警 Anomalies**:
-- ⚠️ 本周新增 275 个 Issues，高于常规水平
+- ⚠️ 本周新增 264 个 Issues，高于常规水平
 - 🔴 存在 5 个高影响 Bug Issues
 
 **🔥 热门 Issues / Hot Issues**:
@@ -143,16 +141,16 @@
 ---
 
 ### 🟠 langchain-ai/langchain
-**框架**: `langchain` | **健康分数 Health Score**: **41.2/100** | **趋势 Trend**: → stable
+**框架**: `langchain` | **健康分数 Health Score**: **41.8/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 746 |
-| 本周新增 New (7d) | 46 |
-| 本月新增 New (30d) | 187 |
-| 本周关闭 Closed (7d) | 19 |
-| 本月关闭 Closed (30d) | 84 |
-| Bug 类 Issues | 522 |
+| 开放 Issues Open | 748 |
+| 本周新增 New (7d) | 44 |
+| 本月新增 New (30d) | 181 |
+| 本周关闭 Closed (7d) | 20 |
+| 本月关闭 Closed (30d) | 83 |
+| Bug 类 Issues | 524 |
 
 **异常告警 Anomalies**:
 - 🔴 存在 5 个高影响 Bug Issues
@@ -170,43 +168,16 @@
 
 ---
 
-### 🔴 openai/openai-python
-**框架**: `openai-sdk` | **健康分数 Health Score**: **38.4/100** | **趋势 Trend**: ↓ declining
-
-| 指标 | 数值 |
-|:---|:---|
-| 开放 Issues Open | 73 |
-| 本周新增 New (7d) | 26 |
-| 本月新增 New (30d) | 43 |
-| 本周关闭 Closed (7d) | 0 |
-| 本月关闭 Closed (30d) | 3 |
-| Bug 类 Issues | 17 |
-
-**异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 26，仅关闭 0
-- 🔴 存在 5 个高影响 Bug Issues
-
-**🔥 热门 Issues / Hot Issues**:
-- [Error "Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required..." ](https://github.com/openai/openai-python/issues/2561) (👍 5 / 💬 7)
-- [Output response types are not usable as parameters](https://github.com/openai/openai-python/issues/2323) (👍 5 / 💬 1)
-
-**🚨 高危 Issues / Critical Issues**:
-- [Error "Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required..." ](https://github.com/openai/openai-python/issues/2561) (👍 5)
-- [Aborting a streaming Responses API request drops the function_call item, breakin](https://github.com/openai/openai-python/issues/3561) (👍 2)
-- [client.images.edit() method failed to pass image_url as image input](https://github.com/openai/openai-python/issues/3256) (👍 0)
-
----
-
 ### 🔴 stanfordnlp/dspy
-**框架**: `dspy` | **健康分数 Health Score**: **38.3/100** | **趋势 Trend**: ↑ improving
+**框架**: `dspy` | **健康分数 Health Score**: **38.4/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 390 |
+| 开放 Issues Open | 391 |
 | 本周新增 New (7d) | 5 |
-| 本月新增 New (30d) | 37 |
+| 本月新增 New (30d) | 30 |
 | 本周关闭 Closed (7d) | 1 |
-| 本月关闭 Closed (30d) | 4 |
+| 本月关闭 Closed (30d) | 3 |
 | Bug 类 Issues | 91 |
 
 **异常告警 Anomalies**:
@@ -224,17 +195,44 @@
 
 ---
 
+### 🔴 openai/openai-python
+**框架**: `openai-sdk` | **健康分数 Health Score**: **38.0/100** | **趋势 Trend**: ↓ declining
+
+| 指标 | 数值 |
+|:---|:---|
+| 开放 Issues Open | 75 |
+| 本周新增 New (7d) | 28 |
+| 本月新增 New (30d) | 45 |
+| 本周关闭 Closed (7d) | 0 |
+| 本月关闭 Closed (30d) | 2 |
+| Bug 类 Issues | 18 |
+
+**异常告警 Anomalies**:
+- ⚠️ 关闭率偏低：本周新增 28，仅关闭 0
+- 🔴 存在 5 个高影响 Bug Issues
+
+**🔥 热门 Issues / Hot Issues**:
+- [Error "Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required..." ](https://github.com/openai/openai-python/issues/2561) (👍 5 / 💬 7)
+- [Output response types are not usable as parameters](https://github.com/openai/openai-python/issues/2323) (👍 5 / 💬 1)
+
+**🚨 高危 Issues / Critical Issues**:
+- [Error "Item ‘rs_ABCD’ of type ‘reasoning’ was provided without its required..." ](https://github.com/openai/openai-python/issues/2561) (👍 5)
+- [Aborting a streaming Responses API request drops the function_call item, breakin](https://github.com/openai/openai-python/issues/3561) (👍 2)
+- [client.images.edit() method failed to pass image_url as image input](https://github.com/openai/openai-python/issues/3256) (👍 0)
+
+---
+
 ### 🔴 langchain-ai/langgraph
-**框架**: `langgraph` | **健康分数 Health Score**: **36.8/100** | **趋势 Trend**: → stable
+**框架**: `langgraph` | **健康分数 Health Score**: **37.3/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
 | 开放 Issues Open | 443 |
-| 本周新增 New (7d) | 26 |
+| 本周新增 New (7d) | 27 |
 | 本月新增 New (30d) | 135 |
-| 本周关闭 Closed (7d) | 9 |
-| 本月关闭 Closed (30d) | 76 |
-| Bug 类 Issues | 163 |
+| 本周关闭 Closed (7d) | 10 |
+| 本月关闭 Closed (30d) | 74 |
+| Bug 类 Issues | 162 |
 
 **异常告警 Anomalies**:
 - 🔴 存在 5 个高影响 Bug Issues
@@ -252,15 +250,15 @@
 ---
 
 ### 🔴 run-llama/llama_index
-**框架**: `llamaindex` | **健康分数 Health Score**: **28.7/100** | **趋势 Trend**: ↑ improving
+**框架**: `llamaindex` | **健康分数 Health Score**: **30.4/100** | **趋势 Trend**: ↑ improving
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 556 |
-| 本周新增 New (7d) | 8 |
-| 本月新增 New (30d) | 99 |
-| 本周关闭 Closed (7d) | 0 |
-| 本月关闭 Closed (30d) | 1 |
+| 开放 Issues Open | 557 |
+| 本周新增 New (7d) | 9 |
+| 本月新增 New (30d) | 95 |
+| 本周关闭 Closed (7d) | 1 |
+| 本月关闭 Closed (30d) | 2 |
 | Bug 类 Issues | 181 |
 
 **异常告警 Anomalies**:
@@ -278,26 +276,26 @@
 ---
 
 ### 🔴 modelcontextprotocol/python-sdk
-**框架**: `mcp` | **健康分数 Health Score**: **24.6/100** | **趋势 Trend**: ↑ improving
+**框架**: `mcp` | **健康分数 Health Score**: **25.2/100** | **趋势 Trend**: → stable
 
 | 指标 | 数值 |
 |:---|:---|
-| 开放 Issues Open | 161 |
-| 本周新增 New (7d) | 11 |
+| 开放 Issues Open | 165 |
+| 本周新增 New (7d) | 13 |
 | 本月新增 New (30d) | 74 |
 | 本周关闭 Closed (7d) | 0 |
 | 本月关闭 Closed (30d) | 248 |
 | Bug 类 Issues | 72 |
 
 **异常告警 Anomalies**:
-- ⚠️ 关闭率偏低：本周新增 11，仅关闭 0
+- ⚠️ 关闭率偏低：本周新增 13，仅关闭 0
 - 🔴 存在 5 个高影响 Bug Issues
-- 🐛 Bug 类 Issue 占比达 45%
+- 🐛 Bug 类 Issue 占比达 44%
 
 **🔥 热门 Issues / Hot Issues**:
 - [Option to not rewrite the logging configuration](https://github.com/modelcontextprotocol/python-sdk/issues/420) (👍 23 / 💬 12)
 - [Improving how function docstring gets converted to tool's jsonschema for FastMCP](https://github.com/modelcontextprotocol/python-sdk/issues/226) (👍 16 / 💬 14)
-- [Implement SEP-2663: Tasks Extension](https://github.com/modelcontextprotocol/python-sdk/issues/2806) (👍 11 / 💬 16)
+- [Implement SEP-2663: Tasks Extension](https://github.com/modelcontextprotocol/python-sdk/issues/2806) (👍 12 / 💬 16)
 
 **🚨 高危 Issues / Critical Issues**:
 - [Exception in `ClientSessionGroup` if `streamable_http` MCP server is not availab](https://github.com/modelcontextprotocol/python-sdk/issues/915) (👍 8)

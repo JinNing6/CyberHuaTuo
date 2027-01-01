@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "day": "2027-01-01",
+  "generated_at": "2027-01-01T04:33:02+00:00",
+  "window_start": "2026-12-31T04:33:02+00:00",
+  "lookback_days": 30,
+  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/",
+  "source": "https://github.com/advisories",
+  "packages": [
+    "mcp",
+    "fastmcp",
+    "openai",
+    "openai-agents",
+    "anthropic",
+    "langchain",
+    "langchain-core",
+    "langgraph",
+    "langgraph-checkpoint",
+    "pydantic-ai-slim",
+    "crewai",
+    "llama-index-core",
+    "transformers",
+    "gradio",
+    "litellm",
+    "haystack-ai"
+  ],
+  "counts": {
+    "new": 0,
+    "updated": 0,
+    "older": 7
+  },
+  "advisories": [
+    {
+      "id": "GHSA-r75f-5x8p-qvmc",
+      "url": "https://github.com/advisories/GHSA-r75f-5x8p-qvmc",
+      "kind": "older",
+      "severity": "critical",
+      "published_at": "2026-04-24T16:17:07+00:00",
+      "updated_at": "2026-12-22T16:53:28+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wxxx-gvqv-xp7p",
+      "url": "https://github.com/advisories/GHSA-wxxx-gvqv-xp7p",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-05-11T16:17:23+00:00",
+      "updated_at": "2026-12-22T16:48:35+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p9cj-vqc4-6qf6",
+      "url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-12-06T21:30:27+00:00",
+      "updated_at": "2026-12-22T00:20:59+00:00",
+      "fixes": [
+        {
+          "package": "transformers",
+          "first_patched": [
+            "5.25.0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4cx6-qfwr-9vfq",
+      "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-11-23T00:30:27+00:00",
+      "updated_at": "2026-12-21T23:21:58+00:00",
+      "fixes": [
+        {
+          "package": "gradio",
+          "first_patched": [
+            "6.32.0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-237m-2qxv-ww7c",
+      "url": "https://github.com/advisories/GHSA-237m-2qxv-ww7c",
+      "kind": "older",
+      "severity": "high",
+      "published_at": "2026-09-25T18:31:27+00:00",
+      "updated_at": "2026-12-21T18:24:18+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.101.0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4g5m-c9r5-49xf",
+      "url": "https://github.com/advisories/GHSA-4g5m-c9r5-49xf",
+      "kind": "older",
+      "severity": "low",
+      "published_at": "2026-07-22T22:38:04+00:00",
+      "updated_at": "2026-12-06T11:02:30+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5jmr-gcrj-2c9q",
+      "url": "https://github.com/advisories/GHSA-5jmr-gcrj-2c9q",
+      "kind": "older",
+      "severity": "medium",
+      "published_at": "2026-07-22T22:37:15+00:00",
+      "updated_at": "2026-12-06T11:02:12+00:00",
+      "fixes": [
+        {
+          "package": "litellm",
+          "first_patched": [
+            "1.83.7"
+          ]
+        }
+      ]
+    }
+  ],
+  "previous_complete_url": null,
+  "practice": {
+    "title": "失败重试前，先找回上次的结果",
+    "step": "选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。",
+    "verify": "用同一个测试任务重复提交，确认只产生一次预期变更，未确认的结果会暂停等待。",
+    "source": "OWASP · AI Agent 安全",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  },
+  "ecosystem": {
+    "tracked": 10,
+    "covered": 10,
+    "projects": [
+      {
+        "repo": "pydantic/pydantic-ai",
+        "name": "Pydantic AI",
+        "opened": 264,
+        "closed": 152,
+        "previous_opened": 803,
+        "change": -539
+      },
+      {
+        "repo": "crewAIInc/crewAI",
+        "name": "CrewAI",
+        "opened": 151,
+        "closed": 46,
+        "previous_opened": 200,
+        "change": -49
+      },
+      {
+        "repo": "openai/openai-python",
+        "name": "OpenAI Python",
+        "opened": 28,
+        "closed": 0,
+        "previous_opened": 1,
+        "change": 27
+      },
+      {
+        "repo": "run-llama/llama_index",
+        "name": "LlamaIndex",
+        "opened": 9,
+        "closed": 1,
+        "previous_opened": 28,
+        "change": -19
+      },
+      {
+        "repo": "deepset-ai/haystack",
+        "name": "Haystack",
+        "opened": 22,
+        "closed": 17,
+        "previous_opened": 37,
+        "change": -15
+      },
+      {
+        "repo": "langchain-ai/langchain",
+        "name": "LangChain",
+        "opened": 44,
+        "closed": 20,
+        "previous_opened": 38,
+        "change": 6
+      },
+      {
+        "repo": "modelcontextprotocol/python-sdk",
+        "name": "MCP Python SDK",
+        "opened": 13,
+        "closed": 0,
+        "previous_opened": 19,
+        "change": -6
+      },
+      {
+        "repo": "stanfordnlp/dspy",
+        "name": "DSPy",
+        "opened": 5,
+        "closed": 1,
+        "previous_opened": 9,
+        "change": -4
+      },
+      {
+        "repo": "langchain-ai/langgraph",
+        "name": "LangGraph",
+        "opened": 27,
+        "closed": 10,
+        "previous_opened": 24,
+        "change": 3
+      },
+      {
+        "repo": "microsoft/autogen",
+        "name": "AutoGen",
+        "opened": 0,
+        "closed": 0,
+        "previous_opened": 0,
+        "change": 0
+      }
+    ],
+    "snapshots": [
+      {
+        "day": "2026-12-25",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-25.json",
+        "opened": 1159,
+        "closed": 634,
+        "closed_per_100": 54.7
+      },
+      {
+        "day": "2026-12-26",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-26.json",
+        "opened": 1093,
+        "closed": 597,
+        "closed_per_100": 54.6
+      },
+      {
+        "day": "2026-12-27",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-27.json",
+        "opened": 1043,
+        "closed": 559,
+        "closed_per_100": 53.6
+      },
+      {
+        "day": "2026-12-28",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-28.json",
+        "opened": 912,
+        "closed": 524,
+        "closed_per_100": 57.5
+      },
+      {
+        "day": "2026-12-29",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-29.json",
+        "opened": 722,
+        "closed": 430,
+        "closed_per_100": 59.6
+      },
+      {
+        "day": "2026-12-30",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-30.json",
+        "opened": 641,
+        "closed": 326,
+        "closed_per_100": 50.9
+      },
+      {
+        "day": "2026-12-31",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-31.json",
+        "opened": 582,
+        "closed": 243,
+        "closed_per_100": 41.8
+      },
+      {
+        "day": "2027-01-01",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2027-01-01.json",
+        "opened": 563,
+        "closed": 247,
+        "closed_per_100": 43.9
+      }
+    ],
+    "sample": {
+      "size": 248,
+      "covered": 10,
+      "per_repo_limit": 50,
+      "topics": [
+        {
+          "key": "rate_limit",
+          "label": "请求限流",
+          "check": "用本地模拟响应先返回 429 再返回成功，核对等待时间和最大重试次数。",
+          "guide": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+          "count": 3,
+          "repositories": 2,
+          "examples": [
+            {
+              "repo": "pydantic/pydantic-ai",
+              "number": 20962
+            },
+            {
+              "repo": "run-llama/llama_index",
+              "number": 25159
+            }
+          ]
+        },
+        {
+          "key": "timeout",
+          "label": "请求超时",
+          "check": "用同一条只读请求分别记录连接、首个响应和结束时间，确认超时发生在哪一步。",
+          "guide": "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/",
+          "count": 3,
+          "repositories": 1,
+          "examples": [
+            {
+              "repo": "pydantic/pydantic-ai",
+              "number": 20872
+            }
+          ]
+        },
+        {
+          "key": "shutdown",
+          "label": "会话关闭异常",
+          "check": "在同一个任务内建立并关闭会话，连续运行两次，确认退出时没有残留异常。",
+          "guide": "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/",
+          "count": 1,
+          "repositories": 1,
+          "examples": [
+            {
+              "repo": "modelcontextprotocol/python-sdk",
+              "number": 4249
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "releases": {
+    "checked": [
+      "mcp",
+      "fastmcp",
+      "openai",
+      "openai-agents",
+      "anthropic",
+      "langchain",
+      "langchain-core",
+      "langgraph",
+      "langgraph-checkpoint",
+      "pydantic-ai-slim",
+      "crewai",
+      "llama-index-core",
+      "transformers",
+      "gradio",
+      "litellm",
+      "haystack-ai"
+    ],
+    "missing": [],
+    "new_24h": 0,
+    "total_7d": 10,
+    "versions": [
+      {
+        "package": "openai",
+        "version": "3.77.0",
+        "published_at": "2026-12-30T20:53:35.094887+00:00",
+        "url": "https://pypi.org/project/openai/3.77.0/",
+        "requires_python": ">=3.10",
+        "previous_version": "3.76.1",
+        "previous_requires_python": ">=3.10",
+        "requirement_changed": false
+      },
+      {
+        "package": "litellm",
+        "version": "1.108.36",
+        "published_at": "2026-12-30T01:19:27.383879+00:00",
+        "url": "https://pypi.org/project/litellm/1.108.36/",
+        "requires_python": ">=3.10,<3.15",
+        "previous_version": "1.108.35",
+        "previous_requires_python": ">=3.10,<3.15",
+        "requirement_changed": false
+      },
+      {
+        "package": "litellm",
+        "version": "1.116.0",
+        "published_at": "2026-12-29T23:56:17.648879+00:00",
+        "url": "https://pypi.org/project/litellm/1.116.0/",
+        "requires_python": ">=3.10,<3.16",
+        "previous_version": "1.115.1",
+        "previous_requires_python": ">=3.10,<3.16",
+        "requirement_changed": false
+      },
+      {
+        "package": "langchain-core",
+        "version": "1.9.8",
+        "published_at": "2026-12-29T02:03:48.939760+00:00",
+        "url": "https://pypi.org/project/langchain-core/1.9.8/",
+        "requires_python": ">=3.11.0,<4.0.0",
+        "previous_version": "1.9.7",
+        "previous_requires_python": ">=3.11.0,<4.0.0",
+        "requirement_changed": false
+      },
+      {
+        "package": "fastmcp",
+        "version": "4.2.12",
+        "published_at": "2026-12-28T22:07:57.227800+00:00",
+        "url": "https://pypi.org/project/fastmcp/4.2.12/",
+        "requires_python": ">=3.11",
+        "previous_version": "4.2.11",
+        "previous_requires_python": ">=3.11",
+        "requirement_changed": false
+      },
+      {
+        "package": "fastmcp",
+        "version": "3.4.18",
+        "published_at": "2026-12-28T22:06:55.296362+00:00",
+        "url": "https://pypi.org/project/fastmcp/3.4.18/",
+        "requires_python": ">=3.10",
+        "previous_version": "3.4.17",
+        "previous_requires_python": ">=3.10",
+        "requirement_changed": false
+      },
+      {
+        "package": "pydantic-ai-slim",
+        "version": "2.85.0",
+        "published_at": "2026-12-28T17:33:27.824358+00:00",
+        "url": "https://pypi.org/project/pydantic-ai-slim/2.85.0/",
+        "requires_python": ">=3.11",
+        "previous_version": "2.84.0",
+        "previous_requires_python": ">=3.11",
+        "requirement_changed": false
+      },
+      {
+        "package": "crewai",
+        "version": "1.15.56",
+        "published_at": "2026-12-27T21:57:14.471508+00:00",
+        "url": "https://pypi.org/project/crewai/1.15.56/",
+        "requires_python": ">=3.10,<3.14",
+        "previous_version": "1.15.55",
+        "previous_requires_python": ">=3.10,<3.14",
+        "requirement_changed": false
+      },
+      {
+        "package": "langchain-core",
+        "version": "1.9.7",
+        "published_at": "2026-12-26T22:42:50.149367+00:00",
+        "url": "https://pypi.org/project/langchain-core/1.9.7/",
+        "requires_python": ">=3.11.0,<4.0.0",
+        "previous_version": "1.9.6",
+        "previous_requires_python": ">=3.11.0,<4.0.0",
+        "requirement_changed": false
+      },
+      {
+        "package": "crewai",
+        "version": "1.15.55",
+        "published_at": "2026-12-26T22:02:38.740622+00:00",
+        "url": "https://pypi.org/project/crewai/1.15.55/",
+        "requires_python": ">=3.10,<3.14",
+        "previous_version": "1.15.54",
+        "previous_requires_python": ">=3.10,<3.14",
+        "requirement_changed": false
+      }
+    ]
+  }
+}
