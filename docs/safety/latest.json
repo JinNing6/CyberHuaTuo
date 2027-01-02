@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "day": "2027-01-01",
-  "generated_at": "2027-01-01T04:33:02+00:00",
-  "window_start": "2026-12-31T04:33:02+00:00",
+  "day": "2027-01-02",
+  "generated_at": "2027-01-02T04:00:58+00:00",
+  "window_start": "2027-01-01T04:00:58+00:00",
   "lookback_days": 30,
-  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2027-01-01/",
+  "url": "https://jinning6.github.io/CyberHuaTuo/safety/2027-01-02/",
   "source": "https://github.com/advisories",
   "packages": [
     "mcp",
@@ -146,11 +146,11 @@
   ],
   "previous_complete_url": null,
   "practice": {
-    "title": "失败重试前，先找回上次的结果",
-    "step": "选一个会修改数据的工具，在测试环境核对请求编号、执行记录和回执。客户端超时后先查询原操作状态。",
-    "verify": "用同一个测试任务重复提交，确认只产生一次预期变更，未确认的结果会暂停等待。",
-    "source": "OWASP · AI Agent 安全",
-    "href": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+    "title": "把测试环境和生产权限分开",
+    "step": "核对开发机、测试任务和生产部署各自使用的凭据来源与授权范围。让测试场景只引用测试资源。",
+    "verify": "确认测试任务不依赖生产账号。演练停用测试凭据，检查告警和恢复流程。",
+    "source": "OWASP · 凭据管理",
+    "href": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
   },
   "ecosystem": {
     "tracked": 10,
@@ -159,73 +159,73 @@
       {
         "repo": "pydantic/pydantic-ai",
         "name": "Pydantic AI",
-        "opened": 264,
-        "closed": 152,
-        "previous_opened": 803,
-        "change": -539
+        "opened": 301,
+        "closed": 171,
+        "previous_opened": 742,
+        "change": -441
       },
       {
         "repo": "crewAIInc/crewAI",
         "name": "CrewAI",
-        "opened": 151,
-        "closed": 46,
+        "opened": 135,
+        "closed": 47,
         "previous_opened": 200,
-        "change": -49
+        "change": -65
       },
       {
         "repo": "openai/openai-python",
         "name": "OpenAI Python",
-        "opened": 28,
+        "opened": 25,
         "closed": 0,
         "previous_opened": 1,
-        "change": 27
-      },
-      {
-        "repo": "run-llama/llama_index",
-        "name": "LlamaIndex",
-        "opened": 9,
-        "closed": 1,
-        "previous_opened": 28,
-        "change": -19
+        "change": 24
       },
       {
         "repo": "deepset-ai/haystack",
         "name": "Haystack",
-        "opened": 22,
+        "opened": 20,
         "closed": 17,
-        "previous_opened": 37,
-        "change": -15
+        "previous_opened": 39,
+        "change": -19
+      },
+      {
+        "repo": "run-llama/llama_index",
+        "name": "LlamaIndex",
+        "opened": 10,
+        "closed": 1,
+        "previous_opened": 27,
+        "change": -17
       },
       {
         "repo": "langchain-ai/langchain",
         "name": "LangChain",
-        "opened": 44,
-        "closed": 20,
-        "previous_opened": 38,
-        "change": 6
+        "opened": 45,
+        "closed": 22,
+        "previous_opened": 30,
+        "change": 15
       },
       {
         "repo": "modelcontextprotocol/python-sdk",
         "name": "MCP Python SDK",
-        "opened": 13,
+        "opened": 12,
         "closed": 0,
-        "previous_opened": 19,
-        "change": -6
+        "previous_opened": 22,
+        "change": -10
       },
       {
         "repo": "stanfordnlp/dspy",
         "name": "DSPy",
         "opened": 5,
         "closed": 1,
-        "previous_opened": 9,
-        "change": -4
+        "previous_opened": 10,
+        "change": -5
       },
       {
         "repo": "langchain-ai/langgraph",
         "name": "LangGraph",
-        "opened": 27,
-        "closed": 10,
-        "previous_opened": 24,
+        "opened": 25,
+        "closed": 11,
+        "previous_opened": 22,
         "change": 3
       },
       {
@@ -238,13 +238,6 @@
       }
     ],
     "snapshots": [
-      {
-        "day": "2026-12-25",
-        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-25.json",
-        "opened": 1159,
-        "closed": 634,
-        "closed_per_100": 54.7
-      },
       {
         "day": "2026-12-26",
         "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2026-12-26.json",
@@ -293,45 +286,20 @@
         "opened": 563,
         "closed": 247,
         "closed_per_100": 43.9
+      },
+      {
+        "day": "2027-01-02",
+        "url": "https://github.com/JinNing6/CyberHuaTuo/blob/main/reports/epidemic/2027-01-02.json",
+        "opened": 578,
+        "closed": 270,
+        "closed_per_100": 46.7
       }
     ],
     "sample": {
-      "size": 248,
+      "size": 242,
       "covered": 10,
       "per_repo_limit": 50,
       "topics": [
-        {
-          "key": "rate_limit",
-          "label": "请求限流",
-          "check": "用本地模拟响应先返回 429 再返回成功，核对等待时间和最大重试次数。",
-          "guide": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
-          "count": 3,
-          "repositories": 2,
-          "examples": [
-            {
-              "repo": "pydantic/pydantic-ai",
-              "number": 20962
-            },
-            {
-              "repo": "run-llama/llama_index",
-              "number": 25159
-            }
-          ]
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时",
-          "check": "用同一条只读请求分别记录连接、首个响应和结束时间，确认超时发生在哪一步。",
-          "guide": "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/",
-          "count": 3,
-          "repositories": 1,
-          "examples": [
-            {
-              "repo": "pydantic/pydantic-ai",
-              "number": 20872
-            }
-          ]
-        },
         {
           "key": "shutdown",
           "label": "会话关闭异常",
